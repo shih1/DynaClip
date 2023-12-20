@@ -15,9 +15,7 @@
 float Circle(float x, float h, float k, float r, bool positive = true){
     
     float intermediary = (r * r) - (x * x) + (2 * x * h) - (h * h);
-    std::cout << "intermediary "<< intermediary << std::endl;
     if (intermediary < 0){
-        std::cout << "negative intermediary!! "<< intermediary << std::endl;
         intermediary = 0 ;
     }
 //    if (positive){
@@ -39,7 +37,7 @@ float Cross(Vector A, Vector B)
 
 }
 
-float TransferFunction::transfer(const ChainSettings& chainSettings, const float & channelData){
+float TransferFunction::transfer(const float & channelData){
     
     auto absolute = std::abs(channelData);
 
@@ -63,7 +61,6 @@ float TransferFunction::transfer(const ChainSettings& chainSettings, const float
     }
 
     float distanceFromCircleCenter = radius / sin(angleRad/2.f);
-    std::cout <<"distanceFromCircleCenter " << distanceFromCircleCenter << std::endl;
     
     // find circle center
     
@@ -80,7 +77,6 @@ float TransferFunction::transfer(const ChainSettings& chainSettings, const float
 
     centerVector.scale(distanceFromCircleCenter);
 
-    std::cout << "center Vector Final " << centerVector << std::endl;
 
     h = centerVector.x + b.x;
     k = centerVector.y + b.y;
@@ -88,10 +84,6 @@ float TransferFunction::transfer(const ChainSettings& chainSettings, const float
     Vector vectorToTransition0 = Vector(a, b);
 
     float scaleDistance = distanceFromCircleCenter*cos(rotateAngle);
-    std::cout << "vector to tran 0 " << vectorToTransition0 << std::endl;
-
-    std::cout << "scaleDisatance " << scaleDistance << std::endl;
-    std::cout << "mag " << vectorToTransition0.magnitude() << std::endl;
 
     vectorToTransition0.scale((vectorToTransition0.magnitude() - scaleDistance)/vectorToTransition0.magnitude());
 
@@ -107,9 +99,6 @@ float TransferFunction::transfer(const ChainSettings& chainSettings, const float
     float angleDeg = angleRad*180/M_PI;
 
 
-    std::cout<< "angleDeg " << angleDeg << " degrees" << std::endl;
-
-    
     
     // if you are below
     if (absolute <= transition0){
@@ -178,31 +167,31 @@ float TransferFunction::transferSimple(const ChainSettings & chainSettings, cons
 void TransferFunction::update(const ChainSettings& chainSettings, const float & smoothedSignal){
 
     
-//    c.y = chainSettings.threshold;
-    c.y = 1.f - chainSettings.ratio - smoothedSignal;
+//    c.y = chainSettings.depth;
+    c.y = 1.f - chainSettings.clip - smoothedSignal;
 
     if (c.y < 0.f){
         c.y  = 0.f;
     }
 
     
-    b.x = chainSettings.crunch;
-    b.y = chainSettings.boom;
-    
+    b.x = chainSettings.x;
+    b.y = chainSettings.y;
+
     // recitifer
     if (c.y  < b.y){
         b.y = c.y;
     }
 
 
-    radius = chainSettings.smooth / 100.f;
+    radius = chainSettings.knee / 100.f;
 
 }
 
 
 float TransferFunction::addSmoothing(const ChainSettings& chainSetting, const float & channelData){
 
-    float radius = (chainSetting.smooth * 2 ) / 100;
+    float radius = (chainSetting.knee * 2 ) / 100;
     
     // line_0 = m0 x + b0
     float slope0 = (b.y - a.y) / (b.x - a.x);
@@ -313,10 +302,10 @@ void DynaClipAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlo
     
     auto chainSettings = getChainSettings(apvts);
 
-    attack = chainSettings.attack;
-    release = chainSettings.release;
+    inputGain = chainSettings.inputGain;
+    outputGain = chainSettings.outputGain;
 
-    mySmoothedValue.reset(sampleRate, release);
+    mySmoothedValue.reset(sampleRate, outputGain);
     mySmoothedValue.setTargetValue(0.0f);
 }
 
@@ -381,10 +370,10 @@ void DynaClipAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juc
               for (int i = 0; i < numSamples;  ++i)
               {
                   float absValue = std::abs(channelData[i]);
-                  float absDrivenValue = chainSettings.threshold * absValue;
-                  mySmoothedValue.setTargetValue(absDrivenValue);
+//                  float absDrivenValue = chainSettings.threshold * absValue;
+                  mySmoothedValue.setTargetValue(absValue);
                   float absDrivenSmoothedValue = mySmoothedValue.getNextValue();
-                  float absDrivenSmoothedRatioValue = chainSettings.attack * absDrivenSmoothedValue;
+                  float absDrivenSmoothedRatioValue = chainSettings.inputGain * absDrivenSmoothedValue;
 
                   //shown on GUI
                   currentAbsValue = absDrivenSmoothedRatioValue;
@@ -429,13 +418,14 @@ ChainSettings getChainSettings(juce::AudioProcessorValueTreeState& apvts){
 
     ChainSettings settings;
 
-    settings.threshold = apvts.getRawParameterValue("threshold")->load();
-    settings.ratio = apvts.getRawParameterValue("ratio")->load();
-    settings.attack = apvts.getRawParameterValue("attack")->load();
-    settings.release = apvts.getRawParameterValue("release")->load();
-    settings.boom = apvts.getRawParameterValue("boom")->load();
-    settings.crunch = apvts.getRawParameterValue("crunch")->load();
-    settings.smooth = apvts.getRawParameterValue("smooth")->load();
+    settings.depth = apvts.getRawParameterValue("depth")->load();
+    settings.time = apvts.getRawParameterValue("time")->load();
+    settings.inputGain = apvts.getRawParameterValue("inputGain")->load();
+    settings.outputGain = apvts.getRawParameterValue("outputGain")->load();
+    settings.x = apvts.getRawParameterValue("x")->load();
+    settings.y = apvts.getRawParameterValue("y")->load();
+    settings.clip = apvts.getRawParameterValue("clip")->load();
+    settings.knee = apvts.getRawParameterValue("knee")->load();
 
 
     return settings;
@@ -446,27 +436,32 @@ juce::AudioProcessorValueTreeState::ParameterLayout DynaClipAudioProcessor::crea
     
     juce::AudioProcessorValueTreeState::ParameterLayout layout;
     
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("threshold",1), "threshold", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 0.f));
+    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("depth",1), "depth", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 0.f));
     
     // this is really the Y of point C
     
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("ratio",1), "ratio", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 0.0f));
+    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("time",1), "timw", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 0.0f));
     // undefined for now
     
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("attack",1), "attack", juce::NormalisableRange<float>(1.0f, 10.f, 0.1f, 1.f), 1.0f));
-    // attack in ms
+    
+    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("knee",1), "knee", juce::NormalisableRange<float>(0.0f, 50.f, 1.0f, 1.0f), 0.0f));
+    // samples to knee
+    
+    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("inputGain",1), "inputGain", juce::NormalisableRange<float>(1.0f, 10.f, 0.1f, 1.f), 1.0f));
+    // inputGain in ms
 
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("release",1), "release", juce::NormalisableRange<float>(0.001f, 0.300f, 0.001f, 1.f), 0.000f));
+    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("outputGain",1), "outputGain", juce::NormalisableRange<float>(0.001f, 0.300f, 0.001f, 1.f), 0.000f));
     // fall in ms
 
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("boom",1), "boom", juce::NormalisableRange<float>(0.01f, 1.f, 0.01f, 1.f), 0.5f));
+    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("x",1), "x", juce::NormalisableRange<float>(0.01f, 1.f, 0.01f, 1.f), 0.5f));
     // y coordinate of point B
     
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("crunch",1), "crunch", juce::NormalisableRange<float>(0.01, 1.f, 0.01f, 1.f), 0.5f));
+    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("y",1), "y", juce::NormalisableRange<float>(0.01, 1.f, 0.01f, 1.f), 0.5f));
     // x coordinate of point B
     
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("smooth",1), "smooth", juce::NormalisableRange<float>(0.0f, 50.f, 1.0f, 1.0f), 0.0f));
-    // samples to smooth
+    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("clip",1), "clip", juce::NormalisableRange<float>(0.01, 1.f, 0.01f, 1.f), 0.5f));
+    // x coordinate of point B
+
     
     return layout;
  

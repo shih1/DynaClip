@@ -24,6 +24,25 @@ struct CustomRotarySlider : juce::Slider
     }
 };
 
+struct CustomVerticalSlider : juce::Slider
+{
+    CustomVerticalSlider()   : juce::Slider(
+                                          juce::Slider::SliderStyle::LinearVertical,
+                                          juce::Slider::TextEntryBoxPosition::NoTextBox){
+        
+    }
+};
+
+struct CustomHorizontalSlider : juce::Slider
+{
+    CustomHorizontalSlider()   : juce::Slider(
+                                          juce::Slider::SliderStyle::LinearHorizontal,
+                                          juce::Slider::TextEntryBoxPosition::NoTextBox){
+        
+    }
+};
+
+
 
 struct EnvelopeFollowerComponent: juce::Component, juce::AudioProcessorParameter:: Listener,
 juce::Timer{
@@ -54,6 +73,9 @@ juce::Timer{
    
    void timerCallback() override;
     void paint(juce::Graphics &g) override;
+    
+    void mouseDown(const juce::MouseEvent& event) override;
+
 private:
     
     
@@ -86,24 +108,25 @@ private:
     TransferFunction transferFunction;
 
        
-       CustomRotarySlider thresholdSlider;
-       CustomRotarySlider ratioSlider;
-       CustomRotarySlider attackSlider;
-       CustomRotarySlider releaseSlider;
-       
-       CustomRotarySlider boomSlider;
-       CustomRotarySlider crunchSlider;
-       CustomRotarySlider smoothSlider;
+       CustomRotarySlider depthSlider;
+       CustomRotarySlider timeSlider;
+       CustomRotarySlider kneeSlider;
+       CustomRotarySlider inputGainSlider;
+       CustomRotarySlider outputGainSlider;
+
+       CustomHorizontalSlider xSlider;
+       CustomVerticalSlider ySlider;
+       CustomVerticalSlider clipSlider;
 
        
-       juce::Label thresholdLabel;
-       juce::Label ratioLabel;
-       juce::Label attackLabel;
-       juce::Label releaseLabel;
+       juce::Label depthLabel;
+       juce::Label timeLabel;
+       juce::Label inputGainLabel;
+       juce::Label outputGainLabel;
        
-       juce::Label boomLabel;
-       juce::Label crunchLabel;
-       juce::Label smoothLabel;
+       juce::Label xLabel;
+       juce::Label yLabel;
+       juce::Label kneeLabel;
 
 
        ResponseCurveComponent responseCurveComponent;
@@ -112,14 +135,16 @@ private:
        using APVTS = juce::AudioProcessorValueTreeState;
        using Attachment = APVTS::SliderAttachment;
        
-       Attachment thresholdSliderAttachment;
-       Attachment ratioSliderAttachment;
-       Attachment attackSliderAttachment;
-       Attachment releaseSliderAttachment;
+       Attachment depthSliderAttachment;
+       Attachment timeSliderAttachment;
+       Attachment inputGainSliderAttachment;
+       Attachment outputGainSliderAttachment;
 
-       Attachment boomSliderAttachment;
-       Attachment crunchSliderAttachment;
-       Attachment smoothSliderAttachment;
+       Attachment xSliderAttachment;
+       Attachment ySliderAttachment;
+       Attachment clipSliderAttachment;
+
+       Attachment kneeSliderAttachment;
 
        std::vector<juce::Component*> getComps();
 

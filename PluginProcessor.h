@@ -11,8 +11,6 @@
 #include <JuceHeader.h>
 
 //==============================================================================
-/**
-*/
 
 
 struct Point {
@@ -64,13 +62,16 @@ inline std::ostream& operator<<(std::ostream& os, const Vector& vector) {
 
 }
 struct ChainSettings{
-    float threshold {0};
-    float ratio{0};
-    float attack {1.f};
-    float release {0};
-    float boom {0};
-    float crunch {0};
-    float smooth {0};
+    float depth {0};
+    float time{0};
+    float knee {0};
+    float inputGain {1.f};
+    float outputGain {0};
+    float x {0};
+    float y {0};
+    float clip {0};
+    bool makeupGain = true;
+    bool oversample = true;
 
 };
 
@@ -81,12 +82,18 @@ struct TransferFunction{
     float radius;
     void update(const ChainSettings& chainSettings, const float & smoothedSignal);
     
-    void adjustPointB(const ChainSettings & chainSettings);
     float addSmoothing(const ChainSettings & chainSettings, const float & channelData);
     float transferSimple(const ChainSettings & chainSettings, const float & channelData);
     
-    float transfer(const ChainSettings& chainSettings, const float & channelData);
+    float transfer(const float & channelData);
 
+//    TransferFunction(TransferFunction &t)       //copy constructor
+//    {
+//        a=t.a;
+//        b=t.b;
+//        c=t.c;
+//        radius = t.radius;
+//    }
     // TODO:   float transferSmoothLinear();
 };
 
@@ -141,14 +148,16 @@ public:
     TransferFunction getTransferFunction(){return transferFunction;}
 
     float getCurrentAbsValue(){return currentAbsValue;}
+
+        
     
 private:
     
     TransferFunction transferFunction;
     
     juce::SmoothedValue<float> mySmoothedValue{0.0f};
-    float attack = 0.f;
-    float release = 0.f;
+    float inputGain = 0.f;
+    float outputGain = 0.f;
     float currentAbsValue;
     float radius = 0.f;
     
