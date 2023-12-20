@@ -199,22 +199,60 @@ void ResponseCurveComponent::paint (juce::Graphics& g)
 
     }
 
+
+
+void OtherLookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int width, int height, float sliderPos,
+                                         const float rotaryStartAngle, const float rotaryEndAngle, juce::Slider&) {
+    auto radius = (float) juce::jmin (width / 2, height / 2) - 4.0f;
+    auto centreX = (float) x + (float) width  * 0.5f;
+    auto centreY = (float) y + (float) height * 0.5f;
+    auto rx = centreX - radius;
+    auto ry = centreY - radius;
+    auto rw = radius * 2.0f;
+    auto angle = rotaryStartAngle + sliderPos * (rotaryEndAngle - rotaryStartAngle);
+    
+    
+    // fill
+    g.setColour (juce::Colours::black);
+    g.fillEllipse (rx, ry, rw, rw);
+
+    // outline
+    g.setColour (juce::Colours::white);
+    g.drawEllipse (rx, ry, rw, rw, 1.0f);
+    
+    juce::Path p;
+    auto pointerLength = radius * 0.4f;
+    auto pointerThickness = 2.0f;
+    p.addRectangle (-pointerThickness * 0.5f, -radius, pointerThickness, pointerLength);
+    p.applyTransform (juce::AffineTransform::rotation (angle).translated (centreX, centreY));
+    
+    // pointer
+    g.setColour (juce::Colours::white);
+    g.fillPath (p);
+
+    
+    
+}
+
+
 DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor (DynaClipAudioProcessor& p)
     : AudioProcessorEditor (&p), audioProcessor (p),
 responseCurveComponent(audioProcessor),
 envelopeFollowerComponent(audioProcessor),
 depthSliderAttachment(audioProcessor.apvts, "depth", depthSlider),
 timeSliderAttachment(audioProcessor.apvts, "time", timeSlider),
+kneeSliderAttachment(audioProcessor.apvts, "knee", kneeSlider),
 inputGainSliderAttachment(audioProcessor.apvts, "inputGain", inputGainSlider),
 outputGainSliderAttachment(audioProcessor.apvts, "outputGain", outputGainSlider),
 xSliderAttachment(audioProcessor.apvts, "x", xSlider),
 ySliderAttachment(audioProcessor.apvts, "y", ySlider),
-clipSliderAttachment(audioProcessor.apvts, "clip", clipSlider),
-kneeSliderAttachment(audioProcessor.apvts, "knee", kneeSlider)
+clipSliderAttachment(audioProcessor.apvts, "clip", clipSlider)
 {
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
+    setLookAndFeel (&otherLookAndFeel);
 
+    
     DynaClipAudioProcessorEditor::setResizable(true, true);
     DynaClipAudioProcessorEditor::setResizeLimits(500, 250, 1000, 800);
     
@@ -264,6 +302,13 @@ kneeSliderAttachment(audioProcessor.apvts, "knee", kneeSlider)
     xLabel.setFont(juce::Font(16.0f));
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
+    
+    
+    
+    //look and feel color
+//    otherLookAndFeel.setColour (juce::Slider::thumbColourId, juce::Colours::black);
+    xSlider.setLookAndFeel (&otherLookAndFeel);
+
     setSize (1000, 800);
 }
 
@@ -296,28 +341,37 @@ void DynaClipAudioProcessorEditor::resized()
     
     auto panel = bounds.removeFromRight(bounds.getWidth() * 0.25);
         
-    auto depthArea = panel.removeFromTop(panel.getHeight()*0.25);
+    auto depthArea = panel.removeFromTop(panel.getHeight()*0.20);
     depthSlider.setBounds(depthArea);
     
-    auto timeArea = panel.removeFromTop(panel.getHeight()*0.33);
-    outputGainSlider.setBounds(timeArea);
+    auto timeArea = panel.removeFromTop(panel.getHeight()*0.25);
+    timeSlider.setBounds(timeArea);
 
+    auto kneeArea = panel.removeFromTop(panel.getHeight()*0.33);
+    kneeSlider.setBounds(kneeArea);
+    
     auto inputGainArea = panel.removeFromTop(panel.getHeight()*0.5);
-    kneeSlider.setBounds(inputGainArea);
+    inputGainSlider.setBounds(inputGainArea);
 
-    inputGainSlider.setBounds(panel);
+    outputGainSlider.setBounds(panel);
     
 
-      auto envelopeFollower = bounds.removeFromBottom(bounds.getHeight() * 0.15);
-    auto envelopeFollowerLeftEdge = envelopeFollower.removeFromLeft(envelopeFollower.getWidth() * 0.1);
+    auto envelopeFollower = bounds.removeFromBottom(bounds.getHeight() * 0.15);
+    auto envelopeFollowerRightEdge = envelopeFollower.removeFromRight(envelopeFollower.getWidth() * 0.05);
+    auto envelopeFollowerLefttEdge = envelopeFollower.removeFromLeft(envelopeFollower.getWidth() * 0.05);
 
 //      auto responseArea = bounds.removeFromTop(bounds.getHeight() * 0.7);
     auto responseArea = bounds;
+    auto xSliderArea = responseArea.removeFromBottom(panel.getHeight()*0.20);
+    xSliderArea.removeFromLeft(xSliderArea.getWidth()*.05);
+    xSliderArea.removeFromRight(xSliderArea.getWidth()*.05);
 
     auto ySliderArea = responseArea.removeFromLeft(panel.getWidth()*0.20);
-    auto xSliderArea = responseArea.removeFromBottom(panel.getHeight()*0.20);
+    auto clipSliderArea = responseArea.removeFromRight(panel.getWidth()*0.20);
+    
     ySlider.setBounds(ySliderArea);
     xSlider.setBounds(xSliderArea);
+    clipSlider.setBounds(clipSliderArea);
 
       responseCurveComponent.setBounds(responseArea);
       envelopeFollowerComponent.setBounds(envelopeFollower);
@@ -378,11 +432,12 @@ std::vector<juce::Component*> DynaClipAudioProcessorEditor::getComps (){
     return{
         &depthSlider,
         &timeSlider,
+        &kneeSlider,
         &inputGainSlider,
         &outputGainSlider,
         &xSlider,
         &ySlider,
-        &kneeSlider,
+        &clipSlider,
         &responseCurveComponent,
         &envelopeFollowerComponent
 

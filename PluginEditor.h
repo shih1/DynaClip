@@ -20,6 +20,7 @@ struct CustomRotarySlider : juce::Slider
     CustomRotarySlider()   : juce::Slider(
                                           juce::Slider::SliderStyle::RotaryHorizontalVerticalDrag,
                                           juce::Slider::TextEntryBoxPosition::TextBoxBelow){
+
         
     }
 };
@@ -29,7 +30,7 @@ struct CustomVerticalSlider : juce::Slider
     CustomVerticalSlider()   : juce::Slider(
                                           juce::Slider::SliderStyle::LinearVertical,
                                           juce::Slider::TextEntryBoxPosition::NoTextBox){
-        
+
     }
 };
 
@@ -90,6 +91,21 @@ private:
     juce::Atomic<bool> parametersChanged{false};
 };
 
+
+class OtherLookAndFeel : public juce::LookAndFeel_V4
+{
+public:
+    OtherLookAndFeel()
+    {
+        setColour (juce::Slider::thumbColourId, juce::Colours::black);
+    }
+    
+    void drawRotarySlider (juce::Graphics& g, int x, int y, int width, int height, float sliderPos,
+                           const float rotaryStartAngle, const float rotaryEndAngle, juce::Slider&) override;
+};
+    
+    
+    
 class DynaClipAudioProcessorEditor  : public juce::AudioProcessorEditor
 {
 public:
@@ -106,7 +122,8 @@ private:
     DynaClipAudioProcessor& audioProcessor;
 
     TransferFunction transferFunction;
-
+    
+    OtherLookAndFeel otherLookAndFeel;
        
        CustomRotarySlider depthSlider;
        CustomRotarySlider timeSlider;
@@ -137,6 +154,7 @@ private:
        
        Attachment depthSliderAttachment;
        Attachment timeSliderAttachment;
+       Attachment kneeSliderAttachment;
        Attachment inputGainSliderAttachment;
        Attachment outputGainSliderAttachment;
 
@@ -144,7 +162,6 @@ private:
        Attachment ySliderAttachment;
        Attachment clipSliderAttachment;
 
-       Attachment kneeSliderAttachment;
 
        std::vector<juce::Component*> getComps();
 
