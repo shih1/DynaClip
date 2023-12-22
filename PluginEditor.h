@@ -135,7 +135,7 @@ private:
        CustomVerticalSlider ySlider;
        CustomVerticalSlider clipSlider;
 
-       
+
        juce::Label depthLabel;
        juce::Label timeLabel;
        juce::Label inputGainLabel;
@@ -146,6 +146,8 @@ private:
        juce::Label kneeLabel;
 
        juce::Label titleLabel;
+    juce::Label makeupGainLabel;
+    
 
 
        ResponseCurveComponent responseCurveComponent;
@@ -153,7 +155,8 @@ private:
        
        using APVTS = juce::AudioProcessorValueTreeState;
        using Attachment = APVTS::SliderAttachment;
-       
+        using ButtonAttachment = APVTS::ButtonAttachment;
+
        Attachment depthSliderAttachment;
        Attachment timeSliderAttachment;
        Attachment kneeSliderAttachment;
@@ -163,7 +166,12 @@ private:
        Attachment xSliderAttachment;
        Attachment ySliderAttachment;
        Attachment clipSliderAttachment;
+    
+    
+       juce::ShapeButton makeupGainButton;
+       ButtonAttachment makeupGainButtonAttachment;
 
+    
 
        std::vector<juce::Component*> getComps();
 

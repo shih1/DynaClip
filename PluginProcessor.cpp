@@ -371,12 +371,12 @@ void DynaClipAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juc
               for (int i = 0; i < numSamples;  ++i)
               {
                   float dryValue = channelData[i];
-                  
-                  
+                // test
                   //apply input Gain
-                  dryValue *= juce::Decibels::decibelsToGain(chainSettings.inputGain);
                   
-                  float absValue = std::abs(dryValue);
+                  float inputGainValue = dryValue * juce::Decibels::decibelsToGain(chainSettings.inputGain);
+                  
+                  float absValue = std::abs(inputGainValue);
                   
                 // check time
                   if (time != chainSettings.time){
@@ -402,6 +402,11 @@ void DynaClipAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juc
                       wetValue *= -1;
                   }
                   
+                 // apply makeup Gain
+                  if (chainSettings.makeupGain && chainSettings.clip != 1.0f){
+                      float makeupGainAmount = 1.0f / chainSettings.clip;
+                      wetValue *=  makeupGainAmount;
+                  }
 
                   //apply output Gain
                   wetValue *= juce::Decibels::decibelsToGain(chainSettings.outputGain);
@@ -452,6 +457,7 @@ ChainSettings getChainSettings(juce::AudioProcessorValueTreeState& apvts){
     settings.y = apvts.getRawParameterValue("y")->load();
     settings.clip = apvts.getRawParameterValue("clip")->load();
     settings.knee = apvts.getRawParameterValue("knee")->load();
+    settings.makeupGain = apvts.getRawParameterValue("makeupGain")->load();
 
 
     return settings;
@@ -487,7 +493,8 @@ juce::AudioProcessorValueTreeState::ParameterLayout DynaClipAudioProcessor::crea
     layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("clip",1), "clip", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 1.0f));
     // x coordinate of point B
 
-    
+    layout.add(std::make_unique<juce::AudioParameterBool> (juce::ParameterID("makeupGain", 1), "makeupGain", true));
+
     return layout;
  
 }

@@ -239,6 +239,7 @@ DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor (DynaClipAudioProcess
     : AudioProcessorEditor (&p), audioProcessor (p),
 responseCurveComponent(audioProcessor),
 envelopeFollowerComponent(audioProcessor),
+
 depthSliderAttachment(audioProcessor.apvts, "depth", depthSlider),
 timeSliderAttachment(audioProcessor.apvts, "time", timeSlider),
 kneeSliderAttachment(audioProcessor.apvts, "knee", kneeSlider),
@@ -246,7 +247,10 @@ inputGainSliderAttachment(audioProcessor.apvts, "inputGain", inputGainSlider),
 outputGainSliderAttachment(audioProcessor.apvts, "outputGain", outputGainSlider),
 xSliderAttachment(audioProcessor.apvts, "x", xSlider),
 ySliderAttachment(audioProcessor.apvts, "y", ySlider),
-clipSliderAttachment(audioProcessor.apvts, "clip", clipSlider)
+clipSliderAttachment(audioProcessor.apvts, "clip", clipSlider),
+makeupGainButton("makeupGain", juce::Colours::black, juce::Colours::black , juce::Colours::black),
+makeupGainButtonAttachment(audioProcessor.apvts, "makeupGain", makeupGainButton)
+
 {
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
@@ -308,6 +312,24 @@ clipSliderAttachment(audioProcessor.apvts, "clip", clipSlider)
     titleLabel.setFont(juce::Font(16.0f));
     addAndMakeVisible (titleLabel);
 
+    
+    juce::Path path;
+  juce::Rectangle<float> area (0, 0, 20, 20);
+  path.addRoundedRectangle (area, 20);
+    
+    makeupGainButton.setShape(path, true, true, false);
+    makeupGainButton.shouldUseOnColours(true);
+    
+    makeupGainButton.setClickingTogglesState(true);
+
+    makeupGainButton.setOnColours(juce::Colours::green, juce::Colours::green,juce::Colours::green);
+    
+    makeupGainLabel.setText("makeup gain", juce::dontSendNotification);
+    makeupGainLabel.setJustificationType(juce::Justification::verticallyCentred);
+    makeupGainLabel.attachToComponent (&makeupGainButton, true);
+    makeupGainLabel.setFont(juce::Font(12.0f));
+    addAndMakeVisible (makeupGainLabel);
+
     //look and feel color
 //    otherLookAndFeel.setColour (juce::Slider::thumbColourId, juce::Colours::black);
 //    xSlider.setLookAndFeel (&otherLookAndFeel);
@@ -367,8 +389,11 @@ void DynaClipAudioProcessorEditor::resized()
     auto responseArea = bounds;
     
     auto topBarArea = responseArea.removeFromTop(responseArea.getHeight()*0.05);
+    auto makeupGainButtonArea = topBarArea.removeFromRight(topBarArea.getWidth()*0.10);
+    makeupGainButton.setBounds(makeupGainButtonArea);
     titleLabel.setBounds(topBarArea);
     // Put text box component here
+    
     
     auto xSliderArea = responseArea.removeFromBottom(responseArea.getHeight()*0.05);
     xSliderArea.removeFromLeft(xSliderArea.getWidth()*.05);
@@ -436,7 +461,8 @@ std::vector<juce::Component*> DynaClipAudioProcessorEditor::getComps (){
         &ySlider,
         &clipSlider,
         &responseCurveComponent,
-        &envelopeFollowerComponent
+        &envelopeFollowerComponent,
+        &makeupGainButton
 
     };
 }
