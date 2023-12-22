@@ -139,11 +139,13 @@ private:
        juce::Label depthLabel;
        juce::Label timeLabel;
        juce::Label inputGainLabel;
-       juce::Label outputGainLabel;
+//       juce::Label outputGainLabel;
        
        juce::Label xLabel;
        juce::Label yLabel;
        juce::Label kneeLabel;
+
+       juce::Label titleLabel;
 
 
        ResponseCurveComponent responseCurveComponent;

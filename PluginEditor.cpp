@@ -282,17 +282,17 @@ clipSliderAttachment(audioProcessor.apvts, "clip", clipSlider)
     
     
     
-    outputGainLabel.setText ("outputGain", juce::dontSendNotification);
-    outputGainLabel.attachToComponent (&outputGainSlider, true);
-    outputGainLabel.setJustificationType(juce::Justification::centred);
-    outputGainLabel.setFont(juce::Font(16.0f));
-    
+//    outputGainLabel.setText ("outputGain", juce::dontSendNotification);
+//    outputGainLabel.attachToComponent (&outputGainSlider, true);
+//    outputGainLabel.setJustificationType(juce::Justification::centred);
+//    outputGainLabel.setFont(juce::Font(16.0f));
+//
     
     
     
     yLabel.setText ("Y", juce::dontSendNotification);
     yLabel.attachToComponent (&ySlider, true);
-    yLabel.setJustificationType(juce::Justification::left);
+    yLabel.setJustificationType(juce::Justification::bottom);
     yLabel.setFont(juce::Font(16.0f));
     
     
@@ -303,11 +303,14 @@ clipSliderAttachment(audioProcessor.apvts, "clip", clipSlider)
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
     
-    
-    
+    titleLabel.setText ("dynamic clip", juce::dontSendNotification);
+    titleLabel.setJustificationType(juce::Justification::left);
+    titleLabel.setFont(juce::Font(16.0f));
+    addAndMakeVisible (titleLabel);
+
     //look and feel color
 //    otherLookAndFeel.setColour (juce::Slider::thumbColourId, juce::Colours::black);
-    xSlider.setLookAndFeel (&otherLookAndFeel);
+//    xSlider.setLookAndFeel (&otherLookAndFeel);
 
     setSize (1000, 800);
 }
@@ -362,7 +365,12 @@ void DynaClipAudioProcessorEditor::resized()
 
 //      auto responseArea = bounds.removeFromTop(bounds.getHeight() * 0.7);
     auto responseArea = bounds;
-    auto xSliderArea = responseArea.removeFromBottom(panel.getHeight()*0.20);
+    
+    auto topBarArea = responseArea.removeFromTop(responseArea.getHeight()*0.05);
+    titleLabel.setBounds(topBarArea);
+    // Put text box component here
+    
+    auto xSliderArea = responseArea.removeFromBottom(responseArea.getHeight()*0.05);
     xSliderArea.removeFromLeft(xSliderArea.getWidth()*.05);
     xSliderArea.removeFromRight(xSliderArea.getWidth()*.05);
 
@@ -410,18 +418,7 @@ void DynaClipAudioProcessorEditor::resized()
       sliderY = sliderBounds.getY();
       inputGainLabel.setBounds (sliderX+30,  sliderY, inputGainSlider.getTextBoxWidth(),  inputGainSlider.getTextBoxHeight());
 
-      
-
-      sliderBounds = outputGainSlider.getBoundsInParent();
-      sliderX = sliderBounds.getX();
-      sliderY = sliderBounds.getY();
-      outputGainLabel.setBounds (sliderX+30,  sliderY, outputGainSlider.getTextBoxWidth(),  outputGainSlider.getTextBoxHeight());
-
     
-    sliderBounds = xSlider.getBoundsInParent();
-    sliderX = sliderBounds.getX();
-    sliderY = sliderBounds.getY();
-    outputGainLabel.setBounds (sliderX+30,  sliderY, outputGainSlider.getTextBoxWidth(),  outputGainSlider.getTextBoxHeight());
 
       
 }

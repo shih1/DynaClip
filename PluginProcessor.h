@@ -63,9 +63,9 @@ inline std::ostream& operator<<(std::ostream& os, const Vector& vector) {
 }
 struct ChainSettings{
     float depth {0};
-    float time{0};
+    float time{0};  // Ramp time for JUCE smoothed value, used in PrepareToPlay
     float knee {0};
-    float inputGain {1.f};
+    float inputGain {0};
     float outputGain {0};
     float x {0};
     float y {0};
@@ -86,7 +86,6 @@ struct TransferFunction{
     float transferSimple(const ChainSettings & chainSettings, const float & channelData);
     
     float transfer(const float & channelData);
-
 //    TransferFunction(TransferFunction &t)       //copy constructor
 //    {
 //        a=t.a;
@@ -156,11 +155,12 @@ private:
     TransferFunction transferFunction;
     
     juce::SmoothedValue<float> mySmoothedValue{0.0f};
-    float inputGain = 0.f;
-    float outputGain = 0.f;
+//    float inputGain = 0.f;
+//    float outputGain = 0.f;
     float currentAbsValue;
     float radius = 0.f;
-    
+    float time = 0.0f;
+    float sampleRateInternal = 0;
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (DynaClipAudioProcessor)
 };
