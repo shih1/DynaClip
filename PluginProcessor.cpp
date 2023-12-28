@@ -18,12 +18,12 @@ float Circle(float x, float h, float k, float r, bool positive = true){
     if (intermediary < 0){
         intermediary = 0 ;
     }
-//    if (positive){
+    if (positive){
         return k + sqrt(intermediary);
-//    }
-//    else{
-//        return k - sqrt(intermediary);
-//    }
+    }
+    else{
+        return k - sqrt(intermediary);
+    }
 }
 
 float Dot(Vector A, Vector B)
@@ -56,6 +56,7 @@ float TransferFunction::transfer(const float & channelData){
     if (slope0 > slope1){
         angleRad = M_PI - angleRad;
     }
+    
     if (slope1 > slope0){
         angleRad = M_PI + angleRad;
     }
@@ -100,7 +101,6 @@ float TransferFunction::transfer(const float & channelData){
 
 
     
-    // if you are below
     if (absolute <= transition0){
         return slope0 * channelData;
     }
@@ -108,9 +108,18 @@ float TransferFunction::transfer(const float & channelData){
     else if (absolute < transition1  && absolute > transition0 )
     {
 
-        float x =  Circle(channelData, h, k, radius);
+        if (slope1 > slope0){
+            return Circle(channelData, h, k, radius, false);
 
-        return x;
+        }
+        
+        
+        return Circle(channelData, h, k, radius);
+
+        // if you are below the
+        
+        
+        
     }
     else
     {
@@ -215,7 +224,8 @@ DynaClipAudioProcessor::DynaClipAudioProcessor()
                       #endif
                        .withOutput ("Output", juce::AudioChannelSet::stereo(), true)
                      #endif
-                       )
+                       ),
+oversamplingModule(2, oversampleFactor, juce::dsp::Oversampling<float>::FilterType::filterHalfBandPolyphaseIIR)
 #endif
 {
 }
@@ -291,13 +301,13 @@ void DynaClipAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlo
 {
     // Use this method as the place to do any pre-playback
     // initialisation that you need..
-    juce::dsp::ProcessSpec spec;
-    
-    spec.maximumBlockSize = samplesPerBlock;
-    
-    spec.numChannels = 1;
-    
-    spec.sampleRate = sampleRate;
+//    juce::dsp::ProcessSpec spec;
+//
+//    spec.maximumBlockSize = samplesPerBlock;
+//
+//    spec.numChannels = 1;
+//    
+//    spec.sampleRate = sampleRate;
     sampleRateInternal = sampleRate;
     
     auto chainSettings = getChainSettings(apvts);
@@ -344,6 +354,8 @@ bool DynaClipAudioProcessor::isBusesLayoutSupported (const BusesLayout& layouts)
 
 void DynaClipAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midiMessages)
 {
+
+
     juce::ScopedNoDenormals noDenormals;
     auto totalNumInputChannels  = getTotalNumInputChannels();
     auto totalNumOutputChannels = getTotalNumOutputChannels();
@@ -360,14 +372,23 @@ void DynaClipAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juc
     //get settings
        auto chainSettings = getChainSettings(apvts);
 
+    
        const int numSamples = buffer.getNumSamples();
        const int numChannels = buffer.getNumChannels();
 
+        // oversampling
+    juce::dsp::AudioBlock<float> block (buffer, 0);
+    size_t maximumNumberOfSamplesBeforeOversampling = 512;
 
+    
+    oversamplingModule.initProcessing(maximumNumberOfSamplesBeforeOversampling);
+    
        for (int channel = 0; channel < numChannels; ++channel)
           {
+              
               auto* channelData = buffer.getWritePointer(channel);
-
+              
+              
               for (int i = 0; i < numSamples;  ++i)
               {
                   float dryValue = channelData[i];
@@ -381,8 +402,8 @@ void DynaClipAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juc
                 // check time
                   if (time != chainSettings.time){
                       time = chainSettings.time;
-                      mySmoothedValue.reset(sampleRateInternal, chainSettings.time/1000.f);
 
+                      mySmoothedValue.reset(sampleRateInternal, chainSettings.time/1000.f);
                   }
 
                   
@@ -411,6 +432,7 @@ void DynaClipAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juc
                   //apply output Gain
                   wetValue *= juce::Decibels::decibelsToGain(chainSettings.outputGain);
                   
+              
                   // Dry Wet Calculation
                   channelData[i] = dryValue*(1.0f-chainSettings.depth) + wetValue*chainSettings.depth;
 
@@ -458,6 +480,7 @@ ChainSettings getChainSettings(juce::AudioProcessorValueTreeState& apvts){
     settings.clip = apvts.getRawParameterValue("clip")->load();
     settings.knee = apvts.getRawParameterValue("knee")->load();
     settings.makeupGain = apvts.getRawParameterValue("makeupGain")->load();
+    settings.oversample = apvts.getRawParameterValue("oversample")->load();
 
 
     return settings;
@@ -494,6 +517,8 @@ juce::AudioProcessorValueTreeState::ParameterLayout DynaClipAudioProcessor::crea
     // x coordinate of point B
 
     layout.add(std::make_unique<juce::AudioParameterBool> (juce::ParameterID("makeupGain", 1), "makeupGain", true));
+    
+    layout.add(std::make_unique<juce::AudioParameterBool> (juce::ParameterID("oversample", 1), "oversample", true));
 
     return layout;
  

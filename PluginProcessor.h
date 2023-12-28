@@ -154,6 +154,8 @@ private:
     
     TransferFunction transferFunction;
     
+    juce::dsp::Oversampling<float> oversamplingModule;
+    
     juce::SmoothedValue<float> mySmoothedValue{0.0f};
 //    float inputGain = 0.f;
 //    float outputGain = 0.f;
@@ -161,6 +163,8 @@ private:
     float radius = 0.f;
     float time = 0.0f;
     float sampleRateInternal = 0;
+    
+    size_t oversampleFactor = 4; 
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (DynaClipAudioProcessor)
 };

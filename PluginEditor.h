@@ -147,7 +147,8 @@ private:
 
        juce::Label titleLabel;
     juce::Label makeupGainLabel;
-    
+    juce::Label oversampleLabel;
+
 
 
        ResponseCurveComponent responseCurveComponent;
@@ -171,7 +172,10 @@ private:
        juce::ShapeButton makeupGainButton;
        ButtonAttachment makeupGainButtonAttachment;
 
-    
+        juce::ShapeButton oversampleButton;
+        ButtonAttachment oversampleButtonAttachment;
+
+ 
 
        std::vector<juce::Component*> getComps();
 

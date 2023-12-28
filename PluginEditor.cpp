@@ -249,8 +249,9 @@ xSliderAttachment(audioProcessor.apvts, "x", xSlider),
 ySliderAttachment(audioProcessor.apvts, "y", ySlider),
 clipSliderAttachment(audioProcessor.apvts, "clip", clipSlider),
 makeupGainButton("makeupGain", juce::Colours::black, juce::Colours::black , juce::Colours::black),
-makeupGainButtonAttachment(audioProcessor.apvts, "makeupGain", makeupGainButton)
-
+makeupGainButtonAttachment(audioProcessor.apvts, "makeupGain", makeupGainButton),
+oversampleButton("oversample", juce::Colours::black, juce::Colours::black , juce::Colours::black),
+oversampleButtonAttachment(audioProcessor.apvts, "oversample", oversampleButton)
 {
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
@@ -325,11 +326,24 @@ makeupGainButtonAttachment(audioProcessor.apvts, "makeupGain", makeupGainButton)
     makeupGainButton.setOnColours(juce::Colours::green, juce::Colours::green,juce::Colours::green);
     
     makeupGainLabel.setText("makeup gain", juce::dontSendNotification);
-    makeupGainLabel.setJustificationType(juce::Justification::verticallyCentred);
+    makeupGainLabel.setJustificationType(juce::Justification::centredLeft);
     makeupGainLabel.attachToComponent (&makeupGainButton, true);
     makeupGainLabel.setFont(juce::Font(12.0f));
     addAndMakeVisible (makeupGainLabel);
 
+
+    oversampleButton.setShape(path, true, true, false);
+    oversampleButton.shouldUseOnColours(true);
+    
+    oversampleButton.setClickingTogglesState(true);
+
+    oversampleButton.setOnColours(juce::Colours::green, juce::Colours::green,juce::Colours::green);
+    
+    oversampleLabel.setText("oversample", juce::dontSendNotification);
+    oversampleLabel.setJustificationType(juce::Justification::centredLeft);
+    oversampleLabel.attachToComponent (&oversampleButton, true);
+    oversampleLabel.setFont(juce::Font(12.0f));
+    addAndMakeVisible (oversampleLabel);
     //look and feel color
 //    otherLookAndFeel.setColour (juce::Slider::thumbColourId, juce::Colours::black);
 //    xSlider.setLookAndFeel (&otherLookAndFeel);
@@ -383,7 +397,7 @@ void DynaClipAudioProcessorEditor::resized()
 
     auto envelopeFollower = bounds.removeFromBottom(bounds.getHeight() * 0.15);
     auto envelopeFollowerRightEdge = envelopeFollower.removeFromRight(envelopeFollower.getWidth() * 0.05);
-    auto envelopeFollowerLefttEdge = envelopeFollower.removeFromLeft(envelopeFollower.getWidth() * 0.05);
+    auto envelopeFollowerLeftEdge = envelopeFollower.removeFromLeft(envelopeFollower.getWidth() * 0.05);
 
 //      auto responseArea = bounds.removeFromTop(bounds.getHeight() * 0.7);
     auto responseArea = bounds;
@@ -391,8 +405,14 @@ void DynaClipAudioProcessorEditor::resized()
     auto topBarArea = responseArea.removeFromTop(responseArea.getHeight()*0.05);
     auto makeupGainButtonArea = topBarArea.removeFromRight(topBarArea.getWidth()*0.10);
     makeupGainButton.setBounds(makeupGainButtonArea);
+
+    auto textBuffer = topBarArea.removeFromRight(topBarArea.getWidth()*0.10);
+    auto oversampleButtonArea = topBarArea.removeFromRight(topBarArea.getWidth()*0.10);
+
+    oversampleButton.setBounds(oversampleButtonArea);
+    
     titleLabel.setBounds(topBarArea);
-    // Put text box component here
+
     
     
     auto xSliderArea = responseArea.removeFromBottom(responseArea.getHeight()*0.05);
@@ -401,6 +421,8 @@ void DynaClipAudioProcessorEditor::resized()
 
     auto ySliderArea = responseArea.removeFromLeft(panel.getWidth()*0.20);
     auto clipSliderArea = responseArea.removeFromRight(panel.getWidth()*0.20);
+    
+    auto topBufferResponseArea = responseArea.removeFromTop(panel.getHeight()*0.05);
     
     ySlider.setBounds(ySliderArea);
     xSlider.setBounds(xSliderArea);
@@ -462,7 +484,8 @@ std::vector<juce::Component*> DynaClipAudioProcessorEditor::getComps (){
         &clipSlider,
         &responseCurveComponent,
         &envelopeFollowerComponent,
-        &makeupGainButton
+        &makeupGainButton,
+        &oversampleButton
 
     };
 }
