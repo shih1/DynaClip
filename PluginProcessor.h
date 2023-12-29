@@ -164,7 +164,6 @@ private:
     float time = 0.0f;
     float sampleRateInternal = 0;
     
-    size_t oversampleFactor = 4; 
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (DynaClipAudioProcessor)
 };

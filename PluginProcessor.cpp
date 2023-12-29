@@ -42,8 +42,8 @@ float TransferFunction::transfer(const float & channelData){
     auto absolute = std::abs(channelData);
 
     float slope0 = (b.y - a.y) / (b.x - a.x);
-
     float slope1 = (c.y - b.y) / (c.x - b.x);
+
     float intercept1 = c.y - slope1 * c.x;
 
     Vector vector0 = Vector(b, a);
@@ -64,7 +64,6 @@ float TransferFunction::transfer(const float & channelData){
     float distanceFromCircleCenter = radius / sin(angleRad/2.f);
     
     // find circle center
-    
     float h, k;
     
     Vector centerVector = Vector(b, c);
@@ -74,7 +73,12 @@ float TransferFunction::transfer(const float & channelData){
 
     float rotateAngle = angleRad/2.f;
 
-    centerVector.rotate(-rotateAngle);
+    if (slope1 > slope0){
+        centerVector.rotate(rotateAngle);
+    }
+    else{
+        centerVector.rotate(-rotateAngle);
+    }
 
     centerVector.scale(distanceFromCircleCenter);
 
@@ -99,7 +103,6 @@ float TransferFunction::transfer(const float & channelData){
     float transition1 = b.x + vectorToTransition1.x;
     float angleDeg = angleRad*180/M_PI;
 
-
     
     if (absolute <= transition0){
         return slope0 * channelData;
@@ -115,9 +118,6 @@ float TransferFunction::transfer(const float & channelData){
         
         
         return Circle(channelData, h, k, radius);
-
-        // if you are below the
-        
         
         
     }
@@ -126,24 +126,6 @@ float TransferFunction::transfer(const float & channelData){
         return slope1 * channelData + intercept1;
         }
     }
-
-
-//    // if you are below
-//    if (absolute < b.x){
-//        return slope0 * channelData;
-//    }
-//
-//    else if (absolute < ( b.x + chainSettings.smooth )   && absolute > ( b.x - chainSettings.smooth ) )
-//    {
-//        //smoothed function
-//        return pow(pow(radius, 2.0f) - pow(channelData - circle_center_x, 2.0f),0.5f)+ circle_center_y;
-//
-//    }
-//    else
-//    {
-//        return slope1 * channelData + intercept1;
-//        }
-//    }
 
 
 
@@ -225,7 +207,7 @@ DynaClipAudioProcessor::DynaClipAudioProcessor()
                        .withOutput ("Output", juce::AudioChannelSet::stereo(), true)
                      #endif
                        ),
-oversamplingModule(2, oversampleFactor, juce::dsp::Oversampling<float>::FilterType::filterHalfBandPolyphaseIIR)
+oversamplingModule(2, 4, juce::dsp::Oversampling<float>::FilterType::filterHalfBandPolyphaseIIR)
 #endif
 {
 }
