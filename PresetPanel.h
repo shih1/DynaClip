@@ -1,9 +1,13 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "PresetManager.h"
 
 namespace Gui
 {
+
+using namespace juce;
+
     class PresetPanel : public Component, Button::Listener, ComboBox::Listener
     {
     public:

@@ -10,6 +10,7 @@
 
 #include <JuceHeader.h>
 #include "PluginProcessor.h"
+#include "PresetPanel.h"
 
 //==============================================================================
 /**
@@ -146,8 +147,8 @@ private:
        juce::Label kneeLabel;
 
        juce::Label titleLabel;
-    juce::Label makeupGainLabel;
-    juce::Label oversampleLabel;
+       juce::Label makeupGainLabel;
+       juce::Label oversampleLabel;
 
 
 

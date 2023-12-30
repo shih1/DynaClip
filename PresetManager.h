@@ -4,6 +4,8 @@
 
 namespace Service
 {
+using namespace juce;
+
     class PresetManager : ValueTree::Listener
     {
     public:
