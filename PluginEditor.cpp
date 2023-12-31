@@ -251,7 +251,9 @@ clipSliderAttachment(audioProcessor.apvts, "clip", clipSlider),
 makeupGainButton("makeupGain", juce::Colours::black, juce::Colours::black , juce::Colours::black),
 makeupGainButtonAttachment(audioProcessor.apvts, "makeupGain", makeupGainButton),
 oversampleButton("oversample", juce::Colours::black, juce::Colours::black , juce::Colours::black),
-oversampleButtonAttachment(audioProcessor.apvts, "oversample", oversampleButton)
+oversampleButtonAttachment(audioProcessor.apvts, "oversample", oversampleButton),
+presetManager(audioProcessor.apvts),
+presetPanel(presetManager)
 {
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
@@ -377,6 +379,11 @@ void DynaClipAudioProcessorEditor::resized()
     auto leftBuffer = bounds.removeFromLeft(bounds.getHeight() * 0.05);
     auto rightBuffer = bounds.removeFromRight(bounds.getHeight() * 0.05);
     
+    // preset
+    auto presetPanelArea = bounds.removeFromTop(bounds.getHeight()*0.10);
+    
+    presetPanel.setBounds(presetPanelArea);
+
     
     auto panel = bounds.removeFromRight(bounds.getWidth() * 0.25);
         
@@ -485,8 +492,8 @@ std::vector<juce::Component*> DynaClipAudioProcessorEditor::getComps (){
         &responseCurveComponent,
         &envelopeFollowerComponent,
         &makeupGainButton,
-        &oversampleButton
-
+        &oversampleButton,
+        &presetPanel
     };
 }
 

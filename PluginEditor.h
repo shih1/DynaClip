@@ -175,8 +175,9 @@ private:
 
         juce::ShapeButton oversampleButton;
         ButtonAttachment oversampleButtonAttachment;
-
- 
+    
+    Service::PresetManager presetManager;
+    Gui::PresetPanel presetPanel;
 
        std::vector<juce::Component*> getComps();
 
