@@ -306,6 +306,8 @@ void DynaClipAudioProcessor::releaseResources()
 {
     // When playback stops, you can use this as an opportunity to free up any
     // spare memory, etc.
+    
+    
 }
 
 #ifndef JucePlugin_PreferredChannelConfigurations
@@ -473,7 +475,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout DynaClipAudioProcessor::crea
     
     juce::AudioProcessorValueTreeState::ParameterLayout layout;
     
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("depth",1), "depth", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 1.f));
+    layout.add(std::make_unique<juce::  >(juce::ParameterID("depth",1), "depth", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 1.f));
     
     // this is really the Y of point C
     

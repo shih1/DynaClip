@@ -54,8 +54,7 @@ void EnvelopeFollowerComponent::paint (juce::Graphics& g)
         responseCurve.lineTo(responseArea.getX() + i, map(envelope[i]));
     }
     
-    g.setColour(Colours::green);
-    g.drawRoundedRectangle(responseArea.toFloat(), 10.f, 1.f);
+
 //    g.drawRounded
     g.setColour(Colours::white);
     g.strokePath(responseCurve, PathStrokeType(2.0f));
@@ -102,6 +101,15 @@ ResponseCurveComponent::ResponseCurveComponent(DynaClipAudioProcessor& p): audio
     startTimerHz(120);
 }
 
+ResponseCurveComponent::~ResponseCurveComponent()
+{
+    const auto& params = audioProcessor.getParameters();
+    
+    for (auto param : params){
+        param->removeListener(this);
+    }
+}
+
 void ResponseCurveComponent::mouseDown(const juce::MouseEvent& event)
 {
     // This function is called when the mouse button is pressed
@@ -119,14 +127,6 @@ void ResponseCurveComponent::mouseDown(const juce::MouseEvent& event)
     
 }
 
-ResponseCurveComponent::~ResponseCurveComponent()
-{
-    const auto& params = audioProcessor.getParameters();
-    
-    for (auto param : params){
-        param->removeListener(this);
-    }
-}
 
 void ResponseCurveComponent::parameterValueChanged (int parameterIndex, float newValue){
     parametersChanged.set(true);
@@ -199,47 +199,49 @@ void ResponseCurveComponent::paint (juce::Graphics& g)
 
     }
 
-
-
-void OtherLookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int width, int height, float sliderPos,
-                                         const float rotaryStartAngle, const float rotaryEndAngle, juce::Slider&) {
-    auto radius = (float) juce::jmin (width / 2, height / 2) - 4.0f;
-    auto centreX = (float) x + (float) width  * 0.5f;
-    auto centreY = (float) y + (float) height * 0.5f;
-    auto rx = centreX - radius;
-    auto ry = centreY - radius;
-    auto rw = radius * 2.0f;
-    auto angle = rotaryStartAngle + sliderPos * (rotaryEndAngle - rotaryStartAngle);
-    
-    
-    // fill
-    g.setColour (juce::Colours::black);
-    g.fillEllipse (rx, ry, rw, rw);
-
-    // outline
-    g.setColour (juce::Colours::white);
-    g.drawEllipse (rx, ry, rw, rw, 1.0f);
-    
-    juce::Path p;
-    auto pointerLength = radius * 0.4f;
-    auto pointerThickness = 2.0f;
-    p.addRectangle (-pointerThickness * 0.5f, -radius, pointerThickness, pointerLength);
-    p.applyTransform (juce::AffineTransform::rotation (angle).translated (centreX, centreY));
-    
-    // pointer
-    g.setColour (juce::Colours::white);
-    g.fillPath (p);
-
-    
-    
-}
+//
+//
+//void OtherLookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int width, int height, float sliderPos,
+//                                         const float rotaryStartAngle, const float rotaryEndAngle, juce::Slider&) {
+//    auto radius = (float) juce::jmin (width / 2, height / 2) - 4.0f;
+//    auto centreX = (float) x + (float) width  * 0.5f;
+//    auto centreY = (float) y + (float) height * 0.5f;
+//    auto rx = centreX - radius;
+//    auto ry = centreY - radius;
+//    auto rw = radius * 2.0f;
+//    auto angle = rotaryStartAngle + sliderPos * (rotaryEndAngle - rotaryStartAngle);
+//    
+//    
+//    // fill
+//    g.setColour (juce::Colours::black);
+//    g.fillEllipse (rx, ry, rw, rw);
+//
+//    // outline
+//    g.setColour (juce::Colours::white);
+//    g.drawEllipse (rx, ry, rw, rw, 1.0f);
+//    
+//    juce::Path p;
+//    auto pointerLength = radius * 0.4f;
+//    auto pointerThickness = 2.0f;
+//    p.addRectangle (-pointerThickness * 0.5f, -radius, pointerThickness, pointerLength);
+//    p.applyTransform (juce::AffineTransform::rotation (angle).translated (centreX, centreY));
+//    
+//    // pointer
+//    g.setColour (juce::Colours::white);
+//    g.fillPath (p);
+//
+//    
+//    
+//}
 
 
 DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor (DynaClipAudioProcessor& p)
     : AudioProcessorEditor (&p), audioProcessor (p),
+
+makeupGainButton("makeupGain", juce::Colours::black, juce::Colours::black , juce::Colours::black),
+oversampleButton("oversample", juce::Colours::black, juce::Colours::black , juce::Colours::black),
 responseCurveComponent(audioProcessor),
 envelopeFollowerComponent(audioProcessor),
-
 depthSliderAttachment(audioProcessor.apvts, "depth", depthSlider),
 timeSliderAttachment(audioProcessor.apvts, "time", timeSlider),
 kneeSliderAttachment(audioProcessor.apvts, "knee", kneeSlider),
@@ -248,16 +250,14 @@ outputGainSliderAttachment(audioProcessor.apvts, "outputGain", outputGainSlider)
 xSliderAttachment(audioProcessor.apvts, "x", xSlider),
 ySliderAttachment(audioProcessor.apvts, "y", ySlider),
 clipSliderAttachment(audioProcessor.apvts, "clip", clipSlider),
-makeupGainButton("makeupGain", juce::Colours::black, juce::Colours::black , juce::Colours::black),
 makeupGainButtonAttachment(audioProcessor.apvts, "makeupGain", makeupGainButton),
-oversampleButton("oversample", juce::Colours::black, juce::Colours::black , juce::Colours::black),
 oversampleButtonAttachment(audioProcessor.apvts, "oversample", oversampleButton),
 presetManager(audioProcessor.apvts),
 presetPanel(presetManager)
 {
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
-    setLookAndFeel (&otherLookAndFeel);
+//    setLookAndFeel (&otherLookAndFeel);
 
     
     DynaClipAudioProcessorEditor::setResizable(true, true);
@@ -268,45 +268,49 @@ presetPanel(presetManager)
         addAndMakeVisible(comp);
     }
     
-    depthLabel.setText ("depth", juce::dontSendNotification);
-    depthLabel.attachToComponent (&depthSlider, true);
-    depthLabel.setJustificationType(juce::Justification::centred);
-    depthLabel.setFont(juce::Font(16.0f));
+    dryWetLabel.setText ("d/w", juce::dontSendNotification);
+    dryWetLabel.attachToComponent (&depthSlider, true);
+    dryWetLabel.setJustificationType(juce::Justification::centred);
+    dryWetLabel.setFont(juce::Font(12.0f));
     
     
-    timeLabel.setText ("time", juce::dontSendNotification);
+    timeLabel.setText ("smooth", juce::dontSendNotification);
     timeLabel.attachToComponent (&timeSlider, true);
     timeLabel.setJustificationType(juce::Justification::centred);
-    timeLabel.setFont(juce::Font(16.0f));
+    timeLabel.setFont(juce::Font(12.0f));
     
+    kneeLabel.setText ("knee", juce::dontSendNotification);
+    kneeLabel.attachToComponent (&kneeSlider, true);
+    kneeLabel.setJustificationType(juce::Justification::centred);
+    kneeLabel.setFont(juce::Font(12.0f));
 
     
-    inputGainLabel.setText ("inputGain", juce::dontSendNotification);
+    inputGainLabel.setText ("inputGain (dB)", juce::dontSendNotification);
     inputGainLabel.attachToComponent (&inputGainSlider, true);
     inputGainLabel.setJustificationType(juce::Justification::centred);
-    inputGainLabel.setFont(juce::Font(16.0f));
+    inputGainLabel.setFont(juce::Font(12.0f));
     
     
     
     
-//    outputGainLabel.setText ("outputGain", juce::dontSendNotification);
-//    outputGainLabel.attachToComponent (&outputGainSlider, true);
-//    outputGainLabel.setJustificationType(juce::Justification::centred);
-//    outputGainLabel.setFont(juce::Font(16.0f));
-//
+    outputGainLabel.setText ("outputGain (dB)", juce::dontSendNotification);
+    outputGainLabel.attachToComponent (&outputGainSlider, true);
+    outputGainLabel.setJustificationType(juce::Justification::centred);
+    outputGainLabel.setFont(juce::Font(12.0f));
+
     
     
     
     yLabel.setText ("Y", juce::dontSendNotification);
     yLabel.attachToComponent (&ySlider, true);
-    yLabel.setJustificationType(juce::Justification::bottom);
-    yLabel.setFont(juce::Font(16.0f));
+    yLabel.setJustificationType(juce::Justification::centredBottom);
+    yLabel.setFont(juce::Font(12.0f));
     
     
     xLabel.setText ("X", juce::dontSendNotification);
     xLabel.attachToComponent (&xSlider, true);
-    xLabel.setJustificationType(juce::Justification::bottom);
-    xLabel.setFont(juce::Font(16.0f));
+    xLabel.setJustificationType(juce::Justification::centredLeft);
+    xLabel.setFont(juce::Font(12.0f));
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
     
@@ -345,12 +349,12 @@ presetPanel(presetManager)
     oversampleLabel.setJustificationType(juce::Justification::centredLeft);
     oversampleLabel.attachToComponent (&oversampleButton, true);
     oversampleLabel.setFont(juce::Font(12.0f));
-    addAndMakeVisible (oversampleLabel);
+//    addAndMakeVisible (oversampleLabel);
     //look and feel color
 //    otherLookAndFeel.setColour (juce::Slider::thumbColourId, juce::Colours::black);
 //    xSlider.setLookAndFeel (&otherLookAndFeel);
 
-    setSize (1000, 800);
+    setSize (500, 800);
 }
 
 DynaClipAudioProcessorEditor::~DynaClipAudioProcessorEditor()
@@ -385,18 +389,18 @@ void DynaClipAudioProcessorEditor::resized()
     presetPanel.setBounds(presetPanelArea);
 
     
-    auto panel = bounds.removeFromRight(bounds.getWidth() * 0.25);
+    auto panel = bounds.removeFromBottom(bounds.getHeight() * 0.2);
         
-    auto depthArea = panel.removeFromTop(panel.getHeight()*0.20);
+    auto depthArea = panel.removeFromLeft(panel.getWidth()*0.20);
     depthSlider.setBounds(depthArea);
     
-    auto timeArea = panel.removeFromTop(panel.getHeight()*0.25);
+    auto timeArea = panel.removeFromLeft(panel.getWidth()*0.25);
     timeSlider.setBounds(timeArea);
 
-    auto kneeArea = panel.removeFromTop(panel.getHeight()*0.33);
+    auto kneeArea = panel.removeFromLeft(panel.getWidth()*0.33);
     kneeSlider.setBounds(kneeArea);
     
-    auto inputGainArea = panel.removeFromTop(panel.getHeight()*0.5);
+    auto inputGainArea = panel.removeFromLeft(panel.getWidth()*0.5);
     inputGainSlider.setBounds(inputGainArea);
 
     outputGainSlider.setBounds(panel);
@@ -454,23 +458,45 @@ void DynaClipAudioProcessorEditor::resized()
       
       //position labels
       
-      
+//
       juce::Rectangle<int> sliderBounds = depthSlider.getBoundsInParent();
       int sliderX = sliderBounds.getX();
       int sliderY = sliderBounds.getY();
-      depthLabel.setBounds (sliderX+30,  sliderY, depthSlider.getTextBoxWidth(),  depthSlider.getTextBoxHeight());
+      dryWetLabel.setBounds (sliderX-20,  sliderY, depthSlider.getTextBoxWidth(),  depthSlider.getTextBoxHeight());
 
-      
+//
       sliderBounds = timeSlider.getBoundsInParent();
       sliderX = sliderBounds.getX();
       sliderY = sliderBounds.getY();
-      timeLabel.setBounds (sliderX+30,  sliderY, timeSlider.getTextBoxWidth(),  timeSlider.getTextBoxHeight());
+      timeLabel.setBounds (sliderX-10,  sliderY, timeSlider.getTextBoxWidth(),  timeSlider.getTextBoxHeight());
+//
+//
+    sliderBounds = kneeSlider.getBoundsInParent();
+    sliderX = sliderBounds.getX();
+    sliderY = sliderBounds.getY();
+    kneeLabel.setBounds (sliderX-20,  sliderY, kneeSlider.getTextBoxWidth(),  kneeSlider.getTextBoxHeight());
+    
+    sliderBounds = inputGainSlider.getBoundsInParent();
+    sliderX = sliderBounds.getX();
+    sliderY = sliderBounds.getY();
+    inputGainLabel.setBounds (sliderX-10,  sliderY, inputGainSlider.getTextBoxWidth(),  inputGainSlider.getTextBoxHeight());
 
-      
-      sliderBounds = inputGainSlider.getBoundsInParent();
-      sliderX = sliderBounds.getX();
-      sliderY = sliderBounds.getY();
-      inputGainLabel.setBounds (sliderX+30,  sliderY, inputGainSlider.getTextBoxWidth(),  inputGainSlider.getTextBoxHeight());
+    sliderBounds = outputGainSlider.getBoundsInParent();
+    sliderX = sliderBounds.getX();
+    sliderY = sliderBounds.getY();
+    outputGainLabel.setBounds (sliderX-10,  sliderY, outputGainSlider.getTextBoxWidth(),  outputGainSlider.getTextBoxHeight());
+    
+    
+//    sliderBounds = ySlider.getBoundsInParent();
+//    sliderX = sliderBounds.getX();
+//    sliderY = sliderBounds.getY();
+//    yLabel.setBounds (sliderX+10,  sliderY, ySlider.getTextBoxWidth(),  ySlider.getTextBoxHeight());
+//
+    
+//      sliderBounds = inputGainSlider.getBoundsInParent();
+//      sliderX = sliderBounds.getX();
+//      sliderY = sliderBounds.getY();
+//      inputGainLabel.setBounds (sliderX+30,  sliderY, inputGainSlider.getTextBoxWidth(),  inputGainSlider.getTextBoxHeight());
 
     
 
@@ -492,7 +518,7 @@ std::vector<juce::Component*> DynaClipAudioProcessorEditor::getComps (){
         &responseCurveComponent,
         &envelopeFollowerComponent,
         &makeupGainButton,
-        &oversampleButton,
+//        &oversampleButton,
         &presetPanel
     };
 }

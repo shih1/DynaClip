@@ -93,18 +93,18 @@ private:
 };
 
 
-class OtherLookAndFeel : public juce::LookAndFeel_V4
-{
-public:
-    OtherLookAndFeel()
-    {
-        setColour (juce::Slider::thumbColourId, juce::Colours::black);
-    }
-    
-    void drawRotarySlider (juce::Graphics& g, int x, int y, int width, int height, float sliderPos,
-                           const float rotaryStartAngle, const float rotaryEndAngle, juce::Slider&) override;
-};
-    
+//class OtherLookAndFeel : public juce::LookAndFeel_V4
+//{
+//public:
+//    OtherLookAndFeel()
+//    {
+//        setColour (juce::Slider::thumbColourId, juce::Colours::black);
+//    }
+//
+//    void drawRotarySlider (juce::Graphics& g, int x, int y, int width, int height, float sliderPos,
+//                           const float rotaryStartAngle, const float rotaryEndAngle, juce::Slider&) override;
+//};
+//
     
     
 class DynaClipAudioProcessorEditor  : public juce::AudioProcessorEditor
@@ -124,7 +124,7 @@ private:
 
     TransferFunction transferFunction;
     
-    OtherLookAndFeel otherLookAndFeel;
+//    OtherLookAndFeel otherLookAndFeel;
        
        CustomRotarySlider depthSlider;
        CustomRotarySlider timeSlider;
@@ -136,15 +136,18 @@ private:
        CustomVerticalSlider ySlider;
        CustomVerticalSlider clipSlider;
 
+    juce::ShapeButton makeupGainButton;
+    juce::ShapeButton oversampleButton;
 
-       juce::Label depthLabel;
+       juce::Label dryWetLabel;
        juce::Label timeLabel;
+       juce::Label kneeLabel;
        juce::Label inputGainLabel;
-//       juce::Label outputGainLabel;
+       juce::Label outputGainLabel;
        
        juce::Label xLabel;
        juce::Label yLabel;
-       juce::Label kneeLabel;
+//       juce::Label kneeLabel;
 
        juce::Label titleLabel;
        juce::Label makeupGainLabel;
@@ -170,10 +173,8 @@ private:
        Attachment clipSliderAttachment;
     
     
-       juce::ShapeButton makeupGainButton;
        ButtonAttachment makeupGainButtonAttachment;
 
-        juce::ShapeButton oversampleButton;
         ButtonAttachment oversampleButtonAttachment;
     
     Service::PresetManager presetManager;
