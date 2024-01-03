@@ -64,83 +64,61 @@ void EnvelopeFollowerComponent::paint (juce::Graphics& g)
     }
 
 
-void EnvelopeFollowerComponent::parameterValueChanged (int parameterIndex, float newValue){
-    parametersChanged.set(true);
-}
 
 EnvelopeFollowerComponent::EnvelopeFollowerComponent(DynaClipAudioProcessor& p): audioProcessor(p){
-    const auto& params = audioProcessor.getParameters();
-    
-    for (auto param : params){
-        param->addListener(this);
-    }
+
     startTimerHz(60);
-    
-    
-    
+
 }
 
 
 EnvelopeFollowerComponent::~EnvelopeFollowerComponent()
 {
-    const auto& params = audioProcessor.getParameters();
+    stopTimer();
     
-    for (auto param : params){
-        param->removeListener(this);
-    }
 }
 
 ResponseCurveComponent::ResponseCurveComponent(DynaClipAudioProcessor& p): audioProcessor(p){
     
-    setInterceptsMouseClicks(true, true);
+//    setInterceptsMouseClicks(true, true);
     
-    const auto& params = audioProcessor.getParameters();
-    for (auto param : params){
-        param->addListener(this);
-    }
+
     startTimerHz(120);
 }
 
 ResponseCurveComponent::~ResponseCurveComponent()
 {
-    const auto& params = audioProcessor.getParameters();
-    
-    for (auto param : params){
-        param->removeListener(this);
-    }
+    stopTimer();
+
 }
 
-void ResponseCurveComponent::mouseDown(const juce::MouseEvent& event)
-{
-    // This function is called when the mouse button is pressed
-    // Add your code here to handle the click event
-//    juce::AlertWindow::showMessageBox(juce::AlertWindow::InfoIcon,
-//                                      "Clickable Box",
-//                                      "Box Clicked!");
-    int relativeX = event.getMouseDownX();
-    int relativeY = event.getMouseDownY();
-    std::cout <<"click detected" << std::endl;
-    std::cout <<"X: " << relativeX << std::endl;
-    std::cout <<"Y: " << relativeY << std::endl;
-    
-    float y = (getHeight()-relativeY)/getHeight();
-    
-}
+//void ResponseCurveComponent::mouseDown(const juce::MouseEvent& event)
+//{
+//    // This function is called when the mouse button is pressed
+//    // Add your code here to handle the click event
+////    juce::AlertWindow::showMessageBox(juce::AlertWindow::InfoIcon,
+////                                      "Clickable Box",
+////                                      "Box Clicked!");
+//    int relativeX = event.getMouseDownX();
+//    int relativeY = event.getMouseDownY();
+//    std::cout <<"click detected" << std::endl;
+//    std::cout <<"X: " << relativeX << std::endl;
+//    std::cout <<"Y: " << relativeY << std::endl;
+//
+//    float y = (getHeight()-relativeY)/getHeight();
+//
+//}
 
-
-void ResponseCurveComponent::parameterValueChanged (int parameterIndex, float newValue){
-    parametersChanged.set(true);
-}
 
 void ResponseCurveComponent::timerCallback(){
     // this is where the visual is updated on a 60hz refresh rate
     
     // get the settings from the processor
-     a = audioProcessor.getTransferFunction().a;    //transfer the line
-     b = audioProcessor.getTransferFunction().b;    //transfer the line
-     c = audioProcessor.getTransferFunction().c;    //transfer the line
+//     a = audioProcessor.getTransferFunction().a;    //transfer the line
+//     b = audioProcessor.getTransferFunction().b;    //transfer the line
+//     c = audioProcessor.getTransferFunction().c;    //transfer the line
     // update the transfer Funtion
-    transferFunction = audioProcessor.getTransferFunction();
+//    transferFunction = audioProcessor.getTransferFunction();
     repaint();
 
 
@@ -162,7 +140,7 @@ void ResponseCurveComponent::paint (juce::Graphics& g)
     std::vector<double> mags;
     
     for(float i = 0; i < w; i++){
-        mags.push_back(transferFunction.transfer( i/w));
+        mags.push_back(audioProcessor.transferFunction.transfer(i/w));
     }
     
     Path responseCurve;
@@ -251,15 +229,16 @@ xSliderAttachment(audioProcessor.apvts, "x", xSlider),
 ySliderAttachment(audioProcessor.apvts, "y", ySlider),
 clipSliderAttachment(audioProcessor.apvts, "clip", clipSlider),
 makeupGainButtonAttachment(audioProcessor.apvts, "makeupGain", makeupGainButton),
-oversampleButtonAttachment(audioProcessor.apvts, "oversample", oversampleButton),
-presetManager(audioProcessor.apvts),
-presetPanel(presetManager)
+//oversampleButtonAttachment(audioProcessor.apvts, "oversample", oversampleButton),
+//presetManager(audioProcessor.apvts),
+presetPanel(p.getPresetManager())
 {
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
 //    setLookAndFeel (&otherLookAndFeel);
 
-    
+    getLookAndFeel().setColour (juce::Slider::thumbColourId, juce::Colours::lightgrey);
+
     DynaClipAudioProcessorEditor::setResizable(true, true);
     DynaClipAudioProcessorEditor::setResizeLimits(500, 250, 1000, 800);
     
@@ -268,13 +247,13 @@ presetPanel(presetManager)
         addAndMakeVisible(comp);
     }
     
-    dryWetLabel.setText ("d/w", juce::dontSendNotification);
+    dryWetLabel.setText ("dry/wet", juce::dontSendNotification);
     dryWetLabel.attachToComponent (&depthSlider, true);
     dryWetLabel.setJustificationType(juce::Justification::centred);
     dryWetLabel.setFont(juce::Font(12.0f));
     
     
-    timeLabel.setText ("smooth", juce::dontSendNotification);
+    timeLabel.setText ("smooth (ms)", juce::dontSendNotification);
     timeLabel.attachToComponent (&timeSlider, true);
     timeLabel.setJustificationType(juce::Justification::centred);
     timeLabel.setFont(juce::Font(12.0f));
@@ -441,6 +420,9 @@ void DynaClipAudioProcessorEditor::resized()
 
       responseCurveComponent.setBounds(responseArea);
       envelopeFollowerComponent.setBounds(envelopeFollower);
+    
+    
+    
 //
 //      auto lowCutArea = bounds.removeFromLeft(bounds.getWidth() * 0.33);
 //      auto highCutArea = bounds.removeFromRight(bounds.getWidth() * 0.5);
@@ -505,7 +487,7 @@ void DynaClipAudioProcessorEditor::resized()
 
 
 std::vector<juce::Component*> DynaClipAudioProcessorEditor::getComps (){
-    
+
     return{
         &depthSlider,
         &timeSlider,
@@ -522,9 +504,3 @@ std::vector<juce::Component*> DynaClipAudioProcessorEditor::getComps (){
         &presetPanel
     };
 }
-
-
-void ResponseCurveComponent::parameterGestureChanged (int parameterIndex, bool gestureIsStarting){
-    
-}
-

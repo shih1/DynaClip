@@ -46,50 +46,42 @@ struct CustomHorizontalSlider : juce::Slider
 
 
 
-struct EnvelopeFollowerComponent: juce::Component, juce::AudioProcessorParameter:: Listener,
+struct EnvelopeFollowerComponent: juce::Component,
 juce::Timer{
     EnvelopeFollowerComponent(DynaClipAudioProcessor&);
     ~EnvelopeFollowerComponent();
     
-    void parameterValueChanged (int parameterIndex, float newValue)override;
-    void parameterGestureChanged (int parameterIndex, bool gestureIsStarting) override{}
-   
-   
    void timerCallback() override;
     void paint(juce::Graphics &g) override;
 private:
     std::vector<float> envelope;
     DynaClipAudioProcessor& audioProcessor;
-    juce::Atomic<bool> parametersChanged{false};
 };
 
 
-struct ResponseCurveComponent: juce::Component, juce::AudioProcessorParameter:: Listener,
+struct ResponseCurveComponent: juce::Component, 
 juce::Timer{
     ResponseCurveComponent(DynaClipAudioProcessor&);
     ~ResponseCurveComponent();
-    
-    void parameterValueChanged (int parameterIndex, float newValue)override;
-   void parameterGestureChanged (int parameterIndex, bool gestureIsStarting) override;
    
    
    void timerCallback() override;
     void paint(juce::Graphics &g) override;
     
-    void mouseDown(const juce::MouseEvent& event) override;
+//    void mouseDown(const juce::MouseEvent& event) override;
 
 private:
     
-    
-    Point a;
-    Point b;
-    Point c;
-    float radius;
-    
-    TransferFunction transferFunction;
+//    
+//    Point a;
+//    Point b;
+//    Point c;
+//    float radius;
+//    
+//    TransferFunction transferFunction;
     
     DynaClipAudioProcessor& audioProcessor;
-    juce::Atomic<bool> parametersChanged{false};
+//    juce::Atomic<bool> parametersChanged{false};
 };
 
 
@@ -121,8 +113,6 @@ private:
     // This reference is provided as a quick way for your editor to
     // access the processor object that created it.
     DynaClipAudioProcessor& audioProcessor;
-
-    TransferFunction transferFunction;
     
 //    OtherLookAndFeel otherLookAndFeel;
        
@@ -174,10 +164,6 @@ private:
     
     
        ButtonAttachment makeupGainButtonAttachment;
-
-        ButtonAttachment oversampleButtonAttachment;
-    
-    Service::PresetManager presetManager;
     Gui::PresetPanel presetPanel;
 
        std::vector<juce::Component*> getComps();

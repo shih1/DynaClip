@@ -9,6 +9,7 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "PresetPanel.h"
 
 //==============================================================================
 
@@ -149,14 +150,20 @@ public:
     float getCurrentAbsValue(){return currentAbsValue;}
 
         
-    
+    TransferFunction transferFunction;
+    Service::PresetManager& getPresetManager() { return *presetManager; }
+
 private:
     
-    TransferFunction transferFunction;
     
     juce::dsp::Oversampling<float> oversamplingModule;
     
+    
     juce::SmoothedValue<float> mySmoothedValue{0.0f};
+    
+    
+    std::unique_ptr<Service::PresetManager> presetManager;
+
 //    float inputGain = 0.f;
 //    float outputGain = 0.f;
     float currentAbsValue;

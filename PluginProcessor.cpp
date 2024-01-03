@@ -116,6 +116,7 @@ float TransferFunction::transfer(const float & channelData){
 
         }
         
+
         
         return Circle(channelData, h, k, radius);
         
@@ -123,7 +124,12 @@ float TransferFunction::transfer(const float & channelData){
     }
     else
     {
-        return slope1 * channelData + intercept1;
+        float tmp = slope1 * channelData + intercept1;
+        if (tmp > 1.0f){
+            return 1.0f;
+        }
+        return tmp
+        ;
         }
     }
 
@@ -161,7 +167,7 @@ void TransferFunction::update(const ChainSettings& chainSettings, const float & 
 //    c.y = chainSettings.depth;
     c.y = 1.f - (1-chainSettings.clip) - smoothedSignal;
 
-    if (c.y < 0.f){
+    if (c.y <= 0.f){
         c.y  = 0.f;
     }
 
@@ -169,7 +175,7 @@ void TransferFunction::update(const ChainSettings& chainSettings, const float & 
     b.y = chainSettings.y;
 
     // recitifer
-    if (c.y  < b.y){
+    if (c.y  <= b.y){
         b.y = c.y;
     }
 
@@ -210,7 +216,14 @@ DynaClipAudioProcessor::DynaClipAudioProcessor()
 oversamplingModule(2, 4, juce::dsp::Oversampling<float>::FilterType::filterHalfBandPolyphaseIIR)
 #endif
 {
+    apvts.state.setProperty(Service::PresetManager::presetNameProperty, "", nullptr);
+    apvts.state.setProperty("version", ProjectInfo::versionString, nullptr);
+
+    presetManager = std::make_unique<Service::PresetManager>(apvts);
+
 }
+
+
 
 DynaClipAudioProcessor::~DynaClipAudioProcessor()
 {
@@ -441,12 +454,18 @@ void DynaClipAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
     // You should use this method to store your parameters in the memory block.
     // You could do that either as raw data, or use the XML or ValueTree classes
     // as intermediaries to make it easy to save and load complex data.
+    const auto state = apvts.copyState();
+    const auto xml(state.createXml());
+    copyXmlToBinary(*xml, destData);
 }
 
 void DynaClipAudioProcessor::setStateInformation (const void* data, int sizeInBytes)
 {
-    // You should use this method to restore your parameters from this memory block,
-    // whose contents will have been created by the getStateInformation() call.
+    const auto xmlState = getXmlFromBinary(data, sizeInBytes);
+    if (xmlState == nullptr)
+        return;
+    const auto newTree = juce::ValueTree::fromXml(*xmlState);
+    apvts.replaceState(newTree);
 }
 
 
@@ -475,7 +494,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout DynaClipAudioProcessor::crea
     
     juce::AudioProcessorValueTreeState::ParameterLayout layout;
     
-    layout.add(std::make_unique<juce::  >(juce::ParameterID("depth",1), "depth", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 1.f));
+    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("depth",1), "depth", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 1.f));
     
     // this is really the Y of point C
     
