@@ -10,6 +10,7 @@
 
 #include <JuceHeader.h>
 #include "PluginProcessor.h"
+#include "PresetPanel.h"
 
 //==============================================================================
 /**
@@ -20,54 +21,84 @@ struct CustomRotarySlider : juce::Slider
     CustomRotarySlider()   : juce::Slider(
                                           juce::Slider::SliderStyle::RotaryHorizontalVerticalDrag,
                                           juce::Slider::TextEntryBoxPosition::TextBoxBelow){
+
+        
+    }
+};
+
+struct CustomVerticalSlider : juce::Slider
+{
+    CustomVerticalSlider()   : juce::Slider(
+                                          juce::Slider::SliderStyle::LinearVertical,
+                                          juce::Slider::TextEntryBoxPosition::NoTextBox){
+
+    }
+};
+
+struct CustomHorizontalSlider : juce::Slider
+{
+    CustomHorizontalSlider()   : juce::Slider(
+                                          juce::Slider::SliderStyle::LinearHorizontal,
+                                          juce::Slider::TextEntryBoxPosition::NoTextBox){
         
     }
 };
 
 
-struct EnvelopeFollowerComponent: juce::Component, juce::AudioProcessorParameter:: Listener,
+
+struct EnvelopeFollowerComponent: juce::Component,
 juce::Timer{
     EnvelopeFollowerComponent(DynaClipAudioProcessor&);
     ~EnvelopeFollowerComponent();
     
-    void parameterValueChanged (int parameterIndex, float newValue)override;
-    void parameterGestureChanged (int parameterIndex, bool gestureIsStarting) override{}
-   
-   
    void timerCallback() override;
     void paint(juce::Graphics &g) override;
 private:
     std::vector<float> envelope;
     DynaClipAudioProcessor& audioProcessor;
-    juce::Atomic<bool> parametersChanged{false};
 };
 
 
-struct ResponseCurveComponent: juce::Component, juce::AudioProcessorParameter:: Listener,
+struct ResponseCurveComponent: juce::Component, 
 juce::Timer{
     ResponseCurveComponent(DynaClipAudioProcessor&);
     ~ResponseCurveComponent();
-    
-    void parameterValueChanged (int parameterIndex, float newValue)override;
-   void parameterGestureChanged (int parameterIndex, bool gestureIsStarting) override;
    
    
    void timerCallback() override;
     void paint(juce::Graphics &g) override;
+    
+//    void mouseDown(const juce::MouseEvent& event) override;
+
 private:
     
-    
-    Point a;
-    Point b;
-    Point c;
-    float radius;
-    
-    TransferFunction transferFunction;
+//    
+//    Point a;
+//    Point b;
+//    Point c;
+//    float radius;
+//    
+//    TransferFunction transferFunction;
     
     DynaClipAudioProcessor& audioProcessor;
-    juce::Atomic<bool> parametersChanged{false};
+//    juce::Atomic<bool> parametersChanged{false};
 };
 
+
+//class OtherLookAndFeel : public juce::LookAndFeel_V4
+//{
+//public:
+//    OtherLookAndFeel()
+//    {
+//        setColour (juce::Slider::thumbColourId, juce::Colours::black);
+//    }
+//
+//    void drawRotarySlider (juce::Graphics& g, int x, int y, int width, int height, float sliderPos,
+//                           const float rotaryStartAngle, const float rotaryEndAngle, juce::Slider&) override;
+//};
+//
+    
+    
 class DynaClipAudioProcessorEditor  : public juce::AudioProcessorEditor
 {
 public:
@@ -82,28 +113,36 @@ private:
     // This reference is provided as a quick way for your editor to
     // access the processor object that created it.
     DynaClipAudioProcessor& audioProcessor;
+    
+//    OtherLookAndFeel otherLookAndFeel;
+       
+       CustomRotarySlider depthSlider;
+       CustomRotarySlider timeSlider;
+       CustomRotarySlider kneeSlider;
+       CustomRotarySlider inputGainSlider;
+       CustomRotarySlider outputGainSlider;
 
-    TransferFunction transferFunction;
+       CustomHorizontalSlider xSlider;
+       CustomVerticalSlider ySlider;
+       CustomVerticalSlider clipSlider;
 
-       
-       CustomRotarySlider thresholdSlider;
-       CustomRotarySlider ratioSlider;
-       CustomRotarySlider attackSlider;
-       CustomRotarySlider releaseSlider;
-       
-       CustomRotarySlider boomSlider;
-       CustomRotarySlider crunchSlider;
-       CustomRotarySlider smoothSlider;
+    juce::ShapeButton makeupGainButton;
+    juce::ShapeButton oversampleButton;
 
+       juce::Label dryWetLabel;
+       juce::Label timeLabel;
+       juce::Label kneeLabel;
+       juce::Label inputGainLabel;
+       juce::Label outputGainLabel;
        
-       juce::Label thresholdLabel;
-       juce::Label ratioLabel;
-       juce::Label attackLabel;
-       juce::Label releaseLabel;
-       
-       juce::Label boomLabel;
-       juce::Label crunchLabel;
-       juce::Label smoothLabel;
+       juce::Label xLabel;
+       juce::Label yLabel;
+//       juce::Label kneeLabel;
+
+       juce::Label titleLabel;
+       juce::Label makeupGainLabel;
+       juce::Label oversampleLabel;
+
 
 
        ResponseCurveComponent responseCurveComponent;
@@ -111,15 +150,21 @@ private:
        
        using APVTS = juce::AudioProcessorValueTreeState;
        using Attachment = APVTS::SliderAttachment;
-       
-       Attachment thresholdSliderAttachment;
-       Attachment ratioSliderAttachment;
-       Attachment attackSliderAttachment;
-       Attachment releaseSliderAttachment;
+        using ButtonAttachment = APVTS::ButtonAttachment;
 
-       Attachment boomSliderAttachment;
-       Attachment crunchSliderAttachment;
-       Attachment smoothSliderAttachment;
+       Attachment depthSliderAttachment;
+       Attachment timeSliderAttachment;
+       Attachment kneeSliderAttachment;
+       Attachment inputGainSliderAttachment;
+       Attachment outputGainSliderAttachment;
+
+       Attachment xSliderAttachment;
+       Attachment ySliderAttachment;
+       Attachment clipSliderAttachment;
+    
+    
+       ButtonAttachment makeupGainButtonAttachment;
+    Gui::PresetPanel presetPanel;
 
        std::vector<juce::Component*> getComps();
 
