@@ -14,6 +14,7 @@
 //==============================================================================
 
 
+namespace yo{
 struct Point {
   float x;
   float y;
@@ -25,9 +26,10 @@ struct Point {
   Point(float x, float y) : x(x), y(y) {}
 };
 
+}
 struct Vector {
     
-    Vector (Point origin, Point dest){
+    Vector (yo::Point origin, yo::Point dest){
         x = dest.x - origin.x;
         y = dest.y - origin.y;
     }
@@ -77,9 +79,9 @@ struct ChainSettings{
 };
 
 struct TransferFunction{
-    Point a{ 0, 0};
-    Point b{ 0.5f,0.5f };
-    Point c{ 1.f,0.5f };
+    yo::Point a{ 0, 0};
+    yo::Point b{ 0.5f,0.5f };
+    yo::Point c{ 1.f,0.5f };
     float radius;
     void update(const ChainSettings& chainSettings, const float & smoothedSignal);
     
