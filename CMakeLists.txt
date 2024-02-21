@@ -8,6 +8,46 @@ project(DynaClipv0 VERSION 1.0.0)
 
 add_subdirectory(JUCE)                    # If you've put JUCE in a subdirectory called JUCE
 
+
+# Change this option to set the JS Interpreter/Engine you wish to run React-JUCE against.
+set(REACTJUCE_JS_LIBRARY DUKTAPE CACHE STRING "HERMES")
+
+
+juce_add_module(react_juce)
+
+if (REACTJUCE_JS_LIBRARY STREQUAL "HERMES")
+    add_subdirectory(react_juce/hermes)
+
+    target_compile_definitions(
+        react_juce
+        INTERFACE
+        REACTJUCE_USE_HERMES=1
+    )
+
+    #TODO: We should be able to remove this include bloc once the following PR is merged
+    #      over at hermes upstream: https://github.com/facebook/hermes/pull/454
+    target_include_directories(
+        react_juce
+        INTERFACE
+        react_juce/hermes/API/
+        react_juce/hermes/public/
+    )
+
+    target_link_libraries(
+        react_juce
+        INTERFACE
+        hermesapi
+    )
+elseif (REACTJUCE_JS_LIBRARY STREQUAL "QUICKJS")
+    #TODO: Add QuickJS cmake settings/includes here.
+elseif (REACTJUCE_JS_LIBRARY STREQUAL "DUKTAPE")
+    target_compile_definitions(
+        react_juce
+        INTERFACE
+        REACTJUCE_USE_DUKTAPE=1
+    )
+endif()
+
 juce_add_plugin(${PROJECT_NAME}
     # VERSION ...                               # Set this if the plugin version is different to the project version
 
@@ -25,7 +65,8 @@ juce_add_plugin(${PROJECT_NAME}
     HARDENED_RUNTIME_ENABLED TRUE
     HARDENED_RUNTIME_OPTIONS "com.apple.security.device.audio-input"
 
-    FORMATS VST3 AU               # The formats to build. Other valid formats are: AAX Unity VST AU AUv3
+#    FORMATS VST3 AU               # The formats to build. Other valid formats are: AAX Unity VST AU AUv3
+    FORMATS Standalone
     PRODUCT_NAME "DynaClipv0"
     )        # The name of the final executable, which can differ from the target name
 
@@ -78,7 +119,10 @@ target_link_libraries(DynaClipv0
         # AudioPluginData           # If we'd created a binary data target, we'd link to it here
         juce::juce_audio_utils
         juce::juce_dsp
+        react_juce
     PUBLIC
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
         juce::juce_recommended_warning_flags)
+
+

@@ -445,6 +445,7 @@ bool DynaClipAudioProcessor::hasEditor() const
 
 juce::AudioProcessorEditor* DynaClipAudioProcessor::createEditor()
 {
+
     return new DynaClipAudioProcessorEditor (*this);
 }
 

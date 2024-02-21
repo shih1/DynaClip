@@ -167,6 +167,8 @@ private:
     Gui::PresetPanel presetPanel;
 
        std::vector<juce::Component*> getComps();
+       
+    reactjuce::ReactApplicationRoot appRoot;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (DynaClipAudioProcessorEditor)
 };

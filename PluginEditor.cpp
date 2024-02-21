@@ -233,107 +233,102 @@ makeupGainButtonAttachment(audioProcessor.apvts, "makeupGain", makeupGainButton)
 //presetManager(audioProcessor.apvts),
 presetPanel(p.getPresetManager())
 {
-    // Make sure that before the constructor has finished, you've set the
-    // editor's size to whatever you need it to be.
-//    setLookAndFeel (&otherLookAndFeel);
+        File bundle = File("/Users/yoshih/Software/DynaClip/jsui/build/js/main.js");
 
-    getLookAndFeel().setColour (juce::Slider::thumbColourId, juce::Colours::lightgrey);
+        addAndMakeVisible(appRoot);
+        setSize(400, 300);
 
-    DynaClipAudioProcessorEditor::setResizable(true, true);
-    DynaClipAudioProcessorEditor::setResizeLimits(500, 250, 1000, 800);
-    
-    for (auto*comp: getComps())
-    {
-        addAndMakeVisible(comp);
-    }
-    
-    dryWetLabel.setText ("dry/wet", juce::dontSendNotification);
-    dryWetLabel.attachToComponent (&depthSlider, true);
-    dryWetLabel.setJustificationType(juce::Justification::centred);
-    dryWetLabel.setFont(juce::Font(12.0f));
-    
-    
-    timeLabel.setText ("smooth (ms)", juce::dontSendNotification);
-    timeLabel.attachToComponent (&timeSlider, true);
-    timeLabel.setJustificationType(juce::Justification::centred);
-    timeLabel.setFont(juce::Font(12.0f));
-    
-    kneeLabel.setText ("knee", juce::dontSendNotification);
-    kneeLabel.attachToComponent (&kneeSlider, true);
-    kneeLabel.setJustificationType(juce::Justification::centred);
-    kneeLabel.setFont(juce::Font(12.0f));
+//     getLookAndFeel().setColour (juce::Slider::thumbColourId, juce::Colours::lightgrey);
 
+//     DynaClipAudioProcessorEditor::setResizable(true, true);
+//     DynaClipAudioProcessorEditor::setResizeLimits(500, 250, 1000, 800);
     
-    inputGainLabel.setText ("inputGain (dB)", juce::dontSendNotification);
-    inputGainLabel.attachToComponent (&inputGainSlider, true);
-    inputGainLabel.setJustificationType(juce::Justification::centred);
-    inputGainLabel.setFont(juce::Font(12.0f));
+//     for (auto*comp: getComps())
+//     {
+//         addAndMakeVisible(comp);
+//     }
+    
+//     dryWetLabel.setText ("dry/wet", juce::dontSendNotification);
+//     dryWetLabel.attachToComponent (&depthSlider, true);
+//     dryWetLabel.setJustificationType(juce::Justification::centred);
+//     dryWetLabel.setFont(juce::Font(12.0f));
     
     
+//     timeLabel.setText ("smooth (ms)", juce::dontSendNotification);
+//     timeLabel.attachToComponent (&timeSlider, true);
+//     timeLabel.setJustificationType(juce::Justification::centred);
+//     timeLabel.setFont(juce::Font(12.0f));
     
-    
-    outputGainLabel.setText ("outputGain (dB)", juce::dontSendNotification);
-    outputGainLabel.attachToComponent (&outputGainSlider, true);
-    outputGainLabel.setJustificationType(juce::Justification::centred);
-    outputGainLabel.setFont(juce::Font(12.0f));
+//     kneeLabel.setText ("knee", juce::dontSendNotification);
+//     kneeLabel.attachToComponent (&kneeSlider, true);
+//     kneeLabel.setJustificationType(juce::Justification::centred);
+//     kneeLabel.setFont(juce::Font(12.0f));
 
     
+//     inputGainLabel.setText ("inputGain (dB)", juce::dontSendNotification);
+//     inputGainLabel.attachToComponent (&inputGainSlider, true);
+//     inputGainLabel.setJustificationType(juce::Justification::centred);
+//     inputGainLabel.setFont(juce::Font(12.0f));
     
     
-    yLabel.setText ("Y", juce::dontSendNotification);
-    yLabel.attachToComponent (&ySlider, true);
-    yLabel.setJustificationType(juce::Justification::centredBottom);
-    yLabel.setFont(juce::Font(12.0f));
     
     
-    xLabel.setText ("X", juce::dontSendNotification);
-    xLabel.attachToComponent (&xSlider, true);
-    xLabel.setJustificationType(juce::Justification::centredLeft);
-    xLabel.setFont(juce::Font(12.0f));
-    // Make sure that before the constructor has finished, you've set the
-    // editor's size to whatever you need it to be.
-    
-    titleLabel.setText ("dynamic clip", juce::dontSendNotification);
-    titleLabel.setJustificationType(juce::Justification::left);
-    titleLabel.setFont(juce::Font(16.0f));
-    addAndMakeVisible (titleLabel);
+//     outputGainLabel.setText ("outputGain (dB)", juce::dontSendNotification);
+//     outputGainLabel.attachToComponent (&outputGainSlider, true);
+//     outputGainLabel.setJustificationType(juce::Justification::centred);
+//     outputGainLabel.setFont(juce::Font(12.0f));
 
     
-    juce::Path path;
-  juce::Rectangle<float> area (0, 0, 20, 20);
-  path.addRoundedRectangle (area, 20);
     
-    makeupGainButton.setShape(path, true, true, false);
-    makeupGainButton.shouldUseOnColours(true);
     
-    makeupGainButton.setClickingTogglesState(true);
-
-    makeupGainButton.setOnColours(juce::Colours::green, juce::Colours::green,juce::Colours::green);
+//     yLabel.setText ("Y", juce::dontSendNotification);
+//     yLabel.attachToComponent (&ySlider, true);
+//     yLabel.setJustificationType(juce::Justification::centredBottom);
+//     yLabel.setFont(juce::Font(12.0f));
     
-    makeupGainLabel.setText("makeup gain", juce::dontSendNotification);
-    makeupGainLabel.setJustificationType(juce::Justification::centredLeft);
-    makeupGainLabel.attachToComponent (&makeupGainButton, true);
-    makeupGainLabel.setFont(juce::Font(12.0f));
-    addAndMakeVisible (makeupGainLabel);
-
-
-    oversampleButton.setShape(path, true, true, false);
-    oversampleButton.shouldUseOnColours(true);
     
-    oversampleButton.setClickingTogglesState(true);
-
-    oversampleButton.setOnColours(juce::Colours::green, juce::Colours::green,juce::Colours::green);
+//     xLabel.setText ("X", juce::dontSendNotification);
+//     xLabel.attachToComponent (&xSlider, true);
+//     xLabel.setJustificationType(juce::Justification::centredLeft);
+//     xLabel.setFont(juce::Font(12.0f));
     
-    oversampleLabel.setText("oversample", juce::dontSendNotification);
-    oversampleLabel.setJustificationType(juce::Justification::centredLeft);
-    oversampleLabel.attachToComponent (&oversampleButton, true);
-    oversampleLabel.setFont(juce::Font(12.0f));
-//    addAndMakeVisible (oversampleLabel);
-    //look and feel color
-//    otherLookAndFeel.setColour (juce::Slider::thumbColourId, juce::Colours::black);
-//    xSlider.setLookAndFeel (&otherLookAndFeel);
+//     titleLabel.setText ("dynamic clip", juce::dontSendNotification);
+//     titleLabel.setJustificationType(juce::Justification::left);
+//     titleLabel.setFont(juce::Font(16.0f));
+//     addAndMakeVisible (titleLabel);
 
-    setSize (500, 800);
+    
+//     juce::Path path;
+//   juce::Rectangle<float> area (0, 0, 20, 20);
+//   path.addRoundedRectangle (area, 20);
+    
+//     makeupGainButton.setShape(path, true, true, false);
+//     makeupGainButton.shouldUseOnColours(true);
+    
+//     makeupGainButton.setClickingTogglesState(true);
+
+//     makeupGainButton.setOnColours(juce::Colours::green, juce::Colours::green,juce::Colours::green);
+    
+//     makeupGainLabel.setText("makeup gain", juce::dontSendNotification);
+//     makeupGainLabel.setJustificationType(juce::Justification::centredLeft);
+//     makeupGainLabel.attachToComponent (&makeupGainButton, true);
+//     makeupGainLabel.setFont(juce::Font(12.0f));
+//     addAndMakeVisible (makeupGainLabel);
+
+
+//     oversampleButton.setShape(path, true, true, false);
+//     oversampleButton.shouldUseOnColours(true);
+    
+//     oversampleButton.setClickingTogglesState(true);
+
+//     oversampleButton.setOnColours(juce::Colours::green, juce::Colours::green,juce::Colours::green);
+    
+//     oversampleLabel.setText("oversample", juce::dontSendNotification);
+//     oversampleLabel.setJustificationType(juce::Justification::centredLeft);
+//     oversampleLabel.attachToComponent (&oversampleButton, true);
+//     oversampleLabel.setFont(juce::Font(12.0f));
+
+//     setSize (500, 800);
 }
 
 DynaClipAudioProcessorEditor::~DynaClipAudioProcessorEditor()
@@ -352,134 +347,104 @@ void DynaClipAudioProcessorEditor::paint (juce::Graphics& g)
 
 void DynaClipAudioProcessorEditor::resized()
 {
-    // This is generally where you'll want to lay out the positions of any
-    // subcomponents in your editor..
-    // This is generally where you'll want to lay out the positions of any
-      // subcomponents in your editor..
-      auto bounds = getLocalBounds();
-    auto topBuffer = bounds.removeFromTop(bounds.getHeight() * 0.05);
-    auto botBuffer = bounds.removeFromBottom(bounds.getHeight() * 0.05);
-    auto leftBuffer = bounds.removeFromLeft(bounds.getHeight() * 0.05);
-    auto rightBuffer = bounds.removeFromRight(bounds.getHeight() * 0.05);
+
+    appRoot.setBounds(getLocalBounds());
+
+//       auto bounds = getLocalBounds();
+//     auto topBuffer = bounds.removeFromTop(bounds.getHeight() * 0.05);
+//     auto botBuffer = bounds.removeFromBottom(bounds.getHeight() * 0.05);
+//     auto leftBuffer = bounds.removeFromLeft(bounds.getHeight() * 0.05);
+//     auto rightBuffer = bounds.removeFromRight(bounds.getHeight() * 0.05);
     
-    // preset
-    auto presetPanelArea = bounds.removeFromTop(bounds.getHeight()*0.10);
+//     auto presetPanelArea = bounds.removeFromTop(bounds.getHeight()*0.10);
     
-    presetPanel.setBounds(presetPanelArea);
+//     presetPanel.setBounds(presetPanelArea);
 
     
-    auto panel = bounds.removeFromBottom(bounds.getHeight() * 0.2);
+//     auto panel = bounds.removeFromBottom(bounds.getHeight() * 0.2);
         
-    auto depthArea = panel.removeFromLeft(panel.getWidth()*0.20);
-    depthSlider.setBounds(depthArea);
+//     auto depthArea = panel.removeFromLeft(panel.getWidth()*0.20);
+//     depthSlider.setBounds(depthArea);
     
-    auto timeArea = panel.removeFromLeft(panel.getWidth()*0.25);
-    timeSlider.setBounds(timeArea);
+//     auto timeArea = panel.removeFromLeft(panel.getWidth()*0.25);
+//     timeSlider.setBounds(timeArea);
 
-    auto kneeArea = panel.removeFromLeft(panel.getWidth()*0.33);
-    kneeSlider.setBounds(kneeArea);
+//     auto kneeArea = panel.removeFromLeft(panel.getWidth()*0.33);
+//     kneeSlider.setBounds(kneeArea);
     
-    auto inputGainArea = panel.removeFromLeft(panel.getWidth()*0.5);
-    inputGainSlider.setBounds(inputGainArea);
+//     auto inputGainArea = panel.removeFromLeft(panel.getWidth()*0.5);
+//     inputGainSlider.setBounds(inputGainArea);
 
-    outputGainSlider.setBounds(panel);
+//     outputGainSlider.setBounds(panel);
     
 
-    auto envelopeFollower = bounds.removeFromBottom(bounds.getHeight() * 0.15);
-    auto envelopeFollowerRightEdge = envelopeFollower.removeFromRight(envelopeFollower.getWidth() * 0.05);
-    auto envelopeFollowerLeftEdge = envelopeFollower.removeFromLeft(envelopeFollower.getWidth() * 0.05);
+//     auto envelopeFollower = bounds.removeFromBottom(bounds.getHeight() * 0.15);
+//     auto envelopeFollowerRightEdge = envelopeFollower.removeFromRight(envelopeFollower.getWidth() * 0.05);
+//     auto envelopeFollowerLeftEdge = envelopeFollower.removeFromLeft(envelopeFollower.getWidth() * 0.05);
 
-//      auto responseArea = bounds.removeFromTop(bounds.getHeight() * 0.7);
-    auto responseArea = bounds;
+// //      auto responseArea = bounds.removeFromTop(bounds.getHeight() * 0.7);
+//     auto responseArea = bounds;
     
-    auto topBarArea = responseArea.removeFromTop(responseArea.getHeight()*0.05);
-    auto makeupGainButtonArea = topBarArea.removeFromRight(topBarArea.getWidth()*0.10);
-    makeupGainButton.setBounds(makeupGainButtonArea);
+//     auto topBarArea = responseArea.removeFromTop(responseArea.getHeight()*0.05);
+//     auto makeupGainButtonArea = topBarArea.removeFromRight(topBarArea.getWidth()*0.10);
+//     makeupGainButton.setBounds(makeupGainButtonArea);
 
-    auto textBuffer = topBarArea.removeFromRight(topBarArea.getWidth()*0.10);
-    auto oversampleButtonArea = topBarArea.removeFromRight(topBarArea.getWidth()*0.10);
+//     auto textBuffer = topBarArea.removeFromRight(topBarArea.getWidth()*0.10);
+//     auto oversampleButtonArea = topBarArea.removeFromRight(topBarArea.getWidth()*0.10);
 
-    oversampleButton.setBounds(oversampleButtonArea);
+//     oversampleButton.setBounds(oversampleButtonArea);
     
-    titleLabel.setBounds(topBarArea);
+//     titleLabel.setBounds(topBarArea);
 
     
     
-    auto xSliderArea = responseArea.removeFromBottom(responseArea.getHeight()*0.05);
-    xSliderArea.removeFromLeft(xSliderArea.getWidth()*.05);
-    xSliderArea.removeFromRight(xSliderArea.getWidth()*.05);
+//     auto xSliderArea = responseArea.removeFromBottom(responseArea.getHeight()*0.05);
+//     xSliderArea.removeFromLeft(xSliderArea.getWidth()*.05);
+//     xSliderArea.removeFromRight(xSliderArea.getWidth()*.05);
 
-    auto ySliderArea = responseArea.removeFromLeft(panel.getWidth()*0.20);
-    auto clipSliderArea = responseArea.removeFromRight(panel.getWidth()*0.20);
+//     auto ySliderArea = responseArea.removeFromLeft(panel.getWidth()*0.20);
+//     auto clipSliderArea = responseArea.removeFromRight(panel.getWidth()*0.20);
     
-    auto topBufferResponseArea = responseArea.removeFromTop(panel.getHeight()*0.05);
+//     auto topBufferResponseArea = responseArea.removeFromTop(panel.getHeight()*0.05);
     
-    ySlider.setBounds(ySliderArea);
-    xSlider.setBounds(xSliderArea);
-    clipSlider.setBounds(clipSliderArea);
+//     ySlider.setBounds(ySliderArea);
+//     xSlider.setBounds(xSliderArea);
+//     clipSlider.setBounds(clipSliderArea);
 
-      responseCurveComponent.setBounds(responseArea);
-      envelopeFollowerComponent.setBounds(envelopeFollower);
+//       responseCurveComponent.setBounds(responseArea);
+//       envelopeFollowerComponent.setBounds(envelopeFollower);
     
     
-    
-//
-//      auto lowCutArea = bounds.removeFromLeft(bounds.getWidth() * 0.33);
-//      auto highCutArea = bounds.removeFromRight(bounds.getWidth() * 0.5);
-//
-//      thresholdSlider.setBounds(lowCutArea.removeFromTop(lowCutArea.getHeight()*0.5));
-//      timeSlider.setBounds(lowCutArea);
-//
-//      inputGainSlider.setBounds(highCutArea.removeFromTop(highCutArea.getHeight()*0.5));
-//      outputGainSlider.setBounds(highCutArea);
-//
-//      xSlider.setBounds(bounds.removeFromTop(bounds.getHeight()*0.33));
-//      ySlider.setBounds(bounds.removeFromTop(bounds.getHeight()*0.5));
-//      kneeSlider.setBounds(bounds);
-//
+
       
-      //position labels
-      
-//
-      juce::Rectangle<int> sliderBounds = depthSlider.getBoundsInParent();
-      int sliderX = sliderBounds.getX();
-      int sliderY = sliderBounds.getY();
-      dryWetLabel.setBounds (sliderX-20,  sliderY, depthSlider.getTextBoxWidth(),  depthSlider.getTextBoxHeight());
+// //
+//       juce::Rectangle<int> sliderBounds = depthSlider.getBoundsInParent();
+//       int sliderX = sliderBounds.getX();
+//       int sliderY = sliderBounds.getY();
+//       dryWetLabel.setBounds (sliderX-20,  sliderY, depthSlider.getTextBoxWidth(),  depthSlider.getTextBoxHeight());
 
-//
-      sliderBounds = timeSlider.getBoundsInParent();
-      sliderX = sliderBounds.getX();
-      sliderY = sliderBounds.getY();
-      timeLabel.setBounds (sliderX-10,  sliderY, timeSlider.getTextBoxWidth(),  timeSlider.getTextBoxHeight());
-//
-//
-    sliderBounds = kneeSlider.getBoundsInParent();
-    sliderX = sliderBounds.getX();
-    sliderY = sliderBounds.getY();
-    kneeLabel.setBounds (sliderX-20,  sliderY, kneeSlider.getTextBoxWidth(),  kneeSlider.getTextBoxHeight());
+// //
+//       sliderBounds = timeSlider.getBoundsInParent();
+//       sliderX = sliderBounds.getX();
+//       sliderY = sliderBounds.getY();
+//       timeLabel.setBounds (sliderX-10,  sliderY, timeSlider.getTextBoxWidth(),  timeSlider.getTextBoxHeight());
+// //
+// //
+//     sliderBounds = kneeSlider.getBoundsInParent();
+//     sliderX = sliderBounds.getX();
+//     sliderY = sliderBounds.getY();
+//     kneeLabel.setBounds (sliderX-20,  sliderY, kneeSlider.getTextBoxWidth(),  kneeSlider.getTextBoxHeight());
     
-    sliderBounds = inputGainSlider.getBoundsInParent();
-    sliderX = sliderBounds.getX();
-    sliderY = sliderBounds.getY();
-    inputGainLabel.setBounds (sliderX-10,  sliderY, inputGainSlider.getTextBoxWidth(),  inputGainSlider.getTextBoxHeight());
+//     sliderBounds = inputGainSlider.getBoundsInParent();
+//     sliderX = sliderBounds.getX();
+//     sliderY = sliderBounds.getY();
+//     inputGainLabel.setBounds (sliderX-10,  sliderY, inputGainSlider.getTextBoxWidth(),  inputGainSlider.getTextBoxHeight());
 
-    sliderBounds = outputGainSlider.getBoundsInParent();
-    sliderX = sliderBounds.getX();
-    sliderY = sliderBounds.getY();
-    outputGainLabel.setBounds (sliderX-10,  sliderY, outputGainSlider.getTextBoxWidth(),  outputGainSlider.getTextBoxHeight());
+//     sliderBounds = outputGainSlider.getBoundsInParent();
+//     sliderX = sliderBounds.getX();
+//     sliderY = sliderBounds.getY();
+//     outputGainLabel.setBounds (sliderX-10,  sliderY, outputGainSlider.getTextBoxWidth(),  outputGainSlider.getTextBoxHeight());
     
-    
-//    sliderBounds = ySlider.getBoundsInParent();
-//    sliderX = sliderBounds.getX();
-//    sliderY = sliderBounds.getY();
-//    yLabel.setBounds (sliderX+10,  sliderY, ySlider.getTextBoxWidth(),  ySlider.getTextBoxHeight());
-//
-    
-//      sliderBounds = inputGainSlider.getBoundsInParent();
-//      sliderX = sliderBounds.getX();
-//      sliderY = sliderBounds.getY();
-//      inputGainLabel.setBounds (sliderX+30,  sliderY, inputGainSlider.getTextBoxWidth(),  inputGainSlider.getTextBoxHeight());
-
     
 
       
