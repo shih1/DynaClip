@@ -495,7 +495,11 @@ juce::AudioProcessorValueTreeState::ParameterLayout DynaClipAudioProcessor::crea
     
     juce::AudioProcessorValueTreeState::ParameterLayout layout;
     
+
+
     layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("depth",1), "depth", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 1.f));
+    
+
     
     // this is really the Y of point C
     
@@ -521,7 +525,9 @@ juce::AudioProcessorValueTreeState::ParameterLayout DynaClipAudioProcessor::crea
     // x coordinate of point B
 
     layout.add(std::make_unique<juce::AudioParameterBool> (juce::ParameterID("makeupGain", 1), "makeupGain", true));
+    /*
     
+    */
     layout.add(std::make_unique<juce::AudioParameterBool> (juce::ParameterID("oversample", 1), "oversample", true));
 
     return layout;
