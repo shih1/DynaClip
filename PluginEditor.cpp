@@ -233,7 +233,8 @@ makeupGainButtonAttachment(audioProcessor.apvts, "makeupGain", makeupGainButton)
 //presetManager(audioProcessor.apvts),
 presetPanel(p.getPresetManager())
 {
-        File bundle = File("/Users/yoshih/Software/DynaClip/jsui/build/js/main.js");
+        File bundle = File("~/Software/DynaClip/jsui/build/js/main.js");
+        appRoot.evaluate(bundle);
 
         addAndMakeVisible(appRoot);
         setSize(400, 300);
