@@ -6,6 +6,8 @@ cmake_minimum_required(VERSION 3.15)
 
 project(DynaClipv0 VERSION 1.0.0)
 
+option(JUCE_BUILD_EXTRAS "Build JUCE Extras" OFF)
+
 add_subdirectory(ext/juce)                    # If you've put JUCE in a subdirectory called JUCE
 
 
@@ -13,7 +15,7 @@ add_subdirectory(ext/juce)                    # If you've put JUCE in a subdirec
 set(REACTJUCE_JS_LIBRARY DUKTAPE CACHE STRING "HERMES")
 
 
-juce_add_module(react_juce/react_juce)
+juce_add_module(react_juce)
 
 if (REACTJUCE_JS_LIBRARY STREQUAL "HERMES")
     add_subdirectory(react_juce/hermes)
