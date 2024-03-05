@@ -13,7 +13,7 @@ add_subdirectory(ext/juce)                    # If you've put JUCE in a subdirec
 set(REACTJUCE_JS_LIBRARY DUKTAPE CACHE STRING "HERMES")
 
 
-juce_add_module(react_juce)
+juce_add_module(react_juce/react_juce)
 
 if (REACTJUCE_JS_LIBRARY STREQUAL "HERMES")
     add_subdirectory(react_juce/hermes)
