@@ -116,18 +116,6 @@ private:
     
 //    OtherLookAndFeel otherLookAndFeel;
        
-       CustomRotarySlider depthSlider;
-       CustomRotarySlider timeSlider;
-       CustomRotarySlider kneeSlider;
-       CustomRotarySlider inputGainSlider;
-       CustomRotarySlider outputGainSlider;
-
-       CustomHorizontalSlider xSlider;
-       CustomVerticalSlider ySlider;
-       CustomVerticalSlider clipSlider;
-
-    juce::ShapeButton makeupGainButton;
-    juce::ShapeButton oversampleButton;
 
        juce::Label dryWetLabel;
        juce::Label timeLabel;
@@ -144,26 +132,10 @@ private:
        juce::Label oversampleLabel;
 
 
-
-       ResponseCurveComponent responseCurveComponent;
-       EnvelopeFollowerComponent envelopeFollowerComponent;
-       
        using APVTS = juce::AudioProcessorValueTreeState;
        using Attachment = APVTS::SliderAttachment;
         using ButtonAttachment = APVTS::ButtonAttachment;
 
-       Attachment depthSliderAttachment;
-       Attachment timeSliderAttachment;
-       Attachment kneeSliderAttachment;
-       Attachment inputGainSliderAttachment;
-       Attachment outputGainSliderAttachment;
-
-       Attachment xSliderAttachment;
-       Attachment ySliderAttachment;
-       Attachment clipSliderAttachment;
-    
-    
-       ButtonAttachment makeupGainButtonAttachment;
     Gui::PresetPanel presetPanel;
 
        std::vector<juce::Component*> getComps();

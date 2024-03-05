@@ -1,12 +1,23 @@
 import React, { Component } from "react";
 import { View, Text } from "react-juce";
+import Knob from "./Knob";
+import ParameterToggleButton from "./ParameterToggleButton";
 
 class App extends Component {
+
+  constructor(props) {
+    super(props);
+  }
+  
   render() {
+
     return (
       <View {...styles.container}>
         <View {...styles.content}>
-          <Text {...styles.text}>Hello from eact.js!</Text>
+        <Knob paramId="depth" />
+
+          <Text {...styles.text}>Hello from React.js!</Text>
+
         </View>
       </View>
     );
@@ -29,6 +40,7 @@ const styles = {
     "line-spacing": 1.6,
     color: "ff626262",
   },
+
 };
 
 export default App;

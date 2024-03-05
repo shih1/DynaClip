@@ -215,22 +215,6 @@ void ResponseCurveComponent::paint (juce::Graphics& g)
 
 DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor (DynaClipAudioProcessor& p)
     : AudioProcessorEditor (&p), audioProcessor (p),
-
-makeupGainButton("makeupGain", juce::Colours::black, juce::Colours::black , juce::Colours::black),
-oversampleButton("oversample", juce::Colours::black, juce::Colours::black , juce::Colours::black),
-responseCurveComponent(audioProcessor),
-envelopeFollowerComponent(audioProcessor),
-depthSliderAttachment(audioProcessor.apvts, "depth", depthSlider),
-timeSliderAttachment(audioProcessor.apvts, "time", timeSlider),
-kneeSliderAttachment(audioProcessor.apvts, "knee", kneeSlider),
-inputGainSliderAttachment(audioProcessor.apvts, "inputGain", inputGainSlider),
-outputGainSliderAttachment(audioProcessor.apvts, "outputGain", outputGainSlider),
-xSliderAttachment(audioProcessor.apvts, "x", xSlider),
-ySliderAttachment(audioProcessor.apvts, "y", ySlider),
-clipSliderAttachment(audioProcessor.apvts, "clip", clipSlider),
-makeupGainButtonAttachment(audioProcessor.apvts, "makeupGain", makeupGainButton),
-//oversampleButtonAttachment(audioProcessor.apvts, "oversample", oversampleButton),
-//presetManager(audioProcessor.apvts),
 presetPanel(p.getPresetManager())
 {
         File bundle = File("~/Software/DynaClip/jsui/build/js/main.js");
@@ -455,17 +439,7 @@ void DynaClipAudioProcessorEditor::resized()
 std::vector<juce::Component*> DynaClipAudioProcessorEditor::getComps (){
 
     return{
-        &depthSlider,
-        &timeSlider,
-        &kneeSlider,
-        &inputGainSlider,
-        &outputGainSlider,
-        &xSlider,
-        &ySlider,
-        &clipSlider,
-        &responseCurveComponent,
-        &envelopeFollowerComponent,
-        &makeupGainButton,
+ 
 //        &oversampleButton,
         &presetPanel
     };

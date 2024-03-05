@@ -10,7 +10,40 @@
 #include "PluginEditor.h"
 
 //==============================================================================
+juce::AudioProcessorValueTreeState::ParameterLayout  createParameterLayout()
+{
 
+    juce::AudioProcessorValueTreeState::ParameterLayout layout;
+
+    layout.add(std::make_unique<juce::AudioParameterFloat>("depth", "depth", juce::NormalisableRange<float>(0.0, 1.0), 0.8,        String(),
+            AudioProcessorParameter::genericParameter,
+            [](float value, int /* maxLength */) {
+                return String((value));
+            },
+            nullptr));
+
+    // this is really the Y of point C
+
+    layout.add(std::make_unique<juce::AudioParameterFloat>("time", "time", juce::NormalisableRange<float>(0.0f, 1000.0f, 1.0f, 1.f), 200.0f));
+
+    layout.add(std::make_unique<juce::AudioParameterFloat>("knee", "knee", juce::NormalisableRange<float>(0.0f, 50.f, 1.0f, 1.0f), 25.0f));
+
+    layout.add(std::make_unique<juce::AudioParameterFloat>("inputGain", "inputGain", juce::NormalisableRange<float>(-12.0f, 12.f, 0.1f, 1.f), 0.0f));
+
+    layout.add(std::make_unique<juce::AudioParameterFloat>("outputGain", "outputGain", juce::NormalisableRange<float>(-12.0f, 12.f, 0.1f, 1.f), 0.0f));
+
+    layout.add(std::make_unique<juce::AudioParameterFloat>("x", "x", juce::NormalisableRange<float>(0.01f, 1.f, 0.01f, 1.f), 1.0f));
+
+    layout.add(std::make_unique<juce::AudioParameterFloat>("y", "y", juce::NormalisableRange<float>(0.01, 1.f, 0.01f, 1.f), 1.0f));
+
+    layout.add(std::make_unique<juce::AudioParameterFloat>("clip", "clip", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 1.0f));
+
+    layout.add(std::make_unique<juce::AudioParameterBool>("makeupGain", "makeupGain", true));
+ 
+    layout.add(std::make_unique<juce::AudioParameterBool>("oversample", "oversample", true));
+
+    return layout;
+}
 // tangent of a line to a circle
 float Circle(float x, float h, float k, float r, bool positive = true)
 {
@@ -202,26 +235,25 @@ float TransferFunction::addSmoothing(const ChainSettings &chainSetting, const fl
 }
 
 DynaClipAudioProcessor::DynaClipAudioProcessor()
-#ifndef JucePlugin_PreferredChannelConfigurations
     : AudioProcessor(BusesProperties()
-#if !JucePlugin_IsMidiEffect
-#if !JucePlugin_IsSynth
-                         .withInput("Input", juce::AudioChannelSet::stereo(), true)
-#endif
-                         .withOutput("Output", juce::AudioChannelSet::stereo(), true)
-#endif
-                         ),
-      oversamplingModule(2, 4, juce::dsp::Oversampling<float>::FilterType::filterHalfBandPolyphaseIIR)
-#endif
-{
-    apvts.state.setProperty(Service::PresetManager::presetNameProperty, "", nullptr);
-    apvts.state.setProperty("version", ProjectInfo::versionString, nullptr);
 
-    presetManager = std::make_unique<Service::PresetManager>(apvts);
+                         .withInput("Input", juce::AudioChannelSet::stereo(), true)
+                         .withOutput("Output", juce::AudioChannelSet::stereo(), true)
+                         ),
+      oversamplingModule(2, 4, juce::dsp::Oversampling<float>::FilterType::filterHalfBandPolyphaseIIR),
+             apvts(*this, nullptr, JucePlugin_Name, createParameterLayout())
+
+{
+    // apvts.state.setProperty(Service::PresetManager::presetNameProperty, "", nullptr);
+    // apvts.state.setProperty("version", ProjectInfo::versionString, nullptr);
+
+    // presetManager = std::make_unique<Service::PresetManager>(apvts);
 }
 
 DynaClipAudioProcessor::~DynaClipAudioProcessor()
 {
+        stopTimer();
+
 }
 
 //==============================================================================
@@ -433,9 +465,21 @@ bool DynaClipAudioProcessor::hasEditor() const
 
 juce::AudioProcessorEditor *DynaClipAudioProcessor::createEditor()
 {
+    // File sourceDir = File(GAINPLUGIN_SOURCE_DIR);
+    // File bundle = sourceDir.getChildFile("jsui/build/js/main.js");
+    File bundle = File("~/Software/DynaClip/jsui/build/js/main.js");
 
-    return new DynaClipAudioProcessorEditor(*this);
-}
+    auto* editor = new reactjuce::GenericEditor(*this, bundle);
+
+    editor->setResizable(true, true);
+    editor->setResizeLimits(400, 240, 400 * 2, 240 * 2);
+    editor->getConstrainer()->setFixedAspectRatio(400.0 / 240.0);
+    editor->setSize (400, 240);
+
+    // Start timer to dispatch gainPeakValues event to update Meter values
+    startTimer(100);
+
+    return editor;}
 
 //==============================================================================
 void DynaClipAudioProcessor::getStateInformation(juce::MemoryBlock &destData)
@@ -476,44 +520,11 @@ ChainSettings getChainSettings(juce::AudioProcessorValueTreeState &apvts)
     return settings;
 }
 
-juce::AudioProcessorValueTreeState::ParameterLayout DynaClipAudioProcessor::createParameterLayout()
+void DynaClipAudioProcessor::timerCallback()
 {
 
-    juce::AudioProcessorValueTreeState::ParameterLayout layout;
-
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("depth", 1), "depth", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 1.f));
-
-    // this is really the Y of point C
-
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("time", 1), "time", juce::NormalisableRange<float>(0.0f, 1000.0f, 1.0f, 1.f), 200.0f));
-    // undefined for now
-
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("knee", 1), "knee", juce::NormalisableRange<float>(0.0f, 50.f, 1.0f, 1.0f), 25.0f));
-    // samples to knee
-
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("inputGain", 1), "inputGain", juce::NormalisableRange<float>(-12.0f, 12.f, 0.1f, 1.f), 0.0f));
-    // inputGain in ms
-
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("outputGain", 1), "outputGain", juce::NormalisableRange<float>(-12.0f, 12.f, 0.1f, 1.f), 0.0f));
-    // fall in ms
-
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("x", 1), "x", juce::NormalisableRange<float>(0.01f, 1.f, 0.01f, 1.f), 1.0f));
-    // y coordinate of point B
-
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("y", 1), "y", juce::NormalisableRange<float>(0.01, 1.f, 0.01f, 1.f), 1.0f));
-    // x coordinate of point B
-
-    layout.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID("clip", 1), "clip", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 1.0f));
-    // x coordinate of point B
-
-    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("makeupGain", 1), "makeupGain", true));
-    /*
-
-    */
-    layout.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID("oversample", 1), "oversample", true));
-
-    return layout;
 }
+
 
 //==============================================================================
 // This creates new instances of the plugin..

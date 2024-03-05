@@ -6,7 +6,7 @@ cmake_minimum_required(VERSION 3.15)
 
 project(DynaClipv0 VERSION 1.0.0)
 
-add_subdirectory(JUCE)                    # If you've put JUCE in a subdirectory called JUCE
+add_subdirectory(ext/juce)                    # If you've put JUCE in a subdirectory called JUCE
 
 
 # Change this option to set the JS Interpreter/Engine you wish to run React-JUCE against.
@@ -85,6 +85,9 @@ target_sources(DynaClipv0
         PresetManager.cpp
 )
 
+
+target_include_directories(DynaClipv0 PRIVATE react_juce)
+
 # `target_compile_definitions` adds some preprocessor definitions to our target. In a Projucer
 # project, these might be passed in the 'Preprocessor Definitions' field. JUCE modules also make use
 # of compile definitions to switch certain features on/off, so if there's a particular feature you
@@ -123,6 +126,12 @@ target_link_libraries(DynaClipv0
     PUBLIC
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
-        juce::juce_recommended_warning_flags)
+        juce::juce_recommended_warning_flags
+        juce::juce_core
+        juce::juce_audio_basics
+        juce::juce_audio_devices
+        juce::juce_audio_processors
+        juce::juce_graphics
+        juce::juce_gui_basics)
 
 

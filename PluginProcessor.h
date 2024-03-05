@@ -103,7 +103,7 @@ struct TransferFunction{
 
 ChainSettings getChainSettings(juce::AudioProcessorValueTreeState& apvts);
 
-class DynaClipAudioProcessor  : public juce::AudioProcessor
+class DynaClipAudioProcessor  : public juce::AudioProcessor ,private Timer
 {
 public:
     //==============================================================================
@@ -145,8 +145,6 @@ public:
 
     //==============================================================================
 
-    static juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
-    juce::AudioProcessorValueTreeState apvts {*this, nullptr, "Parameters", createParameterLayout()};
     TransferFunction getTransferFunction(){return transferFunction;}
 
     float getCurrentAbsValue(){return currentAbsValue;}
@@ -154,10 +152,16 @@ public:
         
     TransferFunction transferFunction;
     Service::PresetManager& getPresetManager() { return *presetManager; }
+    AudioProcessorValueTreeState& getValueTreeState() { 
+        std::cout<<"value tree"<< std::endl;
+        return apvts; }
+
+    
+        juce::AudioProcessorValueTreeState apvts;
+            void timerCallback() override;
 
 private:
-    
-    
+
     juce::dsp::Oversampling<float> oversamplingModule;
     
     

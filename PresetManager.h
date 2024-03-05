@@ -17,8 +17,8 @@ using namespace juce;
 
         void savePreset(const String& presetName);
         void deletePreset(const String& presetName);
-        void loadPreset(const String& presetName);
-        int loadNextPreset();
+     void loadPreset(const String& presetName);
+       const int loadNextPreset();
         int loadPreviousPreset();
         StringArray getAllPresets() const;
         String getCurrentPreset() const;

@@ -85,9 +85,9 @@ namespace Service
 
     }
 
-    int PresetManager::loadNextPreset()
+    const int PresetManager::loadNextPreset()
     {
-        const auto allPresets = getAllPresets();
+         auto allPresets = getAllPresets();
         if (allPresets.isEmpty())
             return -1;
         const auto currentIndex = allPresets.indexOf(currentPreset.toString());
@@ -98,7 +98,7 @@ namespace Service
 
     int PresetManager::loadPreviousPreset()
     {
-        const auto allPresets = getAllPresets();
+         auto allPresets = getAllPresets();
         if (allPresets.isEmpty())
             return -1;
         const auto currentIndex = allPresets.indexOf(currentPreset.toString());
