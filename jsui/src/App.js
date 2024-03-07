@@ -2,7 +2,7 @@ import React, { Component } from "react";
 import { View, Text } from "react-juce";
 import { Knob, LinearVertical,LinearHorizontal } from "./Knob";
 import ParameterToggleButton from "./ParameterToggleButton";
-import LinePlot from './LinePlot';
+// import LinePlot from './LinePlot';
 
 class App extends Component {
 
@@ -18,7 +18,7 @@ class App extends Component {
         <LinearHorizontal paramId="x" />
         <LinearVertical paramId="clip" />
         <Knob paramId="inputGain" />
-                <LinePlot />
+                {/* <LinePlot /> */}
 
         </View>
       </View>
