@@ -8,11 +8,25 @@ import React, {
   import { EventBridge } from "react-juce";
   
   export const ParamIds = {
-    depth: "depth",
+    x: "x",
+    clip: "clip",
+    inputGain: "inputGain",
+
   };
   
   const defaultValues = {
-    depth: {
+
+    x: {
+      defaultValue: 0.0,
+      currentValue: 0.0,
+      stringValue: "loadin",
+    },
+    clip: {
+      defaultValue: 0.0,
+      currentValue: 0.0,
+      stringValue: "loadin",
+    },
+    inputGain: {
       defaultValue: 0.0,
       currentValue: 0.0,
       stringValue: "loadin",

@@ -1,7 +1,8 @@
 import React, { Component } from "react";
 import { View, Text } from "react-juce";
-import Knob from "./Knob";
+import { Knob, LinearVertical,LinearHorizontal } from "./Knob";
 import ParameterToggleButton from "./ParameterToggleButton";
+import LinePlot from './LinePlot';
 
 class App extends Component {
 
@@ -14,21 +15,22 @@ class App extends Component {
     return (
       <View {...styles.container}>
         <View {...styles.content}>
-        <Knob paramId="depth" />
-
-          <Text {...styles.text}>Hello from React.js!</Text>
+        <LinearHorizontal paramId="x" />
+        <LinearVertical paramId="clip" />
+        <Knob paramId="inputGain" />
+                <LinePlot />
 
         </View>
       </View>
     );
-  }
+  } 
 }
 
 const styles = {
   container: {
     width: "100%",
     height: "100%",
-    "background-color": "ff17191f",
+    "backgroundColor": "#ff17191f",
   },
   content: {
     flex: 1.0,

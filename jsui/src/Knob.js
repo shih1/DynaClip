@@ -8,15 +8,11 @@ import { View } from "react-juce";
 const sliderFillColor = "#66FDCF";
 const sliderTrackColor = "#626262";
 const drawRotary = Slider.drawRotary(sliderTrackColor, sliderFillColor);
+const drawLinearVertical = Slider.drawLinearVertical(sliderTrackColor, sliderFillColor);
+const drawLinearHorizontal = Slider.drawLinearHorizontal(sliderTrackColor, sliderFillColor);
 
 const Knob = ({ paramId }) => {
   const { stringValue, currentValue } = useParameter(paramId);
-  console.log("start debug");
-  console.log(stringValue);
-  console.log(currentValue);
-  console.log("start debug");
-
-
   return (
     <View {...styles.container}>
       <ParameterSlider
@@ -25,6 +21,41 @@ const Knob = ({ paramId }) => {
         onDraw={drawRotary}
         onClick={(value) => console.log("Slider value changed: " + currentValue)}
         mapDragGestureToValue={Slider.rotaryGestureMap}
+        {...styles.slider}
+      />
+      <Label value={stringValue} {...styles.label} />
+    </View>
+  );
+};
+
+
+const LinearVertical = ({ paramId }) => {
+  const { stringValue, currentValue } = useParameter(paramId);
+  return (
+    <View {...styles.container}>
+      <ParameterSlider
+        paramId={paramId}
+        value={currentValue}
+        onDraw={drawLinearVertical}
+        onClick={(value) => console.log("Slider value changed: " + currentValue)}
+        mapDragGestureToValue={Slider.linearVerticalGestureMap}
+        {...styles.slider}
+      />
+      <Label value={stringValue} {...styles.label} />
+    </View>
+  );
+};
+
+const LinearHorizontal = ({ paramId }) => {
+  const { stringValue, currentValue } = useParameter(paramId);
+  return (
+    <View {...styles.container}>
+      <ParameterSlider
+        paramId={paramId}
+        value={currentValue}
+        onDraw={drawLinearHorizontal}
+        onClick={(value) => console.log("Slider value changed: " + currentValue)}
+        mapDragGestureToValue={Slider.linearVerticalGestureMap}
         {...styles.slider}
       />
       <Label value={stringValue} {...styles.label} />
@@ -57,4 +88,4 @@ const styles = {
     position: "absolute",
   },
 };
-export default Knob;
+export  {Knob, LinearVertical,LinearHorizontal};
