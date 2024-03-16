@@ -3,6 +3,7 @@ import { View, Text } from "react-juce";
 import { Knob, LinearVertical,LinearHorizontal } from "./Knob";
 import ParameterToggleButton from "./ParameterToggleButton";
 // import LinePlot from './LinePlot';
+// import { Line } from 'react-chartjs-2';
 
 class App extends Component {
 
