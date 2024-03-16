@@ -1,54 +1,64 @@
-import { Line } from 'react-chartjs-2';
+import { View, Text , Canvas} from "react-juce";
 import React from 'react';
 
-class LinePlot extends React.Component {
-    render() {
-        // Data for the line plot
-        const data = {
-            labels: ['0', '1', '2', '3', '4', '5'], // X-axis labels
-            datasets: [
-                {
-                    label: 'y = x', // Legend label
-                    fill: false,
-                    lineTension: 0.1,
-                    backgroundColor: 'rgba(75,192,192,0.4)',
-                    borderColor: 'rgba(75,192,192,1)',
-                    borderCapStyle: 'round',
-                    borderDash: [],
-                    borderDashOffset: 0.0,
-                    borderJoinStyle: 'miter',
-                    pointBorderColor: 'rgba(75,192,192,1)',
-                    pointBackgroundColor: '#fff',
-                    pointBorderWidth: 1,
-                    pointHoverRadius: 5,
-                    pointHoverBackgroundColor: 'rgba(75,192,192,1)',
-                    pointHoverBorderColor: 'rgba(220,220,220,1)',
-                    pointHoverBorderWidth: 2,
-                    pointRadius: 1,
-                    pointHitRadius: 10,
-                    data: [0, 1, 2, 3, 4, 5] // Y-axis data (y = x)
-                }
-            ]
-        };
 
-        // Options for the line plot (you can customize these options)
-        const options = {
-            scales: {
-                yAxes: [{
-                    ticks: {
-                        beginAtZero: true // Start the y-axis at zero
-                    }
-                }]
-            }
-        };
 
-        return (
-            <div>
-                <h2>Line Plot: y = x</h2>
-                <Line data={data} options={options} />
-            </div>
-        );
-    }
-}
+const LinePlot = () => {
+    const handleClick = (event) => {
+    console.log("lineplot click");
+    };
+    const draw = (ctx) => {
+    // Begin path
+    ctx.beginPath();
 
-export default LinePlot;
+    // Move to starting point
+    ctx.moveTo(0, 0);
+
+    // Draw a line to a new point
+    ctx.lineTo(150, 50);
+
+    // Draw an arc
+    ctx.arc(100, 100, 50, 0, Math.PI * 2);
+
+    // Close the path
+    ctx.closePath();
+
+    // Set stroke style
+    ctx.strokeStyle = 'blue';
+
+    // Set line width
+    ctx.lineWidth = 2;
+
+    // Stroke the path
+    ctx.stroke();
+      };
+
+    return (
+        <View {...styles.container}>
+        <Canvas width={400} height={300} draw={draw} onClick={handleClick} />
+
+      </View>
+    );
+  };
+
+
+  const styles = {
+    container: {
+      width: "100%",
+      height: "100%",
+      "backgroundColor": "#ff17191f",
+    },
+    content: {
+      flex: 1.0,
+      "justify-content": "center",
+      "align-items": "center",
+    },
+    text: {
+      "font-size": 18.0,
+      "line-spacing": 1.6,
+      color: "ff626262",
+    },
+  
+  };
+  
+  export default LinePlot;

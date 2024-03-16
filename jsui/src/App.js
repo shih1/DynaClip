@@ -1,8 +1,8 @@
 import React, { Component } from "react";
-import { View, Text } from "react-juce";
+import { View, Text , Canvas} from "react-juce";
 import { Knob, LinearVertical,LinearHorizontal } from "./Knob";
 import ParameterToggleButton from "./ParameterToggleButton";
-// import LinePlot from './LinePlot';
+import LinePlot from './LinePlot';
 // import { Line } from 'react-chartjs-2';
 
 class App extends Component {
@@ -18,8 +18,9 @@ class App extends Component {
         <View {...styles.content}>
         <LinearHorizontal paramId="x" />
         <LinearVertical paramId="clip" />
+        
         <Knob paramId="inputGain" />
-                {/* <LinePlot /> */}
+                <LinePlot />
 
         </View>
       </View>
