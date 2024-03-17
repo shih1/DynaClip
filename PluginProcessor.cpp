@@ -471,13 +471,17 @@ juce::AudioProcessorEditor *DynaClipAudioProcessor::createEditor()
 
     auto* editor = new reactjuce::GenericEditor(*this, bundle);
 
+
+    int width = 200;
+    int height = 300;
+    int resizeLimitFactor= 3;
     editor->setResizable(true, true);
-    editor->setResizeLimits(800, 800, 800 * 2, 800 * 2);
-    editor->getConstrainer()->setFixedAspectRatio(800.0 / 800.0);
-    editor->setSize (800, 800);
+    editor->setResizeLimits(width, height, width * resizeLimitFactor, height * resizeLimitFactor);
+    editor->getConstrainer()->setFixedAspectRatio(float(width)/float(height));
+    editor->setSize (200, 300);
 
     // Start timer to dispatch gainPeakValues event to update Meter values
-    startTimer(100);
+    startTimer(50);
 
     return editor;}
 

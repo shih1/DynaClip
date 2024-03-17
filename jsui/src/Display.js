@@ -33,10 +33,6 @@ class Display extends Component {
       cx,
       cy
     });
-    console.log("bx: " + String(this.state.bx*100));
-    console.log("by: " + String(this.state.by*100));
-    console.log("cx: " + String(this.state.cx*100));
-    console.log("cy: " + String(this.state.cy*100));
 
   }
 
@@ -55,7 +51,7 @@ class Display extends Component {
   }
 
    handleClick = (event) => {
-    console.log("meter click");
+    console.log("display  click");
     }
 
 
@@ -67,7 +63,7 @@ class Display extends Component {
 // console.log("plotting");
     ctx.beginPath();
 
-    let height = 400;
+    let height = 200;
     // Move to starting point
     ctx.moveTo(0, height);
 
@@ -76,10 +72,7 @@ class Display extends Component {
     
     ctx.lineTo(this.state.cx*height, height-this.state.cy*height);
 
-    // console.log("bx: " + String(this.state.bx*100));
-    // console.log("by: " + String(this.state.by*100));
-    // console.log("cx: " + String(this.state.cx*100));
-    // console.log("cy: " + String(this.state.cy*100));
+
     // Draw an arc
     // ctx.arc(10, 10, 5, 0, Math.PI * 2);
 
@@ -99,14 +92,15 @@ class Display extends Component {
 
   render() {
     const { bx, by,cx ,cy,width, height } = this.state;
-
+    let sqDimensions = 600;
     return (
+
       <View {...this.props}  >
         {/* <Image
           {...styles.canvas} 
           source={this._renderVectorGraphics(bx, by, width, height)}
         /> */}
-        <Canvas width={400} height={400} onDraw={this.draw} onClick={this.handleClick} />
+        <Canvas width={sqDimensions} height={sqDimensions} onDraw={this.draw} onClick={this.handleClick} />
 
       </View>
     );
@@ -117,8 +111,8 @@ const styles = {
   canvas: {
     flex: 1.0,
     height: "100%",
-    width: "100%",
-    position: "absolute",
+    width: "80%",
+    position: "relative",
     left: 0.0,
     top: 0.0,
     interceptClickEvents: false,

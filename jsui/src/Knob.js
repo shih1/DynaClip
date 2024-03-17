@@ -24,6 +24,8 @@ const Knob = ({ paramId }) => {
         {...styles.slider}
       />
       <Label value={stringValue} {...styles.label} />
+      <Label value={paramId} {...styles.paramLabel} />
+
     </View>
   );
 };
@@ -32,16 +34,18 @@ const Knob = ({ paramId }) => {
 const LinearVertical = ({ paramId }) => {
   const { stringValue, currentValue } = useParameter(paramId);
   return (
-    <View {...styles.container}>
+    <View {...styles.verticalContainer}>
       <ParameterSlider
         paramId={paramId}
         value={currentValue}
         onDraw={drawLinearVertical}
         onClick={(value) => console.log("Slider value changed: " + currentValue)}
         mapDragGestureToValue={Slider.linearVerticalGestureMap}
-        {...styles.slider}
+        {...styles.verticalSlider}
       />
       <Label value={stringValue} {...styles.label} />
+      <Label value={paramId} {...styles.paramLabel} />
+
     </View>
   );
 };
@@ -56,9 +60,11 @@ const LinearHorizontal = ({ paramId }) => {
         onDraw={drawLinearHorizontal}
         onClick={(value) => console.log("Slider value changed: " + currentValue)}
         mapDragGestureToValue={Slider.linearVerticalGestureMap}
-        {...styles.slider}
+        {...styles.horizontalSlider}
       />
       <Label value={stringValue} {...styles.label} />
+      <Label value={paramId} {...styles.paramLabel} />
+
     </View>
   );
 };
@@ -67,8 +73,8 @@ const styles = {
   container: {
     minWidth: 100.0,
     minHeight: 100.0,
-    width: "55%",
-    height: "55%",
+    width: "100%",
+    height: "100%",
     marginTop: 15,
     marginBottom: 15,
     justifyContent: "center",
@@ -78,6 +84,25 @@ const styles = {
     width: "100%",
     height: "100%",
   },
+  verticalContainer: {
+    flex: 1.0,
+    minWidth: 100.0,
+    minHeight: 100.0,
+    width: "20%",
+    height: "100%",
+    marginTop: 5,
+    marginBottom: 5,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  verticalSlider: {
+    width: "20%",
+    height: "100%",
+  },
+  horizontalSlider: {
+    width: "100%",
+    height: "20%",
+  },
   label: {
     width: "100%",
     height: "100%",
@@ -86,6 +111,19 @@ const styles = {
     alignItems: "center",
     interceptClickEvents: false,
     position: "absolute",
+  },
+  paramLabel: {
+    width: "100%",
+    height: "100%",
+    flex: 1.0,
+    flexDirection: "column", // Stack elements vertically
+    justifyContent: "center",
+    alignItems: "center",
+    interceptClickEvents: false,
+    position: "absolute",
+    top: "40%", // Position label vertically centered
+    // transform: [{ translateY: "50%" }], // Move label upwards by 50% of its own height
+  
   },
 };
 export  {Knob, LinearVertical,LinearHorizontal};

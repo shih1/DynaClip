@@ -2,6 +2,7 @@ import React, { Component } from "react";
 import { View, Text , Canvas, Image} from "react-juce";
 import { Knob, LinearVertical,LinearHorizontal } from "./Knob";
 import ParameterToggleButton from "./ParameterToggleButton";
+import Label from "./Label";
 // import LinePlot from './LinePlot';
 import Display from './Display';
 // import { Line } from 'react-chartjs-2';
@@ -23,22 +24,32 @@ class App extends Component {
   }
   
   render() {
-    // const logo_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect x="50" y="20" width="100" height="60" fill="blue" /></svg>';
     return (
       <View {...styles.container}>
         <View {...styles.content}>
+        {/* <Text {...styles.titleText}>Hello, World!</Text> */}
+
         <Image
             source={logo_svg}
             onLoad={imageLoaded}
             onError={imageError}
             {...styles.logo}
           />
-        <LinearHorizontal paramId="x" />
+
+      <View {...styles.rowContainer}>
+
+        <View style={{ flexDirection: 'row' }}>
+        <Display/>
+
         <LinearVertical paramId="clip" />
+
+        </View>
+      </View>
+
+        <LinearHorizontal paramId="x" />
         
         <Knob paramId="inputGain" />
           {/* <LinePlot /> */}
-          <Display/>
         </View>
       </View>
     );
@@ -51,21 +62,31 @@ const styles = {
     height: "100%",
     "backgroundColor": "#ff17191f",
   },
+  rowContainer: {
+
+    width: "100%",
+    height: "50%",
+    "backgroundColor": "#ff17191f",
+    flexDirection: 'row', // Arrange children horizontally
+  },
   content: {
     flex: 1.0,
+    flexDirection: "column", // Stack elements vertically
     "justify-content": "center",
     "align-items": "center",
   },
-  text: {
+  titleText: {
     "font-size": 18.0,
     "line-spacing": 1.6,
     color: "ff626262",
   },
+
   logo: {
-    flex: 0.0,
-    width: "100%",
+    flex: 1.0,
+    width: "100%",  
+    height:"80%",
     aspectRatio: 1.0,
-    placement: Image.PlacementFlags.centred,
+    placement: Image.PlacementFlags.left,
   },
 };
 

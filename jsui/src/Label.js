@@ -11,7 +11,8 @@ const Label = ({ value, ...props }) => {
 
 const styles = {
   labelText: {
-    color: "#626262",
+
+    color: "#FFFFFF",
     fontSize: 16.0,
     lineSpacing: 1.6,
   },
