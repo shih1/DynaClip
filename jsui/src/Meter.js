@@ -5,7 +5,6 @@ class Meter extends Component {
   constructor(props) {
     super(props);
 
-    this._onMeasure = this._onMeasure.bind(this);
     this._onMeterValues = this._onMeterValues.bind(this);
     this.draw = this.draw.bind(this);
 
@@ -14,8 +13,7 @@ class Meter extends Component {
       by: 0,
       cx: 0.0,
       cy: 0.0,
-      width: 0,
-      height: 0,
+
     };
   }
 
@@ -37,12 +35,6 @@ class Meter extends Component {
 
   }
 
-  _onMeasure(e) {
-    this.setState({
-      width: e.width,
-      height: e.height,
-    });
-  }
 
   _renderVectorGraphics(lcPeak, rcPeak, width, height) {
     // Similar to the audio side of this, this is a pretty rudimentary
@@ -104,7 +96,7 @@ class Meter extends Component {
     const { bx, by,cx ,cy,width, height } = this.state;
 
     return (
-      <View {...this.props} onMeasure={this._onMeasure} >
+      <View {...this.props}  >
         {/* <Image
           {...styles.canvas} 
           source={this._renderVectorGraphics(bx, by, width, height)}
