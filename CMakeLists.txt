@@ -14,7 +14,7 @@ add_subdirectory(ext/juce)                    # If you've put JUCE in a subdirec
 # Change this option to set the JS Interpreter/Engine you wish to run React-JUCE against.
 #set(REACTJUCE_JS_LIBRARY DUKTAPE CACHE STRING "HERMES")
 # set(REACTJUCE_JS_LIBRARY "HERMES" CACHE STRING "The JS Engine to use: either HERMES or DUKTAPE")
-set(REACTJUCE_JS_LIBRARY "DUKTAPE" CACHE STRING "The JS Engine to use: either HERMES or DUKTAPE")
+set(REACTJUCE_JS_LIBRARY "HERMES" CACHE STRING "The JS Engine to use: either HERMES or DUKTAPE")
 
 
 juce_add_module(react_juce)
