@@ -3,7 +3,7 @@ import { View, Text , Canvas} from "react-juce";
 import { Knob, LinearVertical,LinearHorizontal } from "./Knob";
 import ParameterToggleButton from "./ParameterToggleButton";
 // import LinePlot from './LinePlot';
-import Meter from './Meter';
+import Display from './Display';
 // import { Line } from 'react-chartjs-2';
 
 class App extends Component {
@@ -22,7 +22,7 @@ class App extends Component {
         
         <Knob paramId="inputGain" />
           {/* <LinePlot /> */}
-          <Meter/>
+          <Display/>
         </View>
       </View>
     );
