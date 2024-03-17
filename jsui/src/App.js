@@ -1,22 +1,37 @@
 import React, { Component } from "react";
-import { View, Text , Canvas} from "react-juce";
+import { View, Text , Canvas, Image} from "react-juce";
 import { Knob, LinearVertical,LinearHorizontal } from "./Knob";
 import ParameterToggleButton from "./ParameterToggleButton";
 // import LinePlot from './LinePlot';
 import Display from './Display';
 // import { Line } from 'react-chartjs-2';
 
-class App extends Component {
+function imageLoaded() {
+  console.log("Image is loaded!");
+}
 
+function imageError(error) {
+  console.log(error.name);
+  console.log(error.message);
+}
+
+class App extends Component {
+ 
   constructor(props) {
     super(props);
   }
   
   render() {
-
+    const logo_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect x="50" y="20" width="100" height="60" fill="blue" /></svg>';
     return (
       <View {...styles.container}>
         <View {...styles.content}>
+        <Image
+            source={logo_svg}
+            onLoad={imageLoaded}
+            onError={imageError}
+            {...styles.logo}
+          />
         <LinearHorizontal paramId="x" />
         <LinearVertical paramId="clip" />
         
@@ -45,7 +60,12 @@ const styles = {
     "line-spacing": 1.6,
     color: "ff626262",
   },
-
+  logo: {
+    flex: 0.0,
+    width: "80%",
+    aspectRatio: 281.6 / 35.0,
+    placement: Image.PlacementFlags.centred,
+  },
 };
 
 export default App;
