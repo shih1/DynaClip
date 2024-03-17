@@ -7,18 +7,19 @@ const LinePlot = () => {
     const handleClick = (event) => {
     console.log("lineplot click");
     };
+
     const draw = (ctx) => {
     // Begin path
     ctx.beginPath();
 
     // Move to starting point
-    ctx.moveTo(0, 0);
+    ctx.moveTo(0, 100);
 
     // Draw a line to a new point
-    ctx.lineTo(150, 50);
+    ctx.lineTo(100, 0);
 
     // Draw an arc
-    ctx.arc(100, 100, 50, 0, Math.PI * 2);
+    // ctx.arc(10, 10, 5, 0, Math.PI * 2);
 
     // Close the path
     ctx.closePath();
@@ -35,7 +36,7 @@ const LinePlot = () => {
 
     return (
         <View {...styles.container}>
-        <Canvas width={400} height={300} draw={draw} onClick={handleClick} />
+        <Canvas width={100} height={100} onDraw={draw} onClick={handleClick} />
 
       </View>
     );

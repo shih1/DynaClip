@@ -45,7 +45,6 @@ import React, {
 
     const onParameterValueChange = useCallback(
       (index, changedParamId, defaultValue, currentValue, stringValue) => {
-        console.log("received event");
         if (!ParamIds[changedParamId]) {
           console.log(changedParamId + " does not exist");
           return;}

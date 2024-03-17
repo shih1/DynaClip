@@ -221,7 +221,7 @@ presetPanel(p.getPresetManager())
         appRoot.evaluate(bundle);
 
         addAndMakeVisible(appRoot);
-        setSize(400, 300);
+        setSize(600, 600);
 
 //     getLookAndFeel().setColour (juce::Slider::thumbColourId, juce::Colours::lightgrey);
 

@@ -472,9 +472,9 @@ juce::AudioProcessorEditor *DynaClipAudioProcessor::createEditor()
     auto* editor = new reactjuce::GenericEditor(*this, bundle);
 
     editor->setResizable(true, true);
-    editor->setResizeLimits(400, 240, 400 * 2, 240 * 2);
-    editor->getConstrainer()->setFixedAspectRatio(400.0 / 240.0);
-    editor->setSize (400, 240);
+    editor->setResizeLimits(800, 800, 800 * 2, 800 * 2);
+    editor->getConstrainer()->setFixedAspectRatio(800.0 / 800.0);
+    editor->setSize (800, 800);
 
     // Start timer to dispatch gainPeakValues event to update Meter values
     startTimer(100);
@@ -521,8 +521,19 @@ ChainSettings getChainSettings(juce::AudioProcessorValueTreeState &apvts)
 }
 
 void DynaClipAudioProcessor::timerCallback()
-{
+{        
 
+  if (auto* editor = dynamic_cast<reactjuce::GenericEditor*>(getActiveEditor()))
+    {
+        // Dispatch gainPeakValues event used by Meter React component
+        editor->getReactAppRoot().dispatchEvent(
+            "gainPeakValues",
+            static_cast<float>(getTransferFunction().b.x),
+            static_cast<float>(getTransferFunction().b.y),
+            static_cast<float>(getTransferFunction().c.x),
+            static_cast<float>(getTransferFunction().c.y)
+        );
+    }
 }
 
 
