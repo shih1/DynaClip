@@ -25,13 +25,18 @@ class Display extends Component {
     EventBridge.removeListener("transferFunctionCoordinates", this._onTransferFunctionValues);
   }
 
-  _onTransferFunctionValues(bx, by, cx,cy) {
+  _onTransferFunctionValues(bx, by, cx, cy) {
+    // console.log("received callback");
     this.setState({
       bx,
       by,
       cx,
       cy
     });
+    console.log("bx: " + String(this.state.bx*100));
+    console.log("by: " + String(this.state.by*100));
+    console.log("cx: " + String(this.state.cx*100));
+    console.log("cy: " + String(this.state.cy*100));
 
   }
 
@@ -45,7 +50,7 @@ class Display extends Component {
     return `
     <svg xmlns="http://www.w3.org/2000/svg" width="200" height="100">
     <rect x="50" y="20" width="100" height="60" fill="blue" />
-  </svg>
+  </svg>  
     `;
   }
 
@@ -59,10 +64,10 @@ class Display extends Component {
 
     draw(ctx){
     // Begin path
-
+// console.log("plotting");
     ctx.beginPath();
 
-    let height = 300;
+    let height = 400;
     // Move to starting point
     ctx.moveTo(0, height);
 

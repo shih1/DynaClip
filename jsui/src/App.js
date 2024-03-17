@@ -14,6 +14,7 @@ function imageError(error) {
   console.log(error.name);
   console.log(error.message);
 }
+const logo_svg = require('./logo.svg');
 
 class App extends Component {
  
@@ -22,7 +23,7 @@ class App extends Component {
   }
   
   render() {
-    const logo_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect x="50" y="20" width="100" height="60" fill="blue" /></svg>';
+    // const logo_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect x="50" y="20" width="100" height="60" fill="blue" /></svg>';
     return (
       <View {...styles.container}>
         <View {...styles.content}>
@@ -62,8 +63,8 @@ const styles = {
   },
   logo: {
     flex: 0.0,
-    width: "80%",
-    aspectRatio: 281.6 / 35.0,
+    width: "100%",
+    aspectRatio: 1.0,
     placement: Image.PlacementFlags.centred,
   },
 };
