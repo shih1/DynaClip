@@ -527,7 +527,7 @@ void DynaClipAudioProcessor::timerCallback()
     {
         // Dispatch gainPeakValues event used by Meter React component
         editor->getReactAppRoot().dispatchEvent(
-            "gainPeakValues",
+            "transferFunctionCoordinates",
             static_cast<float>(getTransferFunction().b.x),
             static_cast<float>(getTransferFunction().b.y),
             static_cast<float>(getTransferFunction().c.x),
