@@ -89,14 +89,6 @@ struct TransferFunction{
     float transferSimple(const ChainSettings & chainSettings, const float & channelData);
     
     float transfer(const float & channelData);
-//    TransferFunction(TransferFunction &t)       //copy constructor
-//    {
-//        a=t.a;
-//        b=t.b;
-//        c=t.c;
-//        radius = t.radius;
-//    }
-    // TODO:   float transferSmoothLinear();
 };
 
 

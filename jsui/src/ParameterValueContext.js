@@ -11,6 +11,7 @@ import React, {
     x: "x",
     clip: "clip",
     inputGain: "inputGain",
+    knee: "knee",
 
   };
   
@@ -19,17 +20,22 @@ import React, {
     x: {
       defaultValue: 0.0,
       currentValue: 0.0,
-      stringValue: "loadin",
+      stringValue: "loading",
     },
     clip: {
       defaultValue: 0.0,
       currentValue: 0.0,
-      stringValue: "loadin",
+      stringValue: "loading",
     },
     inputGain: {
       defaultValue: 0.0,
       currentValue: 0.0,
-      stringValue: "loadin",
+      stringValue: "loading",
+    },
+    knee: {
+      defaultValue: 25.0,
+      currentValue: 25.0,
+      stringValue: "loading",
     },
   };
   
@@ -64,11 +70,9 @@ import React, {
       []
     );
     useEffect(() => {
-      console.log("add listener");
 
       EventBridge.addListener("parameterValueChange", onParameterValueChange);
       return () => {
-        console.log("remove listener");
         EventBridge.removeListener(
           "parameterValueChange",
           onParameterValueChange

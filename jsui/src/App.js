@@ -38,18 +38,17 @@ class App extends Component {
 
       <View {...styles.rowContainer}>
 
-        <View style={{ flexDirection: 'row' }}>
-        <Display/>
+      <LinearVertical paramId="clip" />
 
-        <LinearVertical paramId="clip" />
+        <Display {...styles.display}/>
 
-        </View>
+
       </View>
-
         <LinearHorizontal paramId="x" />
         
-        <Knob paramId="inputGain" />
-          {/* <LinePlot /> */}
+        <Knob paramId="inputGain" /> 
+        <Knob paramId="knee" /> 
+
         </View>
       </View>
     );
@@ -61,11 +60,12 @@ const styles = {
     width: "100%",
     height: "100%",
     "backgroundColor": "#ff17191f",
+    flexDirection: 'row', // Arrange children horizontally
   },
   rowContainer: {
 
     width: "100%",
-    height: "50%",
+    height: "100%",
     "backgroundColor": "#ff17191f",
     flexDirection: 'row', // Arrange children horizontally
   },
@@ -80,7 +80,11 @@ const styles = {
     "line-spacing": 1.6,
     color: "ff626262",
   },
-
+  display: {
+    flex: 1.0,
+    width: "100%",
+    height: "100%",
+  },
   logo: {
     flex: 1.0,
     width: "100%",  

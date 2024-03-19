@@ -7,14 +7,25 @@ class Display extends Component {
 
     this._onTransferFunctionValues = this._onTransferFunctionValues.bind(this);
     this.draw = this.draw.bind(this);
+    this._onMeasure = this._onMeasure.bind(this);
+    
+
 
     this.state = {
       bx: 0,
       by: 0,
       cx: 0.0,
       cy: 0.0,
-
+      width: 100,
+      height: 100,
     };
+  }
+
+  _onMeasure(e) {
+    this.setState({
+      width: e.width,
+      height: e.height,
+    });
   }
 
   componentDidMount() {
@@ -63,7 +74,9 @@ class Display extends Component {
 // console.log("plotting");
     ctx.beginPath();
 
-    let height = 200;
+    let height = this.state.height;
+      // console.log(this.state.height);
+
     // Move to starting point
     ctx.moveTo(0, height);
 
@@ -90,17 +103,19 @@ class Display extends Component {
       }
 
 
+
+
   render() {
     const { bx, by,cx ,cy,width, height } = this.state;
-    let sqDimensions = 600;
+    console.log("height is " + String(height));
     return (
 
-      <View {...this.props}  >
+      <View {...this.props} onMeasure={this._onMeasure}  >
         {/* <Image
           {...styles.canvas} 
           source={this._renderVectorGraphics(bx, by, width, height)}
         /> */}
-        <Canvas width={sqDimensions} height={sqDimensions} onDraw={this.draw} onClick={this.handleClick} />
+        <Canvas width={width} height={height} onDraw={this.draw} onClick={this.handleClick} />
 
       </View>
     );
@@ -111,7 +126,7 @@ const styles = {
   canvas: {
     flex: 1.0,
     height: "100%",
-    width: "80%",
+    width: "100%",
     position: "relative",
     left: 0.0,
     top: 0.0,

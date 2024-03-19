@@ -26,7 +26,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout  createParameterLayout()
 
     layout.add(std::make_unique<juce::AudioParameterFloat>("time", "time", juce::NormalisableRange<float>(0.0f, 1000.0f, 1.0f, 1.f), 200.0f));
 
-    layout.add(std::make_unique<juce::AudioParameterFloat>("knee", "knee", juce::NormalisableRange<float>(0.0f, 50.f, 1.0f, 1.0f), 25.0f));
+    layout.add(std::make_unique<juce::AudioParameterFloat>("knee", "knee", juce::NormalisableRange<float>(0.0f, 50.f, 0.1f, 1.0f), 25.0f));
 
     layout.add(std::make_unique<juce::AudioParameterFloat>("inputGain", "inputGain", juce::NormalisableRange<float>(-12.0f, 12.f, 0.1f, 1.f), 0.0f));
 
