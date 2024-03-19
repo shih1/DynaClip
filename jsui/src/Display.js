@@ -8,8 +8,6 @@ class Display extends Component {
     this._onTransferFunctionValues = this._onTransferFunctionValues.bind(this);
     this.draw = this.draw.bind(this);
     this._onMeasure = this._onMeasure.bind(this);
-    
-
 
     this.state = {
       bx: 0,
@@ -48,34 +46,17 @@ class Display extends Component {
   }
 
 
-  _renderVectorGraphics(lcPeak, rcPeak, width, height) {
-    // Similar to the audio side of this, this is a pretty rudimentary
-    // way of drawing a gain meter; we'd get a much nicer response by using
-    // a peak envelope follower with instant attack and a smooth release for
-    // each channel, but this is just a demo plugin.
-
-    return `
-    <svg xmlns="http://www.w3.org/2000/svg" width="200" height="100">
-    <rect x="50" y="20" width="100" height="60" fill="blue" />
-  </svg>  
-    `;
-  }
 
    handleClick = (event) => {
     console.log("display  click");
     }
 
-
-
     // the coordinate system has positive Y going DOWN 
-
     draw(ctx){
-    // Begin path
-// console.log("plotting");
-    ctx.beginPath();
 
+    // Begin path
+    ctx.beginPath();
     let height = this.state.height;
-      // console.log(this.state.height);
 
     // Move to starting point
     ctx.moveTo(0, height);
@@ -110,10 +91,6 @@ class Display extends Component {
     return (
 
       <View {...this.props} onMeasure={this._onMeasure}  >
-        {/* <Image
-          {...styles.canvas} 
-          source={this._renderVectorGraphics(bx, by, width, height)}
-        /> */}
         <Canvas width={width} height={height} onDraw={this.draw} onClick={this.handleClick} />
 
       </View>
