@@ -3,9 +3,7 @@ import { View, Text , Canvas, Image} from "react-juce";
 import { Knob, LinearVertical,LinearHorizontal } from "./Knob";
 import ParameterToggleButton from "./ParameterToggleButton";
 import Label from "./Label";
-// import LinePlot from './LinePlot';
 import Display from './Display';
-// import { Line } from 'react-chartjs-2';
 
 function imageLoaded() {
   console.log("Image is loaded!");
