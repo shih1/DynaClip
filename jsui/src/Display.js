@@ -107,7 +107,6 @@ class Display extends Component {
 
   render() {
     const { bx, by,cx ,cy,width, height } = this.state;
-    console.log("height is " + String(height));
     return (
 
       <View {...this.props} onMeasure={this._onMeasure}  >
