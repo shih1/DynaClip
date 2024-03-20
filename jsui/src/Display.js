@@ -17,9 +17,7 @@ class Display extends Component {
       cy: 0.0,
       width: 100,
       height: 100,
-      knee: props.knee,
     };
-  console.log("the knee parameter in display is " + String(this.state.knee));
   }
 
   _onMeasure(e) {
@@ -52,6 +50,7 @@ class Display extends Component {
 
    handleClick = (event) => {
     console.log("display  click");
+
     }
 
     // the coordinate system has positive Y going DOWN 
@@ -90,7 +89,9 @@ class Display extends Component {
 
 
   render() {
-    const { bx, by,cx ,cy,width, height } = this.state;
+    const { bx, by,cx ,cy,width, height} = this.state;
+
+    console.log("the knee parameter in display is " + String(this.props.knee));
     return (
 
       <View {...this.props} onMeasure={this._onMeasure}  >

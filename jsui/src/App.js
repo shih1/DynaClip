@@ -20,7 +20,7 @@ class App extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      kneeParam: ''
+      kneeParam: 0.5,
     };
   }
 
@@ -32,7 +32,7 @@ class App extends Component {
 
     const { kneeParam } = this.state;
 
-    console.log("value from child is "+ String(kneeParam));
+    console.log("value of knee is "+ String(kneeParam));
 
     return (
       <View {...styles.container}>
