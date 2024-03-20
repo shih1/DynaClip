@@ -19,9 +19,21 @@ class App extends Component {
  
   constructor(props) {
     super(props);
+    this.state = {
+      valueFromChild: ''
+    };
   }
+
+  handleChildValueChange = (newValue) => {
+    this.setState({ valueFromChild: newValue });
+  };
   
   render() {
+
+    const { valueFromChild } = this.state;
+
+    console.log("value from child is "+ String(valueFromChild));
+
     return (
       <View {...styles.container}>
         <View {...styles.content}>
@@ -45,7 +57,7 @@ class App extends Component {
         <LinearHorizontal paramId="x" />
         
         <Knob paramId="inputGain" /> 
-        <Knob paramId="knee" /> 
+        <Knob paramId="knee" onValueChange={this.handleChildValueChange}/> 
 
         </View>
       </View>

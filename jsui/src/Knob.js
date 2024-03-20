@@ -11,7 +11,7 @@ const drawRotary = Slider.drawRotary(sliderTrackColor, sliderFillColor);
 const drawLinearVertical = Slider.drawLinearVertical(sliderTrackColor, sliderFillColor);
 const drawLinearHorizontal = Slider.drawLinearHorizontal(sliderTrackColor, sliderFillColor);
 
-const Knob = ({ paramId }) => {
+const Knob = ({ paramId, onValueChange}) => {
   const { stringValue, currentValue } = useParameter(paramId);
   return (
     <View {...styles.container}>
@@ -21,6 +21,7 @@ const Knob = ({ paramId }) => {
         onDraw={drawRotary}
         onClick={(value) => console.log("Slider value changed: " + currentValue)}
         mapDragGestureToValue={Slider.rotaryGestureMap}
+        onValueChange={onValueChange}
         {...styles.slider}
       />
       <Label value={stringValue} {...styles.label} />

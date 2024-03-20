@@ -6,7 +6,7 @@ import {
   setParameterValueNotifyingHost,
 } from "./nativeMethods";
 
-const ParameterSlider = ({ value, paramId, children, ...props }) => {
+const ParameterSlider = ({ value, paramId, onValueChange, children, ...props }) => {
   const onMouseDown = (e) => {
     beginParameterChangeGesture(paramId);
   };
@@ -16,6 +16,9 @@ const ParameterSlider = ({ value, paramId, children, ...props }) => {
   };
 
   const onSliderValueChange = (value) => {
+    if (onValueChange){
+    onValueChange(value);
+    }
     setParameterValueNotifyingHost(paramId, value);
   };
   console.log("parameter slider init for " + paramId);
