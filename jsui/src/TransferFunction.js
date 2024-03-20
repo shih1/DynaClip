@@ -15,10 +15,16 @@
 //     float transfer(const float & channelData);
 // };
 
-class TrasferFunction{
-
-
-
-}
-
+// Update is already passed over in point B and Point C so the only things that need to be replicated in JS is transfer()
+const TransferFunction = {
+    generateArray: function(bx, by, cx, cy, knee) {
+      const result = [];
+      for (let i = 0; i < 100; i++) {
+        result.push(i * i);
+      }
+    
+      return result;
+    }
+  };
+  
 export default TransferFunction;

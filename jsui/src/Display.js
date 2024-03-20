@@ -1,6 +1,8 @@
 import React, { Component } from "react";
 import { EventBridge, Image, Text, View, Canvas } from "react-juce";
 
+import TransferFunction from "./TransferFunction"
+
 class Display extends Component {
   constructor(props) {
     super(props);
@@ -50,13 +52,24 @@ class Display extends Component {
 
    handleClick = (event) => {
     console.log("display  click");
-
     }
 
     // the coordinate system has positive Y going DOWN 
     draw(ctx){
 
-    // Begin path
+      // Generate Transfer Function Points
+      const array= TransferFunction.generateArray(this.state.bx, this.state.by, this.state.cx, this.state.cy, this.props.knee);
+
+      // console.log(array);
+      console.log(array);
+      // Plot 
+
+
+
+
+      // Begin path
+
+      
     ctx.beginPath();
     let height = this.state.height;
 
@@ -91,7 +104,7 @@ class Display extends Component {
   render() {
     const { bx, by,cx ,cy,width, height} = this.state;
 
-    console.log("the knee parameter in display is " + String(this.props.knee));
+    // console.log("the knee parameter in display is " + String(this.props.knee));
     return (
 
       <View {...this.props} onMeasure={this._onMeasure}  >
