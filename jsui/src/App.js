@@ -20,19 +20,19 @@ class App extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      valueFromChild: ''
+      kneeParam: ''
     };
   }
 
-  handleChildValueChange = (newValue) => {
-    this.setState({ valueFromChild: newValue });
+  handleKneeParam = (newValue) => {
+    this.setState({ kneeParam: newValue });
   };
   
   render() {
 
-    const { valueFromChild } = this.state;
+    const { kneeParam } = this.state;
 
-    console.log("value from child is "+ String(valueFromChild));
+    console.log("value from child is "+ String(kneeParam));
 
     return (
       <View {...styles.container}>
@@ -50,14 +50,14 @@ class App extends Component {
 
       <LinearVertical paramId="clip" />
 
-        <Display {...styles.display}/>
+        <Display knee={kneeParam} {...styles.display}/>
 
 
       </View>
         <LinearHorizontal paramId="x" />
         
         <Knob paramId="inputGain" /> 
-        <Knob paramId="knee" onValueChange={this.handleChildValueChange}/> 
+        <Knob paramId="knee" onValueChange={this.handleKneeParam}/> 
 
         </View>
       </View>

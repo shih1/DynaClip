@@ -5,6 +5,7 @@ class Display extends Component {
   constructor(props) {
     super(props);
 
+
     this._onTransferFunctionValues = this._onTransferFunctionValues.bind(this);
     this.draw = this.draw.bind(this);
     this._onMeasure = this._onMeasure.bind(this);
@@ -16,7 +17,9 @@ class Display extends Component {
       cy: 0.0,
       width: 100,
       height: 100,
+      knee: props.knee,
     };
+  console.log("the knee parameter in display is " + String(this.state.knee));
   }
 
   _onMeasure(e) {
