@@ -4,7 +4,7 @@ import { Button } from "react-juce";
 import {
   beginParameterChangeGesture,
   endParameterChangeGesture,
-  setParameterValueNotifyingHost,
+  setParameterValueNotifyingHost
 } from "./nativeMethods";
 
 class ParameterToggleButton extends Component {
@@ -20,15 +20,13 @@ class ParameterToggleButton extends Component {
       this.props.paramId
     );
 
-    const initialDefaultValue =
-      typeof paramState.defaultValue === "number"
-        ? paramState.defaultValue
-        : 0.0;
+    const initialDefaultValue = typeof paramState.defaultValue === "number"
+      ? paramState.defaultValue
+      : 0.0;
 
-    const initialValue =
-      typeof paramState.currentValue === "number"
-        ? paramState.currentValue
-        : 0.0;
+    const initialValue = typeof paramState.currentValue === "number"
+      ? paramState.currentValue
+      : 0.0;
 
     this.defaultBorderColor = "#66FDCF";
     this.hoverBorderColor = "#66CFFD";
@@ -36,7 +34,7 @@ class ParameterToggleButton extends Component {
     this.state = {
       defaultValue: initialDefaultValue,
       value: initialValue,
-      borderColor: this.defaultBorderColor,
+      borderColor: this.defaultBorderColor
     };
 
     if (typeof this.props.onToggled === "function") {
@@ -62,12 +60,11 @@ class ParameterToggleButton extends Component {
     const newValue = this.state.value === 0.0 ? 1.0 : 0.0;
 
     this.setState({
-      value: newValue,
+      value: newValue
     });
 
     if (
-      typeof this.props.paramId === "string" &&
-      this.props.paramId.length > 0
+      typeof this.props.paramId === "string" && this.props.paramId.length > 0
     ) {
       setParameterValueNotifyingHost(this.props.paramId, newValue);
     }
@@ -80,20 +77,19 @@ class ParameterToggleButton extends Component {
   _handleEnter(e) {
     beginParameterChangeGesture(this.props.paramId);
     this.setState({
-      borderColor: this.hoverBorderColor,
+      borderColor: this.hoverBorderColor
     });
   }
 
   _handleLeave(e) {
     endParameterChangeGesture(this.props.paramId);
     this.setState({
-      borderColor: this.defaultBorderColor,
+      borderColor: this.defaultBorderColor
     });
   }
 
   _onParameterValueChange(paramId) {
-    const shouldUpdate =
-      typeof this.props.paramId === "string" &&
+    const shouldUpdate = typeof this.props.paramId === "string" &&
       this.props.paramId.length > 0 &&
       this.props.paramId === paramId;
 
@@ -105,7 +101,7 @@ class ParameterToggleButton extends Component {
 
       this.setState({
         defaultValue: newDefaultValue,
-        value: newValue,
+        value: newValue
       });
 
       if (typeof this.props.onToggled === "function") {

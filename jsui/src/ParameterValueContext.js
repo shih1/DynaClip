@@ -1,76 +1,73 @@
 import React, {
-    createContext,
-    useContext,
-    useState,
-    useCallback,
-    useEffect,
-  } from "react";
-  import { EventBridge } from "react-juce";
-  
-  export const ParamIds = {
-    x: "x",
-    clip: "clip",
-    inputGain: "inputGain",
-    knee: "knee",
+  createContext,
+  useContext,
+  useState,
+  useCallback,
+  useEffect
+} from "react";
+import { EventBridge } from "react-juce";
 
-  };
-  
-  const defaultValues = {
+export const ParamIds = {
+  x: "x",
+  clip: "clip",
+  inputGain: "inputGain",
+  knee: "knee"
+};
 
-    x: {
-      defaultValue: 0.0,
-      currentValue: 0.0,
-      stringValue: "loading",
+const defaultValues = {
+  x: {
+    defaultValue: 0.0,
+    currentValue: 0.0,
+    stringValue: "loading"
+  },
+  clip: {
+    defaultValue: 0.0,
+    currentValue: 0.0,
+    stringValue: "loading"
+  },
+  inputGain: {
+    defaultValue: 0.0,
+    currentValue: 0.0,
+    stringValue: "loading"
+  },
+  knee: {
+    defaultValue: 25.0,
+    currentValue: 25.0,
+    stringValue: "loading"
+  }
+};
+
+export const ParameterValueContext = createContext(defaultValues);
+
+export const useParameter = paramId => {
+  return useContext(ParameterValueContext)[paramId];
+};
+
+export const ParameterValueProvider = ({ children }) => {
+  const [params, setParams] = useState(defaultValues);
+
+  const onParameterValueChange = useCallback(
+    (index, changedParamId, defaultValue, currentValue, stringValue) => {
+      if (!ParamIds[changedParamId]) {
+        console.log(changedParamId + " does not exist");
+        return;
+      }
+
+      setParams(prevParams => ({
+        ...prevParams,
+        [changedParamId]: {
+          index,
+          defaultValue,
+          currentValue,
+          stringValue
+        }
+      }));
+      console.log(changedParamId + " has been set to " + currentValue);
     },
-    clip: {
-      defaultValue: 0.0,
-      currentValue: 0.0,
-      stringValue: "loading",
-    },
-    inputGain: {
-      defaultValue: 0.0,
-      currentValue: 0.0,
-      stringValue: "loading",
-    },
-    knee: {
-      defaultValue: 25.0,
-      currentValue: 25.0,
-      stringValue: "loading",
-    },
-  };
-  
-  export const ParameterValueContext = createContext(defaultValues);
-  
-  export const useParameter = (paramId) => {
-    return useContext(ParameterValueContext)[paramId];
-  };
-  
-  export const ParameterValueProvider = ({ children }) => {
-    
-    const [params, setParams] = useState(defaultValues);
-
-    const onParameterValueChange = useCallback(
-      (index, changedParamId, defaultValue, currentValue, stringValue) => {
-        if (!ParamIds[changedParamId]) {
-          console.log(changedParamId + " does not exist");
-          return;}
-
-        setParams((prevParams) => ({
-          ...prevParams,
-          [changedParamId]: {
-            index,
-            defaultValue,
-            currentValue,
-            stringValue,
-          },
-        }));
-        console.log(changedParamId + " has been set to " + currentValue);
-        
-      },
-      []
-    );
-    useEffect(() => {
-
+    []
+  );
+  useEffect(
+    () => {
       EventBridge.addListener("parameterValueChange", onParameterValueChange);
       return () => {
         EventBridge.removeListener(
@@ -78,11 +75,13 @@ import React, {
           onParameterValueChange
         );
       };
-    }, [onParameterValueChange]);
-  
-    return (
-      <ParameterValueContext.Provider value={params}>
-        {children}
-      </ParameterValueContext.Provider>
-    );
-  };
+    },
+    [onParameterValueChange]
+  );
+
+  return (
+    <ParameterValueContext.Provider value={params}>
+      {children}
+    </ParameterValueContext.Provider>
+  );
+};

@@ -11,11 +11,10 @@ const Label = ({ value, ...props }) => {
 
 const styles = {
   labelText: {
-
     color: "#FFFFFF",
     fontSize: 16.0,
-    lineSpacing: 1.6,
-  },
+    lineSpacing: 1.6
+  }
 };
 
 export default memo(Label);

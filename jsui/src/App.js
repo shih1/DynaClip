@@ -1,9 +1,9 @@
 import React, { Component } from "react";
-import { View, Text , Canvas, Image} from "react-juce";
-import { Knob, LinearVertical,LinearHorizontal } from "./Knob";
+import { View, Text, Canvas, Image } from "react-juce";
+import { Knob, LinearVertical, LinearHorizontal } from "./Knob";
 import ParameterToggleButton from "./ParameterToggleButton";
 import Label from "./Label";
-import Display from './Display';
+import Display from "./Display";
 
 function imageLoaded() {
   console.log("Image is loaded!");
@@ -13,95 +13,90 @@ function imageError(error) {
   console.log(error.name);
   console.log(error.message);
 }
-const logo_svg = require('./logo.svg');
+const logo_svg = require("./logo.svg");
 
 class App extends Component {
- 
   constructor(props) {
     super(props);
     this.state = {
-      kneeParam: 0.5,
+      kneeParam: 0.5
     };
   }
 
-  handleKneeParam = (newValue) => {
+  handleKneeParam = newValue => {
     this.setState({ kneeParam: newValue });
   };
-  
-  render() {
 
+  render() {
     const { kneeParam } = this.state;
 
-    console.log("value of knee is "+ String(kneeParam));
+    console.log("value of knee is " + String(kneeParam));
 
     return (
       <View {...styles.container}>
         <View {...styles.content}>
-        {/* <Text {...styles.titleText}>Hello, World!</Text> */}
+          {/* <Text {...styles.titleText}>Hello, World!</Text> */}
 
-        <Image
+          <Image
             source={logo_svg}
             onLoad={imageLoaded}
             onError={imageError}
             {...styles.logo}
           />
 
-      <View {...styles.rowContainer}>
-      <Display knee={kneeParam} {...styles.display}/>
+          <View {...styles.rowContainer}>
+            <Display knee={kneeParam} {...styles.display} />
 
-      <LinearVertical paramId="clip" />
+            <LinearVertical paramId="clip" />
 
+          </View>
+          <LinearHorizontal paramId="x" />
 
-
-      </View>
-        <LinearHorizontal paramId="x" />
-        
-        <Knob paramId="inputGain" /> 
-        <Knob paramId="knee" onValueChange={this.handleKneeParam}/> 
+          <Knob paramId="inputGain" />
+          <Knob paramId="knee" onValueChange={this.handleKneeParam} />
 
         </View>
       </View>
     );
-  } 
+  }
 }
 
 const styles = {
   container: {
     width: "100%",
     height: "100%",
-    "backgroundColor": "#ff17191f",
-    flexDirection: 'row', // Arrange children horizontally
+    backgroundColor: "#ff17191f",
+    flexDirection: "row" // Arrange children horizontally
   },
   rowContainer: {
-
     width: "100%",
     height: "100%",
-    "backgroundColor": "#ff17191f",
-    flexDirection: 'row', // Arrange children horizontally
+    backgroundColor: "#ff17191f",
+    flexDirection: "row" // Arrange children horizontally
   },
   content: {
     flex: 1.0,
     flexDirection: "column", // Stack elements vertically
     "justify-content": "center",
-    "align-items": "center",
+    "align-items": "center"
   },
   titleText: {
     "font-size": 18.0,
     "line-spacing": 1.6,
-    color: "ff626262",
+    color: "ff626262"
   },
   display: {
     flex: 1.0,
     width: "100%",
-    height: "100%",
+    height: "100%"
   },
   logo: {
     flex: 1.0,
-    width: "100%",  
-    height:"100%",
+    width: "100%",
+    height: "100%",
     aspectRatio: 1.0,
-    placement: Image.PlacementFlags.left,
-  },
+    placement: Image.PlacementFlags.left
+  }
 };
 
 export default App;

@@ -8,10 +8,16 @@ import { View } from "react-juce";
 const sliderFillColor = "#66FDCF";
 const sliderTrackColor = "#626262";
 const drawRotary = Slider.drawRotary(sliderTrackColor, sliderFillColor);
-const drawLinearVertical = Slider.drawLinearVertical(sliderTrackColor, sliderFillColor);
-const drawLinearHorizontal = Slider.drawLinearHorizontal(sliderTrackColor, sliderFillColor);
+const drawLinearVertical = Slider.drawLinearVertical(
+  sliderTrackColor,
+  sliderFillColor
+);
+const drawLinearHorizontal = Slider.drawLinearHorizontal(
+  sliderTrackColor,
+  sliderFillColor
+);
 
-const Knob = ({ paramId, onValueChange}) => {
+const Knob = ({ paramId, onValueChange }) => {
   const { stringValue, currentValue } = useParameter(paramId);
   return (
     <View {...styles.container}>
@@ -19,7 +25,7 @@ const Knob = ({ paramId, onValueChange}) => {
         paramId={paramId}
         value={currentValue}
         onDraw={drawRotary}
-        onClick={(value) => console.log("Slider value changed: " + currentValue)}
+        onClick={value => console.log("Slider value changed: " + currentValue)}
         mapDragGestureToValue={Slider.rotaryGestureMap}
         onValueChange={onValueChange}
         {...styles.slider}
@@ -31,7 +37,6 @@ const Knob = ({ paramId, onValueChange}) => {
   );
 };
 
-
 const LinearVertical = ({ paramId }) => {
   const { stringValue, currentValue } = useParameter(paramId);
   return (
@@ -40,7 +45,7 @@ const LinearVertical = ({ paramId }) => {
         paramId={paramId}
         value={currentValue}
         onDraw={drawLinearVertical}
-        onClick={(value) => console.log("Slider value changed: " + currentValue)}
+        onClick={value => console.log("Slider value changed: " + currentValue)}
         mapDragGestureToValue={Slider.linearVerticalGestureMap}
         {...styles.verticalSlider}
       />
@@ -59,7 +64,7 @@ const LinearHorizontal = ({ paramId }) => {
         paramId={paramId}
         value={currentValue}
         onDraw={drawLinearHorizontal}
-        onClick={(value) => console.log("Slider value changed: " + currentValue)}
+        onClick={value => console.log("Slider value changed: " + currentValue)}
         mapDragGestureToValue={Slider.linearVerticalGestureMap}
         {...styles.horizontalSlider}
       />
@@ -79,11 +84,11 @@ const styles = {
     marginTop: 15,
     marginBottom: 15,
     justifyContent: "center",
-    alignItems: "center",
+    alignItems: "center"
   },
   slider: {
     width: "100%",
-    height: "100%",
+    height: "100%"
   },
   verticalContainer: {
     flex: 1.0,
@@ -94,15 +99,15 @@ const styles = {
     marginTop: 5,
     marginBottom: 5,
     justifyContent: "center",
-    alignItems: "center",
+    alignItems: "center"
   },
   verticalSlider: {
     width: "20%",
-    height: "100%",
+    height: "100%"
   },
   horizontalSlider: {
     width: "100%",
-    height: "20%",
+    height: "20%"
   },
   label: {
     width: "100%",
@@ -111,7 +116,7 @@ const styles = {
     justifyContent: "center",
     alignItems: "center",
     interceptClickEvents: false,
-    position: "absolute",
+    position: "absolute"
   },
   paramLabel: {
     width: "100%",
@@ -122,9 +127,8 @@ const styles = {
     alignItems: "center",
     interceptClickEvents: false,
     position: "absolute",
-    top: "40%", // Position label vertically centered
+    top: "40%" // Position label vertically centered
     // transform: [{ translateY: "50%" }], // Move label upwards by 50% of its own height
-  
-  },
+  }
 };
-export  {Knob, LinearVertical,LinearHorizontal};
+export { Knob, LinearVertical, LinearHorizontal };

@@ -3,21 +3,23 @@ import { Slider } from "react-juce";
 import {
   beginParameterChangeGesture,
   endParameterChangeGesture,
-  setParameterValueNotifyingHost,
+  setParameterValueNotifyingHost
 } from "./nativeMethods";
 
-const ParameterSlider = ({ value, paramId, onValueChange, children, ...props }) => {
-  const onMouseDown = (e) => {
+const ParameterSlider = (
+  { value, paramId, onValueChange, children, ...props }
+) => {
+  const onMouseDown = e => {
     beginParameterChangeGesture(paramId);
   };
 
-  const onMouseUp = (e) => {
+  const onMouseUp = e => {
     endParameterChangeGesture(paramId);
   };
 
-  const onSliderValueChange = (value) => {
-    if (onValueChange){
-    onValueChange(value);
+  const onSliderValueChange = value => {
+    if (onValueChange) {
+      onValueChange(value);
     }
     setParameterValueNotifyingHost(paramId, value);
   };
