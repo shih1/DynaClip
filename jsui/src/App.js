@@ -35,14 +35,15 @@ class App extends Component {
     return (
       <View {...styles.container}>
         <View {...styles.content}>
-          {/* <Text {...styles.titleText}>Hello, World!</Text> */}
-
-          <Image
+          <View {...styles.textView}>
+            <Text {...styles.titleText}>Hello, World!</Text>
+          </View>
+          {/* <Image
             source={logo_svg}
             onLoad={imageLoaded}
             onError={imageError}
             {...styles.logo}
-          />
+          /> */}
 
           <View {...styles.rowContainer}>
             <Display knee={kneeParam} {...styles.display} />
@@ -69,10 +70,17 @@ const styles = {
     flexDirection: "row" // Arrange children horizontally
   },
   rowContainer: {
+    flex: 5.0,
     width: "100%",
     height: "100%",
     backgroundColor: "#ff17191f",
     flexDirection: "row" // Arrange children horizontally
+  },
+  textView: {
+    flex: 1.0,
+    width: "100%",
+    height: "100%",
+    backgroundColor: "#ff17191f"
   },
   content: {
     flex: 1.0,
@@ -83,10 +91,11 @@ const styles = {
   titleText: {
     "font-size": 18.0,
     "line-spacing": 1.6,
-    color: "ff626262"
+    fontStyle: Text.FontStyleFlags.bold,
+    color: "#ffffff"
   },
   display: {
-    flex: 1.0,
+    flex: 5.0,
     width: "100%",
     height: "100%"
   },
