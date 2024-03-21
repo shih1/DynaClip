@@ -53,6 +53,8 @@ class Display extends Component {
 
   handleClick = event => {
     console.log("display  click");
+    console.log(this.state.width);
+    console.log(this.state.height);
   };
 
   // the coordinate system has positive Y going DOWN
