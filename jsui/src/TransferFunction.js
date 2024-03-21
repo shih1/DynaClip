@@ -15,12 +15,12 @@
 //     float transfer(const float & channelData);
 // };
 // Update is already passed over in point B and Point C so the only things that need to be replicated in JS is transfer()
-class Point {
-    constructor(x = 0, y = 0) {
-      this.x = parseFloat(x);
-      this.y = parseFloat(y);
+    class Point {
+        constructor(x = 0, y = 0) {
+        this.x = parseFloat(x);
+        this.y = parseFloat(y);
+        }
     }
-}
 
 function dotProduct(A, B) {
     return A.x * B.x + A.y * B.y;
@@ -28,6 +28,18 @@ function dotProduct(A, B) {
 
 function crossProduct(A, B) {
     return A.x * B.y - A.y * B.x;
+}
+
+function Circle(x, h, k, r, positive = true) {
+    let intermediary = (r * r) - (x * x) + (2 * x * h) - (h * h);
+    if (intermediary < 0) {
+        intermediary = 0;
+    }
+    if (positive) {
+        return k + Math.sqrt(intermediary);
+    } else {
+        return k - Math.sqrt(intermediary);
+    }
 }
 
 class Vector {
@@ -60,10 +72,34 @@ class Vector {
 }
 
 
+function calculateValue(channelData, slope0, transition0, transition1, slope1, intercept1, h, k, radius) {
+
+    let absolute = Math.abs(channelData);
+    if (absolute <= transition0) {
+        return slope0 * channelData;
+    } else if (absolute < transition1 && absolute > transition0) {
+        if (slope1 > slope0) {
+            return Circle(channelData, h, k, radius, false);
+        }
+        return Circle(channelData, h, k, radius);
+    } else {
+        let tmp = slope1 * channelData + intercept1;
+        if (tmp > 1.0) {
+            return 1.0;
+        }
+        return tmp;
+    }
+}
+
+
+// Assuming Circle function is defined elsewhere
+// function Circle(channelData, h, k, radius, someParameter) {
+//    // Implementation of Circle function
+// }
+
+
 const TransferFunction = {
     generateArray: function(bx, by, cx, cy, knee) {
-      const result = [];
-
       let ay = 0;
       let ax = 0;
 
@@ -83,112 +119,72 @@ const TransferFunction = {
 
       let angleRad = Math.atan(crossDot);
 
-      let angleDeg = angleRad * 180 / 3.14; 
       
-      console.log("angle Deg: " + String(angleDeg));
-
-      for (let i = 0; i < 100; i++) {
-        result.push(i * i);
-      }
+      if (slope0 > slope1) {
+        angleRad = Math.PI - angleRad;
+    }
     
-      return result;
+    if (slope1 > slope0) {
+        angleRad = Math.PI + angleRad;
+    }
+    //knee here is radius
+    let distanceFromCircleCenter = knee / Math.sin(angleRad / 2);
+
+    // find circle center
+    let h, k;
+
+    let centerVector = new Vector(b, c);
+
+    // normalize
+    centerVector.normalize();
+
+    let rotateAngle = angleRad / 2;
+
+    if (slope1 > slope0) {
+        centerVector.rotate(rotateAngle);
+    } else {
+        centerVector.rotate(-rotateAngle);
+    }
+    
+    centerVector.scale(distanceFromCircleCenter);
+
+    h = centerVector.x + b.x;
+    k = centerVector.y + b.y;
+
+    let vectorToTransition0 = new Vector(a,b);
+
+    let scaleDistance = distanceFromCircleCenter * Math.cos(rotateAngle);
+
+    vectorToTransition0.scale((vectorToTransition0.magnitude() - scaleDistance) / vectorToTransition0.magnitude());
+    let transition0 = vectorToTransition0.x;
+
+    // find next transition point
+
+    let vectorToTransition1 = new Vector(b,c);
+
+    vectorToTransition1.scale(scaleDistance / vectorToTransition1.magnitude());
+
+    let transition1 = b.x + vectorToTransition1.x;
+    let angleDeg = angleRad * 180 / Math.PI;
+
+    //all transition points and parameters found now. Creating the array
+    let pixels = 100;
+    // const result = new Array(pixels);
+    const result = [];
+
+    for (let i = 0; i < pixels; i++) {
+
+        let channelData = i/pixels;
+        let point = calculateValue(channelData, slope0, transition0, transition1, slope1, intercept1, h, k, knee);
+
+
+
+        result.push(point);
+        }
+
+    return result;
     }
   };
   
-// float TransferFunction::transfer(const float &channelData)
-// {
-
-//     auto absolute = std::abs(channelData);
-
-//     float slope0 = (b.y - a.y) / (b.x - a.x);
-//     float slope1 = (c.y - b.y) / (c.x - b.x);
-
-//     float intercept1 = c.y - slope1 * c.x;
-
-//     Vector vector0 = Vector(b, a);
-//     Vector vector1 = Vector(b, c);
-
-//     float crossDot = Cross(vector1, vector0) / Dot(vector1, vector0);
-//     float angleRad = atan(crossDot);
-
-//     // correct for angle between
-//     if (slope0 > slope1)
-//     {
-//         angleRad = M_PI - angleRad;
-//     }
-
-//     if (slope1 > slope0)
-//     {
-//         angleRad = M_PI + angleRad;
-//     }
-
-//     float distanceFromCircleCenter = radius / sin(angleRad / 2.f);
-
-//     // find circle center
-//     float h, k;
-
-//     Vector centerVector = Vector(b, c);
-
-//     // normalize
-//     centerVector.normalize();
-
-//     float rotateAngle = angleRad / 2.f;
-
-//     if (slope1 > slope0)
-//     {
-//         centerVector.rotate(rotateAngle);
-//     }
-//     else
-//     {
-//         centerVector.rotate(-rotateAngle);
-//     }
-
-//     centerVector.scale(distanceFromCircleCenter);
-
-//     h = centerVector.x + b.x;
-//     k = centerVector.y + b.y;
-
-//     Vector vectorToTransition0 = Vector(a, b);
-
-//     float scaleDistance = distanceFromCircleCenter * cos(rotateAngle);
-
-//     vectorToTransition0.scale((vectorToTransition0.magnitude() - scaleDistance) / vectorToTransition0.magnitude());
-
-//     float transition0 = vectorToTransition0.x;
-
-//     // find next transition point
-
-//     Vector vectorToTransition1 = Vector(b, c);
-
-//     vectorToTransition1.scale(scaleDistance / vectorToTransition1.magnitude());
-
-//     float transition1 = b.x + vectorToTransition1.x;
-//     float angleDeg = angleRad * 180 / M_PI;
-
-//     if (absolute <= transition0)
-//     {
-//         return slope0 * channelData;
-//     }
-
-//     else if (absolute < transition1 && absolute > transition0)
-//     {
-
-//         if (slope1 > slope0)
-//         {
-//             return Circle(channelData, h, k, radius, false);
-//         }
-
-//         return Circle(channelData, h, k, radius);
-//     }
-//     else
-//     {
-//         float tmp = slope1 * channelData + intercept1;
-//         if (tmp > 1.0f)
-//         {
-//             return 1.0f;
-//         }
-//         return tmp;
-//     }
-// }
 
 export default TransferFunction;

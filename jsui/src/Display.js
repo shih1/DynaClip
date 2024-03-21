@@ -38,14 +38,12 @@ class Display extends Component {
   }
 
   _onTransferFunctionValues(bx, by, cx, cy) {
-    // console.log("received callback");
     this.setState({
       bx,
       by,
       cx,
       cy
     });
-
   }
 
 
@@ -57,18 +55,8 @@ class Display extends Component {
     // the coordinate system has positive Y going DOWN 
     draw(ctx){
 
-      // Generate Transfer Function Points
-      const array= TransferFunction.generateArray(this.state.bx, this.state.by, this.state.cx, this.state.cy, this.props.knee);
-
-      // console.log(array);
-      console.log(array);
-      // Plot 
-
-
-
-
-      // Begin path
-
+    // Generate Transfer Function Points
+    const array= TransferFunction.generateArray(this.state.bx, this.state.by, this.state.cx, this.state.cy, this.props.knee/2);
       
     ctx.beginPath();
     let height = this.state.height;
@@ -77,15 +65,10 @@ class Display extends Component {
     ctx.moveTo(0, height);
 
     // Draw a line to a new point
-    ctx.lineTo(this.state.bx*height, height-this.state.by*height);
-    
-    ctx.lineTo(this.state.cx*height, height-this.state.cy*height);
+    for (let i = 0; i < array.length; i++) {
+      ctx.lineTo(i/array. length*this.state.width, height - array[i]*height);
+          }
 
-
-    // Draw an arc
-    // ctx.arc(10, 10, 5, 0, Math.PI * 2);
-
-    // Close the path
     ctx.closePath();
 
     // Set stroke style
@@ -98,13 +81,9 @@ class Display extends Component {
     ctx.stroke();
       }
 
-
-
-
   render() {
     const { bx, by,cx ,cy,width, height} = this.state;
 
-    // console.log("the knee parameter in display is " + String(this.props.knee));
     return (
 
       <View {...this.props} onMeasure={this._onMeasure}  >

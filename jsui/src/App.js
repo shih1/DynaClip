@@ -47,10 +47,10 @@ class App extends Component {
           />
 
       <View {...styles.rowContainer}>
+      <Display knee={kneeParam} {...styles.display}/>
 
       <LinearVertical paramId="clip" />
 
-        <Display knee={kneeParam} {...styles.display}/>
 
 
       </View>
@@ -98,7 +98,7 @@ const styles = {
   logo: {
     flex: 1.0,
     width: "100%",  
-    height:"80%",
+    height:"100%",
     aspectRatio: 1.0,
     placement: Image.PlacementFlags.left,
   },
