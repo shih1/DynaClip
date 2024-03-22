@@ -15,6 +15,8 @@ function imageError(error) {
 }
 const logo_svg = require("./logo.svg");
 
+const pixel_svg = require("./pixel.svg");
+
 class App extends Component {
   constructor(props) {
     super(props);
@@ -35,16 +37,21 @@ class App extends Component {
     return (
       <View {...styles.container}>
         <View {...styles.content}>
-          <View {...styles.textView}>
-            <Text {...styles.titleText}>Hello, World!</Text>
-          </View>
-          {/* <Image
-            source={logo_svg}
-            onLoad={imageLoaded}
-            onError={imageError}
-            {...styles.logo}
-          /> */}
+          <View {...styles.rowContainer}>
 
+            <Image
+              source={pixel_svg}
+              onLoad={imageLoaded}
+              onError={imageError}
+              {...styles.textLogo}
+            />
+            <Image
+              source={logo_svg}
+              onLoad={imageLoaded}
+              onError={imageError}
+              {...styles.logo}
+            />
+          </View>
           <View {...styles.rowContainer}>
             <Display knee={kneeParam} {...styles.display} />
 
@@ -80,7 +87,9 @@ const styles = {
     flex: 1.0,
     width: "100%",
     height: "100%",
-    backgroundColor: "#ff17191f"
+    backgroundColor: "#ff17191f",
+    justifyContent: "flex-start" /* Aligns text horizontally to the left */,
+    alignItems: "flex-start" /* Aligns text vertically to the top */
   },
   content: {
     flex: 1.0,
@@ -88,22 +97,22 @@ const styles = {
     "justify-content": "center",
     "align-items": "center"
   },
-  titleText: {
-    "font-size": 18.0,
-    "line-spacing": 1.6,
-    fontStyle: Text.FontStyleFlags.bold,
-    color: "#ffffff"
-  },
   display: {
-    flex: 5.0,
+    flex: 1.0,
     width: "100%",
     height: "100%"
+  },
+  textLogo: {
+    flex: 1.0,
+    width: "100%",
+    height: "50%",
+    placement: Image.PlacementFlags.left
   },
   logo: {
     flex: 1.0,
     width: "100%",
     height: "100%",
-    aspectRatio: 1.0,
+    // aspectRatio: 1.0,
     placement: Image.PlacementFlags.left
   }
 };
