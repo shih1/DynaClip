@@ -4,7 +4,7 @@
 cmake_minimum_required(VERSION 3.15)
 
 
-project(DynaClipv0 VERSION 1.0.0)
+project(DynaClipv1 VERSION 1.0.0)
 
 option(JUCE_BUILD_EXTRAS "Build JUCE Extras" OFF)
 
@@ -62,27 +62,27 @@ juce_add_plugin(${PROJECT_NAME}
 #    IS_MIDI_EFFECT FALSE                 # Is this plugin a MIDI effect?
 #    EDITOR_WANTS_KEYBOARD_FOCUS FALSE    # Does the editor need keyboard focus?
     COPY_PLUGIN_AFTER_BUILD FALSE        # Should the plugin be installed to a default location after building?
-    PLUGIN_MANUFACTURER_CODE Shih              # A four-character manufacturer id with at least one upper-case character
-    PLUGIN_CODE Aupl                            # A unique four-character plugin id with exactly one upper-case character
+    PLUGIN_MANUFACTURER_CODE Ahih              # A four-character manufacturer id with at least one upper-case character
+    PLUGIN_CODE Bupl                            # A unique four-character plugin id with exactly one upper-case character
                                                 # GarageBand 10.3 requires the first letter to be upper-case, and the remaining letters to be lower-case
     
     HARDENED_RUNTIME_ENABLED TRUE
     HARDENED_RUNTIME_OPTIONS "com.apple.security.device.audio-input"
 
 #    FORMATS VST3 AU               # The formats to build. Other valid formats are: AAX Unity VST AU AUv3
-    FORMATS Standalone
-    PRODUCT_NAME "DynaClipv0"
+    FORMATS Standalone VST3 AU
+    PRODUCT_NAME "DynaClipv1"
     )        # The name of the final executable, which can differ from the target name
 
 
-juce_generate_juce_header(DynaClipv0)
+juce_generate_juce_header(DynaClipv1)
 
 # `target_sources` adds source files to a target. We pass the target that needs the sources as the
 # first argument, then a visibility parameter for the sources which should normally be PRIVATE.
 # Finally, we supply a list of source files that will be built into the target. This is a standard
 # CMake command.
 
-target_sources(DynaClipv0
+target_sources(DynaClipv1
     PRIVATE
         PluginEditor.cpp
         PluginProcessor.cpp
@@ -90,7 +90,7 @@ target_sources(DynaClipv0
 )
 
 
-target_include_directories(DynaClipv0 PRIVATE react_juce)
+target_include_directories(DynaClipv1 PRIVATE react_juce)
 
 # `target_compile_definitions` adds some preprocessor definitions to our target. In a Projucer
 # project, these might be passed in the 'Preprocessor Definitions' field. JUCE modules also make use
@@ -99,7 +99,7 @@ target_include_directories(DynaClipv0 PRIVATE react_juce)
 # definitions will be visible both to your code, and also the JUCE module code, so for new
 # definitions, pick unique names that are unlikely to collide! This is a standard CMake command.
 
-target_compile_definitions(DynaClipv0
+target_compile_definitions(DynaClipv1
     PUBLIC
         # JUCE_WEB_BROWSER and JUCE_USE_CURL would be on by default, but you might not need them.
         JUCE_WEB_BROWSER=0  # If you remove this, add `NEEDS_WEB_BROWSER TRUE` to the `juce_add_plugin` call
@@ -121,7 +121,7 @@ target_compile_definitions(DynaClipv0
 # linked automatically. If we'd generated a binary data target above, we would need to link to it
 # here too. This is a standard CMake command.
 
-target_link_libraries(DynaClipv0
+target_link_libraries(DynaClipv1
     PRIVATE
         # AudioPluginData           # If we'd created a binary data target, we'd link to it here
         juce::juce_audio_utils
