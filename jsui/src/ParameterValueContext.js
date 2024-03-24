@@ -74,7 +74,7 @@ export const ParameterValueProvider = ({ children }) => {
           stringValue
         }
       }));
-      console.log(changedParamId + " has been set to " + currentValue);
+      // console.log(changedParamId + " has been set to " + currentValue);
     },
     []
   );

@@ -23,7 +23,7 @@ const ParameterSlider = (
     }
     setParameterValueNotifyingHost(paramId, value);
   };
-  console.log("parameter slider init for " + paramId);
+  // console.log("parameter slider init for " + paramId);
 
   return (
     <Slider

@@ -25,7 +25,6 @@ const Knob = ({ paramId, onValueChange }) => {
         paramId={paramId}
         value={currentValue}
         onDraw={drawRotary}
-        onClick={value => console.log("Slider value changed: " + currentValue)}
         mapDragGestureToValue={Slider.rotaryGestureMap}
         onValueChange={onValueChange}
         {...styles.slider}
@@ -45,7 +44,6 @@ const LinearVertical = ({ paramId }) => {
         paramId={paramId}
         value={currentValue}
         onDraw={drawLinearVertical}
-        onClick={value => console.log("Slider value changed: " + currentValue)}
         mapDragGestureToValue={Slider.linearVerticalGestureMap}
         {...styles.verticalSlider}
       />
@@ -64,7 +62,6 @@ const LinearHorizontal = ({ paramId }) => {
         paramId={paramId}
         value={currentValue}
         onDraw={drawLinearHorizontal}
-        onClick={value => console.log("Slider value changed: " + currentValue)}
         mapDragGestureToValue={Slider.linearVerticalGestureMap}
         {...styles.horizontalSlider}
       />
