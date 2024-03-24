@@ -37,7 +37,8 @@ class App extends Component {
     return (
       <View {...styles.container}>
         <View {...styles.content}>
-          <View {...styles.rowContainer}>
+
+          <View {...styles.topBar}>
 
             <Image
               source={pixel_svg}
@@ -53,15 +54,17 @@ class App extends Component {
             />
           </View>
           <View {...styles.rowContainer}>
+            <LinearVertical paramId="clip" />
+
             <Display knee={kneeParam} {...styles.display} />
 
             <LinearVertical paramId="clip" />
 
           </View>
-          <LinearHorizontal paramId="x" />
+          {/* <LinearHorizontal paramId="x" />
 
           <Knob paramId="inputGain" />
-          <Knob paramId="knee" onValueChange={this.handleKneeParam} />
+          <Knob paramId="knee" onValueChange={this.handleKneeParam} /> */}
 
         </View>
       </View>
@@ -73,29 +76,32 @@ const styles = {
   container: {
     width: "100%",
     height: "100%",
-    backgroundColor: "#ff17191f",
-    flexDirection: "row" // Arrange children horizontally
+    backgroundColor: "linear-gradient(45deg, hsla(225, 15%, 11%, 0.3), #17191f 50%)",
+    justifyContent: "center",
+    alignItems: "center"
   },
   rowContainer: {
-    flex: 5.0,
+    marginTop: 10,
     width: "100%",
     height: "100%",
     backgroundColor: "#ff17191f",
     flexDirection: "row" // Arrange children horizontally
   },
-  textView: {
-    flex: 1.0,
+  topBar: {
+    marginTop: 10,
     width: "100%",
-    height: "100%",
+    height: "20%",
     backgroundColor: "#ff17191f",
-    justifyContent: "flex-start" /* Aligns text horizontally to the left */,
-    alignItems: "flex-start" /* Aligns text vertically to the top */
+    flexDirection: "row" // Arrange children horizontally
   },
   content: {
     flex: 1.0,
-    flexDirection: "column", // Stack elements vertically
-    "justify-content": "center",
-    "align-items": "center"
+    flexDirection: "column",
+    justifyContent: "space-around",
+    alignItems: "center",
+    padding: 24.0,
+    maxWidth: 600,
+    aspectRatio: 400 / 240
   },
   display: {
     flex: 1.0,
@@ -104,16 +110,13 @@ const styles = {
   },
   textLogo: {
     flex: 1.0,
-    width: "100%",
-    height: "50%",
-    placement: Image.PlacementFlags.left
+    height: 20.0,
+    placement: Image.PlacementFlags.xLeft
   },
   logo: {
-    flex: 1.0,
-    width: "100%",
-    height: "100%",
-    // aspectRatio: 1.0,
-    placement: Image.PlacementFlags.left
+    flex: 4.0,
+    height: 20.0,
+    placement: Image.PlacementFlags.xLeft
   }
 };
 

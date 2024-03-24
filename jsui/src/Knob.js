@@ -94,7 +94,7 @@ const styles = {
     flex: 1.0,
     minWidth: 100.0,
     minHeight: 100.0,
-    width: "20%",
+    width: "100%",
     height: "100%",
     marginTop: 5,
     marginBottom: 5,
@@ -102,7 +102,7 @@ const styles = {
     alignItems: "center"
   },
   verticalSlider: {
-    width: "20%",
+    width: "25%",
     height: "100%"
   },
   horizontalSlider: {
