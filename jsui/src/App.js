@@ -54,7 +54,7 @@ class App extends Component {
             />
           </View>
           <View {...styles.displaySliderContainer}>
-            <LinearVertical paramId="clip" />
+            <LinearVertical paramId="y" />
 
             <Display
               knee={kneeParam}
@@ -74,7 +74,7 @@ class App extends Component {
           <View {...styles.rowContainer}>
 
             <Knob paramId="inputGain" />
-            <Knob paramId="inputGain" />
+            <Knob paramId="time" />
             <Knob paramId="inputGain" />
             <Knob paramId="knee" onValueChange={this.handleKneeParam} />
           </View>
@@ -95,8 +95,9 @@ const styles = {
   },
   rowContainer: {
     marginTop: 10,
+    marginBottom: 50,
     width: "100%",
-    height: "100%",
+    height: "25%",
     // backgroundColor: "#000000",
     flexDirection: "row" // Arrange children horizontally
   },
@@ -126,7 +127,7 @@ const styles = {
     alignItems: "center",
     padding: 24.0,
     maxWidth: 600,
-    aspectRatio: 400.0 / 450.0
+    aspectRatio: 520.0 / 450.0
   },
   display: {
     flex: 1.0,

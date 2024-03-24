@@ -11,11 +11,18 @@ export const ParamIds = {
   x: "x",
   clip: "clip",
   inputGain: "inputGain",
+  y: "y",
+  time: "time",
   knee: "knee"
 };
 
 const defaultValues = {
   x: {
+    defaultValue: 0.0,
+    currentValue: 0.0,
+    stringValue: "loading"
+  },
+  y: {
     defaultValue: 0.0,
     currentValue: 0.0,
     stringValue: "loading"
@@ -26,6 +33,11 @@ const defaultValues = {
     stringValue: "loading"
   },
   inputGain: {
+    defaultValue: 0.0,
+    currentValue: 0.0,
+    stringValue: "loading"
+  },
+  time: {
     defaultValue: 0.0,
     currentValue: 0.0,
     stringValue: "loading"
