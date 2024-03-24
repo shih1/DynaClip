@@ -53,18 +53,31 @@ class App extends Component {
               {...styles.logo}
             />
           </View>
-          <View {...styles.rowContainer}>
+          <View {...styles.displaySliderContainer}>
             <LinearVertical paramId="clip" />
 
-            <Display knee={kneeParam} {...styles.display} />
+            <Display
+              knee={kneeParam}
+              {...styles.display}
+              backgroundColor="#000000"
+              borderColor="#FFFFFF"
+              borderRadius="5"
+              borderWidth="5"
+            />
 
             <LinearVertical paramId="clip" />
 
           </View>
-          {/* <LinearHorizontal paramId="x" />
+          <View {...styles.xContainer}>
+            <LinearHorizontal paramId="x" />
+          </View>
+          <View {...styles.rowContainer}>
 
-          <Knob paramId="inputGain" />
-          <Knob paramId="knee" onValueChange={this.handleKneeParam} /> */}
+            <Knob paramId="inputGain" />
+            <Knob paramId="inputGain" />
+            <Knob paramId="inputGain" />
+            <Knob paramId="knee" onValueChange={this.handleKneeParam} />
+          </View>
 
         </View>
       </View>
@@ -84,11 +97,23 @@ const styles = {
     marginTop: 10,
     width: "100%",
     height: "100%",
-    backgroundColor: "#ff17191f",
+    // backgroundColor: "#000000",
+    flexDirection: "row" // Arrange children horizontally
+  },
+  xContainer: {
+    width: "50%",
+    height: "50%"
+    // backgroundColor: "#ff17191f"
+  },
+  displaySliderContainer: {
+    marginTop: 10,
+    width: "100%",
+    height: "100%",
+    // backgroundColor: "#000000",
     flexDirection: "row" // Arrange children horizontally
   },
   topBar: {
-    marginTop: 10,
+    marginTop: 50,
     width: "100%",
     height: "20%",
     backgroundColor: "#ff17191f",
@@ -101,7 +126,7 @@ const styles = {
     alignItems: "center",
     padding: 24.0,
     maxWidth: 600,
-    aspectRatio: 400 / 240
+    aspectRatio: 400.0 / 450.0
   },
   display: {
     flex: 1.0,

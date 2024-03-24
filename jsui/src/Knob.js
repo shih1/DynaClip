@@ -5,8 +5,8 @@ import Label from "./Label";
 import { useParameter } from "./ParameterValueContext";
 import { View } from "react-juce";
 
-const sliderFillColor = "#66FDCF";
-const sliderTrackColor = "#626262";
+const sliderFillColor = "#87CEEB";
+const sliderTrackColor = "#FFFFFF";
 const drawRotary = Slider.drawRotary(sliderTrackColor, sliderFillColor);
 const drawLinearVertical = Slider.drawLinearVertical(
   sliderTrackColor,
@@ -69,7 +69,7 @@ const LinearHorizontal = ({ paramId }) => {
         {...styles.horizontalSlider}
       />
       <Label value={stringValue} {...styles.label} />
-      <Label value={paramId} {...styles.paramLabel} />
+      <Label value={"saturate"} {...styles.paramLabel} />
 
     </View>
   );
@@ -77,12 +77,12 @@ const LinearHorizontal = ({ paramId }) => {
 
 const styles = {
   container: {
-    minWidth: 100.0,
-    minHeight: 100.0,
+    minWidth: 25.0,
+    minHeight: 25.0,
     width: "100%",
     height: "100%",
-    marginTop: 15,
-    marginBottom: 15,
+    // marginTop: 15,
+    // marginBottom: 15,
     justifyContent: "center",
     alignItems: "center"
   },
@@ -107,7 +107,7 @@ const styles = {
   },
   horizontalSlider: {
     width: "100%",
-    height: "20%"
+    height: "50%"
   },
   label: {
     width: "100%",

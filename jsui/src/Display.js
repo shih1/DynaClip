@@ -120,6 +120,7 @@ const styles = {
     left: 0.0,
     top: 0.0,
     interceptClickEvents: false
+    // backgroundColor: "#000000"
   }
 };
 
