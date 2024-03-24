@@ -13,43 +13,50 @@
 
 //==============================================================================
 
+namespace yo
+{
+    struct Point
+    {
+        float x;
+        float y;
 
-namespace yo{
-struct Point {
-  float x;
-  float y;
+        // Default constructor
+        Point() : x(0), y(0) {}
 
-  // Default constructor
-  Point() : x(0), y(0) {}
-
-  // Constructor with coordinates
-  Point(float x, float y) : x(x), y(y) {}
-};
+        // Constructor with coordinates
+        Point(float x, float y) : x(x), y(y) {}
+    };
 
 }
-struct Vector {
-    
-    Vector (yo::Point origin, yo::Point dest){
+struct Vector
+{
+
+    Vector(yo::Point origin, yo::Point dest)
+    {
         x = dest.x - origin.x;
         y = dest.y - origin.y;
     }
-    
+
     float x;
     float y;
-    
-    void scale(float amount){
+
+    void scale(float amount)
+    {
         x *= amount;
         y *= amount;
     }
-    float magnitude(){
-        return sqrt(x*x + y*y);
+    float magnitude()
+    {
+        return sqrt(x * x + y * y);
     }
-    void normalize(){
-        float mag = sqrt(x*x + y*y);
-        x = x/mag;
-        y = y/mag;
+    void normalize()
+    {
+        float mag = sqrt(x * x + y * y);
+        x = x / mag;
+        y = y / mag;
     }
-    void rotate(float degRadians){
+    void rotate(float degRadians)
+    {
         float x_tmp = x;
         float y_tmp = y;
         x = x_tmp * cos(degRadians) - y_tmp * sin(degRadians);
@@ -57,45 +64,43 @@ struct Vector {
     }
 };
 
-
-inline std::ostream& operator<<(std::ostream& os, const Vector& vector) {
+inline std::ostream &operator<<(std::ostream &os, const Vector &vector)
+{
     return os << "Vector X: " << vector.x << std::endl
-    << "Vector Y: " << vector.y << std::endl;
+              << "Vector Y: " << vector.y << std::endl;
     ;
-
 }
-struct ChainSettings{
-    float depth {0};
-    float time{0};  // Ramp time for JUCE smoothed value, used in PrepareToPlay
-    float knee {0};
-    float inputGain {0};
-    float outputGain {0};
-    float x {0};
-    float y {0};
-    float clip {0};
+struct ChainSettings
+{
+    float depth{0};
+    float time{0}; // Ramp time for JUCE smoothed value, used in PrepareToPlay
+    float knee{0};
+    float inputGain{0};
+    float outputGain{0};
+    float x{0};
+    float y{0};
+    float clip{0};
     bool makeupGain = true;
     bool oversample = true;
-
 };
 
-struct TransferFunction{
-    yo::Point a{ 0, 0};
-    yo::Point b{ 0.5f,0.5f };
-    yo::Point c{ 1.f,0.5f };
+struct TransferFunction
+{
+    yo::Point a{0, 0};
+    yo::Point b{0.5f, 0.5f};
+    yo::Point c{1.f, 0.5f};
     float radius;
-    void update(const ChainSettings& chainSettings, const float & smoothedSignal);
-    
-    float addSmoothing(const ChainSettings & chainSettings, const float & channelData);
-    float transferSimple(const ChainSettings & chainSettings, const float & channelData);
-    
-    float transfer(const float & channelData);
+    void update(const ChainSettings &chainSettings, const float &smoothedSignal);
+
+    float addSmoothing(const ChainSettings &chainSettings, const float &channelData);
+    float transferSimple(const ChainSettings &chainSettings, const float &channelData);
+
+    float transfer(const float &channelData);
 };
 
+ChainSettings getChainSettings(juce::AudioProcessorValueTreeState &apvts);
 
-
-ChainSettings getChainSettings(juce::AudioProcessorValueTreeState& apvts);
-
-class DynaClipAudioProcessor  : public juce::AudioProcessor ,private Timer
+class DynaClipAudioProcessor : public juce::AudioProcessor, private Timer
 {
 public:
     //==============================================================================
@@ -103,17 +108,17 @@ public:
     ~DynaClipAudioProcessor() override;
 
     //==============================================================================
-    void prepareToPlay (double sampleRate, int samplesPerBlock) override;
+    void prepareToPlay(double sampleRate, int samplesPerBlock) override;
     void releaseResources() override;
 
-   #ifndef JucePlugin_PreferredChannelConfigurations
-    bool isBusesLayoutSupported (const BusesLayout& layouts) const override;
-   #endif
+#ifndef JucePlugin_PreferredChannelConfigurations
+    bool isBusesLayoutSupported(const BusesLayout &layouts) const override;
+#endif
 
-    void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
+    void processBlock(juce::AudioBuffer<float> &, juce::MidiBuffer &) override;
 
     //==============================================================================
-    juce::AudioProcessorEditor* createEditor() override;
+    juce::AudioProcessorEditor *createEditor() override;
     bool hasEditor() const override;
 
     //==============================================================================
@@ -127,48 +132,45 @@ public:
     //==============================================================================
     int getNumPrograms() override;
     int getCurrentProgram() override;
-    void setCurrentProgram (int index) override;
-    const juce::String getProgramName (int index) override;
-    void changeProgramName (int index, const juce::String& newName) override;
+    void setCurrentProgram(int index) override;
+    const juce::String getProgramName(int index) override;
+    void changeProgramName(int index, const juce::String &newName) override;
 
     //==============================================================================
-    void getStateInformation (juce::MemoryBlock& destData) override;
-    void setStateInformation (const void* data, int sizeInBytes) override;
+    void getStateInformation(juce::MemoryBlock &destData) override;
+    void setStateInformation(const void *data, int sizeInBytes) override;
 
     //==============================================================================
 
-    TransferFunction getTransferFunction(){return transferFunction;}
+    TransferFunction getTransferFunction() { return transferFunction; }
 
-    float getCurrentAbsValue(){return currentAbsValue;}
+    float getCurrentAbsValue() { return currentAbsValue; }
 
-        
     TransferFunction transferFunction;
-    Service::PresetManager& getPresetManager() { return *presetManager; }
-    AudioProcessorValueTreeState& getValueTreeState() { 
-        std::cout<<"value tree"<< std::endl;
-        return apvts; }
+    Service::PresetManager &getPresetManager() { return *presetManager; }
+    AudioProcessorValueTreeState &getValueTreeState()
+    {
+        std::cout << "value tree" << std::endl;
+        return apvts;
+    }
 
-    
-        juce::AudioProcessorValueTreeState apvts;
-            void timerCallback() override;
+    juce::AudioProcessorValueTreeState apvts;
+    void timerCallback() override;
 
 private:
-
     juce::dsp::Oversampling<float> oversamplingModule;
-    
-    
+
     juce::SmoothedValue<float> mySmoothedValue{0.0f};
-    
-    
+
     std::unique_ptr<Service::PresetManager> presetManager;
 
-//    float inputGain = 0.f;
-//    float outputGain = 0.f;
+    //    float inputGain = 0.f;
+    //    float outputGain = 0.f;
     float currentAbsValue;
     float radius = 0.f;
     float time = 0.0f;
     float sampleRateInternal = 0;
-    
+
     //==============================================================================
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (DynaClipAudioProcessor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(DynaClipAudioProcessor)
 };

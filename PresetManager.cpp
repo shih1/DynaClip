@@ -2,16 +2,14 @@
 
 namespace Service
 {
-    const File PresetManager::defaultDirectory{ File::getSpecialLocation(
-        File::SpecialLocationType::commonDocumentsDirectory)
-            .getChildFile(ProjectInfo::companyName)
-            .getChildFile(ProjectInfo::projectName)
-    };
-    const String PresetManager::extension{ "preset" };
-    const String PresetManager::presetNameProperty{ "presetName" };
+    const File PresetManager::defaultDirectory{File::getSpecialLocation(
+                                                   File::SpecialLocationType::commonDocumentsDirectory)
+                                                   .getChildFile(ProjectInfo::companyName)
+                                                   .getChildFile(ProjectInfo::projectName)};
+    const String PresetManager::extension{"preset"};
+    const String PresetManager::presetNameProperty{"presetName"};
 
-    PresetManager::PresetManager(AudioProcessorValueTreeState& apvts) :
-        valueTreeState(apvts)
+    PresetManager::PresetManager(AudioProcessorValueTreeState &apvts) : valueTreeState(apvts)
     {
         // Create a default Preset Directory, if it doesn't exist
         if (!defaultDirectory.exists())
@@ -28,7 +26,7 @@ namespace Service
         currentPreset.referTo(valueTreeState.state.getPropertyAsValue(presetNameProperty, nullptr));
     }
 
-    void PresetManager::savePreset(const String& presetName)
+    void PresetManager::savePreset(const String &presetName)
     {
         if (presetName.isEmpty())
             return;
@@ -43,7 +41,7 @@ namespace Service
         }
     }
 
-    void PresetManager::deletePreset(const String& presetName)
+    void PresetManager::deletePreset(const String &presetName)
     {
         if (presetName.isEmpty())
             return;
@@ -64,7 +62,7 @@ namespace Service
         currentPreset.setValue("");
     }
 
-    void PresetManager::loadPreset(const String& presetName)
+    void PresetManager::loadPreset(const String &presetName)
     {
         if (presetName.isEmpty())
             return;
@@ -77,17 +75,16 @@ namespace Service
             return;
         }
         // presetFile (XML) -> (ValueTree)
-        XmlDocument xmlDocument{ presetFile };
+        XmlDocument xmlDocument{presetFile};
         const auto valueTreeToLoad = ValueTree::fromXml(*xmlDocument.getDocumentElement());
 
         valueTreeState.replaceState(valueTreeToLoad);
         currentPreset.setValue(presetName);
-
     }
 
     const int PresetManager::loadNextPreset()
     {
-         auto allPresets = getAllPresets();
+        auto allPresets = getAllPresets();
         if (allPresets.isEmpty())
             return -1;
         const auto currentIndex = allPresets.indexOf(currentPreset.toString());
@@ -98,7 +95,7 @@ namespace Service
 
     int PresetManager::loadPreviousPreset()
     {
-         auto allPresets = getAllPresets();
+        auto allPresets = getAllPresets();
         if (allPresets.isEmpty())
             return -1;
         const auto currentIndex = allPresets.indexOf(currentPreset.toString());
@@ -112,7 +109,7 @@ namespace Service
         StringArray presets;
         const auto fileArray = defaultDirectory.findChildFiles(
             File::TypesOfFileToFind::findFiles, false, "*." + extension);
-        for (const auto& file : fileArray)
+        for (const auto &file : fileArray)
         {
             presets.add(file.getFileNameWithoutExtension());
         }
@@ -124,7 +121,7 @@ namespace Service
         return currentPreset.toString();
     }
 
-    void PresetManager::valueTreeRedirected(ValueTree& treeWhichHasBeenChanged)
+    void PresetManager::valueTreeRedirected(ValueTree &treeWhichHasBeenChanged)
     {
         currentPreset.referTo(treeWhichHasBeenChanged.getPropertyAsValue(presetNameProperty, nullptr));
     }

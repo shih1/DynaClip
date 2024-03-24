@@ -4,7 +4,7 @@
 
 namespace Service
 {
-using namespace juce;
+    using namespace juce;
 
     class PresetManager : ValueTree::Listener
     {
@@ -13,19 +13,20 @@ using namespace juce;
         static const String extension;
         static const String presetNameProperty;
 
-        PresetManager(AudioProcessorValueTreeState&);
+        PresetManager(AudioProcessorValueTreeState &);
 
-        void savePreset(const String& presetName);
-        void deletePreset(const String& presetName);
-     void loadPreset(const String& presetName);
-       const int loadNextPreset();
+        void savePreset(const String &presetName);
+        void deletePreset(const String &presetName);
+        void loadPreset(const String &presetName);
+        const int loadNextPreset();
         int loadPreviousPreset();
         StringArray getAllPresets() const;
         String getCurrentPreset() const;
-    private:
-        void valueTreeRedirected(ValueTree& treeWhichHasBeenChanged) override;
 
-        AudioProcessorValueTreeState& valueTreeState;
+    private:
+        void valueTreeRedirected(ValueTree &treeWhichHasBeenChanged) override;
+
+        AudioProcessorValueTreeState &valueTreeState;
         Value currentPreset;
     };
 }

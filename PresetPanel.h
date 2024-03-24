@@ -6,12 +6,12 @@
 namespace Gui
 {
 
-using namespace juce;
+    using namespace juce;
 
     class PresetPanel : public Component, Button::Listener, ComboBox::Listener
     {
     public:
-        PresetPanel(Service::PresetManager& pm) : presetManager(pm)
+        PresetPanel(Service::PresetManager &pm) : presetManager(pm)
         {
             configureButton(saveButton, "Save");
             configureButton(deleteButton, "Delete");
@@ -46,22 +46,21 @@ using namespace juce;
             nextPresetButton.setBounds(bounds.removeFromLeft(container.proportionOfWidth(0.1f)).reduced(4));
             deleteButton.setBounds(bounds.reduced(4));
         }
+
     private:
-        void buttonClicked(Button* button) override
+        void buttonClicked(Button *button) override
         {
             if (button == &saveButton)
             {
                 fileChooser = std::make_unique<FileChooser>(
                     "Please enter the name of the preset to save",
                     Service::PresetManager::defaultDirectory,
-                    "*." + Service::PresetManager::extension
-                );
-                fileChooser->launchAsync(FileBrowserComponent::saveMode, [&](const FileChooser& chooser)
-                    {
+                    "*." + Service::PresetManager::extension);
+                fileChooser->launchAsync(FileBrowserComponent::saveMode, [&](const FileChooser &chooser)
+                                         {
                         const auto resultFile = chooser.getResult();
                         presetManager.savePreset(resultFile.getFileNameWithoutExtension());
-                        loadPresetList();
-                    });
+                        loadPresetList(); });
             }
             if (button == &previousPresetButton)
             {
@@ -79,7 +78,7 @@ using namespace juce;
                 loadPresetList();
             }
         }
-        void comboBoxChanged(ComboBox* comboBoxThatHasChanged) override
+        void comboBoxChanged(ComboBox *comboBoxThatHasChanged) override
         {
             if (comboBoxThatHasChanged == &presetList)
             {
@@ -87,7 +86,7 @@ using namespace juce;
             }
         }
 
-        void configureButton(Button& button, const String& buttonText)
+        void configureButton(Button &button, const String &buttonText)
         {
             button.setButtonText(buttonText);
             button.setMouseCursor(MouseCursor::PointingHandCursor);
@@ -104,7 +103,7 @@ using namespace juce;
             presetList.setSelectedItemIndex(allPresets.indexOf(currentPreset), dontSendNotification);
         }
 
-        Service::PresetManager& presetManager;
+        Service::PresetManager &presetManager;
         TextButton saveButton, deleteButton, previousPresetButton, nextPresetButton;
         ComboBox presetList;
         std::unique_ptr<FileChooser> fileChooser;

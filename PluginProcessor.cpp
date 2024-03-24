@@ -10,17 +10,19 @@
 #include "PluginEditor.h"
 
 //==============================================================================
-juce::AudioProcessorValueTreeState::ParameterLayout  createParameterLayout()
+juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
 {
 
     juce::AudioProcessorValueTreeState::ParameterLayout layout;
 
-    layout.add(std::make_unique<juce::AudioParameterFloat>("depth", "depth", juce::NormalisableRange<float>(0.0, 1.0), 0.8,        String(),
-            AudioProcessorParameter::genericParameter,
-            [](float value, int /* maxLength */) {
-                return String((value));
-            },
-            nullptr));
+    layout.add(std::make_unique<juce::AudioParameterFloat>(
+        "depth", "depth", juce::NormalisableRange<float>(0.0, 1.0), 0.8, String(),
+        AudioProcessorParameter::genericParameter,
+        [](float value, int /* maxLength */)
+        {
+            return String((value));
+        },
+        nullptr));
 
     // this is really the Y of point C
 
@@ -39,7 +41,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout  createParameterLayout()
     layout.add(std::make_unique<juce::AudioParameterFloat>("clip", "clip", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 1.0f));
 
     layout.add(std::make_unique<juce::AudioParameterBool>("makeupGain", "makeupGain", true));
- 
+
     layout.add(std::make_unique<juce::AudioParameterBool>("oversample", "oversample", true));
 
     return layout;
@@ -238,10 +240,9 @@ DynaClipAudioProcessor::DynaClipAudioProcessor()
     : AudioProcessor(BusesProperties()
 
                          .withInput("Input", juce::AudioChannelSet::stereo(), true)
-                         .withOutput("Output", juce::AudioChannelSet::stereo(), true)
-                         ),
+                         .withOutput("Output", juce::AudioChannelSet::stereo(), true)),
       oversamplingModule(2, 4, juce::dsp::Oversampling<float>::FilterType::filterHalfBandPolyphaseIIR),
-             apvts(*this, nullptr, JucePlugin_Name, createParameterLayout())
+      apvts(*this, nullptr, JucePlugin_Name, createParameterLayout())
 
 {
     // apvts.state.setProperty(Service::PresetManager::presetNameProperty, "", nullptr);
@@ -252,8 +253,7 @@ DynaClipAudioProcessor::DynaClipAudioProcessor()
 
 DynaClipAudioProcessor::~DynaClipAudioProcessor()
 {
-        stopTimer();
-
+    stopTimer();
 }
 
 //==============================================================================
@@ -469,21 +469,21 @@ juce::AudioProcessorEditor *DynaClipAudioProcessor::createEditor()
     // File bundle = sourceDir.getChildFile("jsui/build/js/main.js");
     File bundle = File("~/Software/DynaClip/jsui/build/js/main.js");
 
-    auto* editor = new reactjuce::GenericEditor(*this, bundle);
-
+    auto *editor = new reactjuce::GenericEditor(*this, bundle);
 
     int width = 600;
     int height = 600;
-    int resizeLimitFactor= 3;
+    int resizeLimitFactor = 3;
     editor->setResizable(true, true);
     editor->setResizeLimits(width, height, width * resizeLimitFactor, height * resizeLimitFactor);
-    editor->getConstrainer()->setFixedAspectRatio(float(width)/float(height));
-    editor->setSize (width, height);
+    editor->getConstrainer()->setFixedAspectRatio(float(width) / float(height));
+    editor->setSize(width, height);
 
     // Start timer to dispatch gainPeakValues event to update Meter values
     startTimer(50);
 
-    return editor;}
+    return editor;
+}
 
 //==============================================================================
 void DynaClipAudioProcessor::getStateInformation(juce::MemoryBlock &destData)
@@ -525,9 +525,9 @@ ChainSettings getChainSettings(juce::AudioProcessorValueTreeState &apvts)
 }
 
 void DynaClipAudioProcessor::timerCallback()
-{        
+{
 
-  if (auto* editor = dynamic_cast<reactjuce::GenericEditor*>(getActiveEditor()))
+    if (auto *editor = dynamic_cast<reactjuce::GenericEditor *>(getActiveEditor()))
     {
         // Dispatch gainPeakValues event used by Meter React component
         editor->getReactAppRoot().dispatchEvent(
@@ -535,11 +535,9 @@ void DynaClipAudioProcessor::timerCallback()
             static_cast<float>(getTransferFunction().b.x),
             static_cast<float>(getTransferFunction().b.y),
             static_cast<float>(getTransferFunction().c.x),
-            static_cast<float>(getTransferFunction().c.y)
-        );
+            static_cast<float>(getTransferFunction().c.y));
     }
 }
-
 
 //==============================================================================
 // This creates new instances of the plugin..
