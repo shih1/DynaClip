@@ -17,7 +17,7 @@ const drawLinearHorizontal = Slider.drawLinearHorizontal(
   sliderFillColor
 );
 
-const Knob = ({ paramId, onValueChange }) => {
+const Knob = ({ paramId, onValueChange, label }) => {
   const { stringValue, currentValue } = useParameter(paramId);
   return (
     <View {...styles.container}>
@@ -30,7 +30,7 @@ const Knob = ({ paramId, onValueChange }) => {
         {...styles.slider}
       />
       <Label value={stringValue} {...styles.label} />
-      <Label value={paramId} {...styles.paramLabel} />
+      <Label value={label} {...styles.paramLabel} />
 
     </View>
   );
@@ -48,7 +48,7 @@ const LinearVertical = ({ paramId }) => {
         {...styles.verticalSlider}
       />
       <Label value={stringValue} {...styles.label} />
-      <Label value={paramId} {...styles.paramLabel} />
+      {/* <Label value={paramId} {...styles.paramLabel} /> */}
 
     </View>
   );

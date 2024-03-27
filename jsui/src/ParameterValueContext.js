@@ -11,9 +11,12 @@ export const ParamIds = {
   x: "x",
   clip: "clip",
   inputGain: "inputGain",
+  outputGain: "outputGain",
   y: "y",
+  depth: "depth",
   time: "time",
-  knee: "knee"
+  knee: "knee",
+  transient: "transient"
 };
 
 const defaultValues = {
@@ -37,7 +40,22 @@ const defaultValues = {
     currentValue: 0.0,
     stringValue: "loading"
   },
+  outputGain: {
+    defaultValue: 0.0,
+    currentValue: 0.0,
+    stringValue: "loading"
+  },
+  depth: {
+    defaultValue: 0.0,
+    currentValue: 0.0,
+    stringValue: "loading"
+  },
   time: {
+    defaultValue: 0.0,
+    currentValue: 0.0,
+    stringValue: "loading"
+  },
+  transient: {
     defaultValue: 0.0,
     currentValue: 0.0,
     stringValue: "loading"

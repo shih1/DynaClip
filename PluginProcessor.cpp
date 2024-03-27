@@ -40,6 +40,8 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
 
     layout.add(std::make_unique<juce::AudioParameterFloat>("clip", "clip", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 1.0f));
 
+    layout.add(std::make_unique<juce::AudioParameterFloat>("transient", "transient", juce::NormalisableRange<float>(0.0f, 1.0f, 0.00f, 1.f), 1.0f));
+
     layout.add(std::make_unique<juce::AudioParameterBool>("makeupGain", "makeupGain", true));
 
     layout.add(std::make_unique<juce::AudioParameterBool>("oversample", "oversample", true));
@@ -198,7 +200,8 @@ void TransferFunction::update(const ChainSettings &chainSettings, const float &s
 {
 
     //    c.y = chainSettings.depth;
-    c.y = 1.f - (1 - chainSettings.clip) - smoothedSignal;
+    //
+    c.y = 1.f - (1 - chainSettings.clip) - smoothedSignal * (chainSettings.transient);
 
     if (c.y <= 0.f)
     {
@@ -518,6 +521,7 @@ ChainSettings getChainSettings(juce::AudioProcessorValueTreeState &apvts)
     settings.y = apvts.getRawParameterValue("y")->load();
     settings.clip = apvts.getRawParameterValue("clip")->load();
     settings.knee = apvts.getRawParameterValue("knee")->load();
+    settings.transient = apvts.getRawParameterValue("transient")->load();
     settings.makeupGain = apvts.getRawParameterValue("makeupGain")->load();
     settings.oversample = apvts.getRawParameterValue("oversample")->load();
 

@@ -55,13 +55,14 @@ class App extends Component {
           </View>
           <View {...styles.displaySliderContainer}>
             <LinearVertical paramId="y" />
+            {/* <View {...styles.emptyVerticalContainer} /> */}
 
             <Display
               knee={kneeParam}
               {...styles.display}
               backgroundColor="#000000"
               borderColor="#FFFFFF"
-              borderRadius="5"
+              borderRadius="2"
               borderWidth="5"
             />
 
@@ -71,14 +72,32 @@ class App extends Component {
           <View {...styles.xContainer}>
             <LinearHorizontal paramId="x" />
           </View>
-          <View {...styles.rowContainer}>
+          <View
+            {...styles.rowContainer}
+            borderColor="#FFFFFF"
+            borderRadius="5"
+            borderWidth="1"
+          >
 
-            <Knob paramId="inputGain" />
-            <Knob paramId="time" />
-            <Knob paramId="inputGain" />
-            <Knob paramId="knee" onValueChange={this.handleKneeParam} />
+            <Knob paramId="time" label="time" />
+            <Knob paramId="transient" label="transient" />
+            <Knob
+              paramId="knee"
+              label="knee"
+              onValueChange={this.handleKneeParam}
+            />
           </View>
+          <View
+            {...styles.rowContainer}
+            borderColor="#FFFFFF"
+            borderRadius="5"
+            borderWidth="1"
+          >
 
+            <Knob paramId="inputGain" label="drive" />
+            <Knob paramId="depth" label="depth" />
+            <Knob paramId="outputGain" label="ceiling" />
+          </View>
         </View>
       </View>
     );
@@ -94,10 +113,12 @@ const styles = {
     alignItems: "center"
   },
   rowContainer: {
-    marginTop: 10,
-    marginBottom: 50,
+    marginTop: 5,
+    marginBottom: 5,
+    paddingTop: 10,
+    paddingBottom: 10,
     width: "100%",
-    height: "25%",
+    height: "40%",
     // backgroundColor: "#000000",
     flexDirection: "row" // Arrange children horizontally
   },
@@ -127,7 +148,9 @@ const styles = {
     alignItems: "center",
     padding: 24.0,
     maxWidth: 600,
-    aspectRatio: 520.0 / 450.0
+    aspectRatio: 520.0 / 600.0
+
+    // width / hight
   },
   display: {
     flex: 1.0,
@@ -143,6 +166,17 @@ const styles = {
     flex: 4.0,
     height: 20.0,
     placement: Image.PlacementFlags.xLeft
+  },
+  emptyVerticalContainer: {
+    flex: 1.0,
+    minWidth: 100.0,
+    minHeight: 100.0,
+    width: "100%",
+    height: "100%",
+    marginTop: 5,
+    marginBottom: 5,
+    justifyContent: "center",
+    alignItems: "center"
   }
 };
 
