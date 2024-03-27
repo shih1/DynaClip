@@ -456,6 +456,10 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
 
             // Dry Wet Calculation
             channelData[i] = dryValue * (1.0f - chainSettings.depth) + wetValue * chainSettings.depth;
+
+            // set atomic variables to send to display
+            rawValue = absValue;
+            smoothValue = absDrivenSmoothedValue;
         }
     }
 }
@@ -539,7 +543,9 @@ void DynaClipAudioProcessor::timerCallback()
             static_cast<float>(getTransferFunction().b.x),
             static_cast<float>(getTransferFunction().b.y),
             static_cast<float>(getTransferFunction().c.x),
-            static_cast<float>(getTransferFunction().c.y));
+            static_cast<float>(getTransferFunction().c.y),
+            static_cast<float>(rawValue),
+            static_cast<float>(smoothValue));
     }
 }
 

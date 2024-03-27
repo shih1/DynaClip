@@ -171,7 +171,8 @@ private:
     float radius = 0.f;
     float time = 0.0f;
     float sampleRateInternal = 0;
-
+    std::atomic<float> rawValue;
+    std::atomic<float> smoothValue;
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(DynaClipAudioProcessor)
 };

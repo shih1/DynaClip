@@ -16,6 +16,8 @@ class Display extends Component {
       by: 0,
       cx: 0.0,
       cy: 0.0,
+      absValue: 0.0,
+      smoothValue: 0.0,
       width: 100,
       height: 100
     };
@@ -42,13 +44,17 @@ class Display extends Component {
     );
   }
 
-  _onTransferFunctionValues(bx, by, cx, cy) {
+  _onTransferFunctionValues(bx, by, cx, cy, abs, smooth) {
     this.setState({
       bx,
       by,
       cx,
-      cy
+      cy,
+      abs,
+      smooth
     });
+    console.log(abs);
+    console.log(smooth);
   }
 
   handleClick = event => {
