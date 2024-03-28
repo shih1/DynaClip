@@ -55,8 +55,9 @@ class App extends Component {
             />
           </View>
           <View {...styles.displaySliderContainer}>
-            <LinearVertical paramId="y" />
             {/* <View {...styles.emptyVerticalContainer} /> */}
+
+            <LinearVertical paramId="y" />
 
             <Display
               knee={kneeParam}
@@ -75,7 +76,7 @@ class App extends Component {
           </View>
 
           <View {...styles.evcontainer}>
-            <EnvelopeFollowerDisplay />
+            {/* <EnvelopeFollowerDisplay /> */}
           </View>
 
           <View

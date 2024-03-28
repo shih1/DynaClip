@@ -538,6 +538,8 @@ void DynaClipAudioProcessor::timerCallback()
     if (auto *editor = dynamic_cast<reactjuce::GenericEditor *>(getActiveEditor()))
     {
         // Dispatch gainPeakValues event used by Meter React component
+        // rawValue = 0.5;
+        // smoothValue = 0.75;
         editor->getReactAppRoot().dispatchEvent(
             "transferFunctionCoordinates",
             static_cast<float>(getTransferFunction().b.x),

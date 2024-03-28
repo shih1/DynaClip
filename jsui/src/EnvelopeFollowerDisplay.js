@@ -14,7 +14,8 @@ class EnvelopeFollowerDisplay extends Component {
       smoothValue: 0.0,
       width: 100,
       height: 100,
-      envelope: []
+      envelopeRaw: [],
+      envelopeSmooth: []
     };
   }
 
@@ -39,15 +40,17 @@ class EnvelopeFollowerDisplay extends Component {
     );
   }
 
-  _onTransferFunctionValues(bx, by, cx, cy, abs, smooth) {
+  _onTransferFunctionValues(bx, by, cx, cy, absValue, smoothValue) {
     this.setState({
       //   bx,
       //   by,
       //   cx,
       //   cy,
-      abs,
-      smooth
+      absValue,
+      smoothValue
     });
+    // console.log(absValue);
+    // console.log(smoothValue);
   }
 
   handleClick = event => {
@@ -62,6 +65,7 @@ class EnvelopeFollowerDisplay extends Component {
 
   // the coordinate system has positive Y going DOWN
   draw(ctx) {
+    //================path1================//
     ctx.beginPath();
     let height = this.state.height;
 
@@ -70,12 +74,12 @@ class EnvelopeFollowerDisplay extends Component {
 
     //create array
 
-    if (this.state.envelope.length >= this.state.width) {
-      this.state.envelope.shift();
+    if (this.state.envelopeRaw.length >= this.state.width) {
+      this.state.envelopeRaw.shift();
     }
 
-    if (this.state.envelope.length == 0) {
-      this.state.envelope.push(this.state.absValue);
+    if (this.state.envelopeRaw.length == 0) {
+      this.state.envelopeRaw.push(this.state.absValue);
     }
 
     const outputMin = 0;
@@ -85,21 +89,64 @@ class EnvelopeFollowerDisplay extends Component {
       return this.jmap(input, 0.0, 1.0, outputMin, outputMax);
     };
 
-    for (let i = 1; i < this.state.envelope.length; ++i) {
-      ctx.lineTo(i, map(this.state.envelope[i]) + height);
+    for (let i = 1; i < this.state.envelopeRaw.length; ++i) {
+      ctx.lineTo(i, height - map(this.state.envelopeRaw[i]));
     }
-    // console.log(this.state.envelope);
     ctx.closePath();
 
     // Set stroke style
     ctx.strokeStyle = "red";
 
     // Set line width
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 3;
 
     // Stroke the path
     ctx.stroke();
-    this.state.envelope.push(this.state.absValue);
+    //================path2================//
+
+    ctx.beginPath();
+    // let height = this.state.height;
+
+    // Move to starting point
+    ctx.moveTo(0, height);
+
+    //create array
+
+    if (this.state.envelopeSmooth.length >= this.state.width) {
+      this.state.envelopeSmooth.shift();
+    }
+
+    if (this.state.envelopeSmooth.length == 0) {
+      this.state.envelopeSmooth.push(this.state.smoothValue);
+    }
+
+    // const outputMin = 0;
+    // const outputMax = height;
+
+    // const map = input => {
+    //   return this.jmap(input, 0.0, 1.0, outputMin, outputMax);
+    // };
+
+    for (let i = 1; i < this.state.envelopeSmooth.length; ++i) {
+      ctx.lineTo(i, height - map(this.state.envelopeSmooth[i]));
+    }
+    ctx.closePath();
+
+    // Set stroke style
+    ctx.strokeStyle = "blue";
+
+    // Set line width
+    ctx.lineWidth = 1;
+
+    // Stroke the path
+    ctx.stroke();
+
+    //================END================//
+
+    // this.state.rawValue = 0.5;
+    // this.state.smoothValue = 0.75;
+    this.state.envelopeRaw.push(this.state.absValue);
+    this.state.envelopeSmooth.push(this.state.smoothValue);
   }
 
   render() {
