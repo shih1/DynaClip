@@ -4,6 +4,7 @@ import { Knob, LinearVertical, LinearHorizontal } from "./Knob";
 import ParameterToggleButton from "./ParameterToggleButton";
 import Label from "./Label";
 import Display from "./Display";
+import EnvelopeFollowerDisplay from "./EnvelopeFollowerDisplay";
 
 function imageLoaded() {
   console.log("Image is loaded!");
@@ -72,6 +73,11 @@ class App extends Component {
           <View {...styles.xContainer}>
             <LinearHorizontal paramId="x" />
           </View>
+
+          <View {...styles.evcontainer}>
+            <EnvelopeFollowerDisplay />
+          </View>
+
           <View
             {...styles.rowContainer}
             borderColor="#FFFFFF"
@@ -112,6 +118,17 @@ const styles = {
     justifyContent: "center",
     alignItems: "center"
   },
+  evcontainer: {
+    flex: 1.0,
+    width: "90%",
+    height: "50%",
+    backgroundColor: "#000000",
+    justifyContent: "center",
+    alignItems: "center",
+    borderColor: "#FFFFFF",
+    borderRadius: "2",
+    borderWidth: "5"
+  },
   rowContainer: {
     marginTop: 5,
     marginBottom: 5,
@@ -124,7 +141,9 @@ const styles = {
   },
   xContainer: {
     width: "50%",
-    height: "50%"
+    height: "50%",
+    paddingBottom: 30
+
     // backgroundColor: "#ff17191f"
   },
   displaySliderContainer: {

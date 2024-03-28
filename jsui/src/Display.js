@@ -53,8 +53,6 @@ class Display extends Component {
       abs,
       smooth
     });
-    console.log(abs);
-    console.log(smooth);
   }
 
   handleClick = event => {
