@@ -40,7 +40,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
 
     layout.add(std::make_unique<juce::AudioParameterFloat>("clip", "clip", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 1.0f));
 
-    layout.add(std::make_unique<juce::AudioParameterFloat>("transient", "transient", juce::NormalisableRange<float>(0.0f, 1.0f, 0.00f, 1.f), 1.0f));
+    layout.add(std::make_unique<juce::AudioParameterFloat>("transient", "transient", juce::NormalisableRange<float>(0.0f, 2.0f, 0.00f, 1.f), 1.0f));
 
     layout.add(std::make_unique<juce::AudioParameterBool>("makeupGain", "makeupGain", true));
 
@@ -244,12 +244,9 @@ DynaClipAudioProcessor::DynaClipAudioProcessor()
 
                          .withInput("Input", juce::AudioChannelSet::stereo(), true)
                          .withOutput("Output", juce::AudioChannelSet::stereo(), true)),
-      oversamplingModule(2, 4, juce::dsp::Oversampling<float>::FilterType::filterHalfBandPolyphaseIIR),
-      apvts(*this, nullptr, JucePlugin_Name, createParameterLayout())
-
+      apvts(*this, nullptr, JucePlugin_Name, createParameterLayout()),
+      oversamplingModule(2, 4, juce::dsp::Oversampling<float>::FilterType::filterHalfBandPolyphaseIIR)
 {
-    // apvts.state.setProperty(Service::PresetManager::presetNameProperty, "", nullptr);
-    // apvts.state.setProperty("version", ProjectInfo::versionString, nullptr);
 
     // presetManager = std::make_unique<Service::PresetManager>(apvts);
 }
@@ -325,24 +322,19 @@ void DynaClipAudioProcessor::changeProgramName(int index, const juce::String &ne
 void DynaClipAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBlock)
 {
     // Use this method as the place to do any pre-playback
-    // initialisation that you need..
-    //    juce::dsp::ProcessSpec spec;
-    //
-    //    spec.maximumBlockSize = samplesPerBlock;
-    //
-    //    spec.numChannels = 1;
-    //
-    //    spec.sampleRate = sampleRate;
+
     sampleRateInternal = sampleRate;
 
-    auto chainSettings = getChainSettings(apvts);
+    // TODO - make this filter into a param
+    filter.coefficients = juce::dsp::IIR::Coefficients<float>::makeFirstOrderHighPass(sampleRateInternal, 500);
 
-    //    inputGain = chainSettings.inputGain;
-    //    outputGain = chainSettings.outputGain;
+    auto chainSettings = getChainSettings(apvts);
 
     mySmoothedValue.reset(sampleRate, chainSettings.time / 1000.f);
     mySmoothedValue.setCurrentAndTargetValue(0.0f);
     mySmoothedValue.setTargetValue(0.0f);
+
+    filter.reset();
 }
 
 void DynaClipAudioProcessor::releaseResources()
@@ -406,6 +398,13 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
 
     for (int channel = 0; channel < numChannels; ++channel)
     {
+        // check time
+        if (time != chainSettings.time)
+        {
+            time = chainSettings.time;
+
+            mySmoothedValue.reset(sampleRateInternal, chainSettings.time / 1000.f);
+        }
 
         auto *channelData = buffer.getWritePointer(channel);
 
@@ -415,28 +414,22 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
             // test
             // apply input Gain
 
+            // filtered signal
+            filteredSmoothTransient = filter.processSample(channelData[i]);
+
             float inputGainValue = dryValue * juce::Decibels::decibelsToGain(chainSettings.inputGain);
 
-            float absValue = std::abs(inputGainValue);
+            float absValueRaw = std::abs(inputGainValue);
 
-            // check time
-            if (time != chainSettings.time)
-            {
-                time = chainSettings.time;
+            float absValueFiltered = std::abs(inputGainValue);
 
-                mySmoothedValue.reset(sampleRateInternal, chainSettings.time / 1000.f);
-            }
-
-            mySmoothedValue.setTargetValue(absValue);
+            mySmoothedValue.setTargetValue(absValueFiltered);
             float absDrivenSmoothedValue = mySmoothedValue.getNextValue();
-
-            // shown on GUI
-            currentAbsValue = absDrivenSmoothedValue;
 
             // update transfer function
             transferFunction.update(chainSettings, absDrivenSmoothedValue);
 
-            float wetValue = transferFunction.transfer(absValue);
+            float wetValue = transferFunction.transfer(absValueRaw);
 
             // handle the negative case
             if (dryValue < 0)
@@ -458,8 +451,8 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
             channelData[i] = dryValue * (1.0f - chainSettings.depth) + wetValue * chainSettings.depth;
 
             // set atomic variables to send to display
-            rawValue = absValue;
-            smoothValue = absDrivenSmoothedValue;
+            rawValue = absValueRaw;
+            smoothValue = absValueFiltered;
         }
     }
 }
@@ -546,7 +539,7 @@ void DynaClipAudioProcessor::timerCallback()
             static_cast<float>(getTransferFunction().b.y),
             static_cast<float>(getTransferFunction().c.x),
             static_cast<float>(getTransferFunction().c.y),
-            static_cast<float>(rawValue),
+            static_cast<float>(filteredSmoothTransient),
             static_cast<float>(smoothValue));
     }
 }

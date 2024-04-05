@@ -159,6 +159,8 @@ public:
     void timerCallback() override;
 
 private:
+    juce::dsp::IIR::Filter<float> filter; // IIR filter object
+
     juce::dsp::Oversampling<float> oversamplingModule;
 
     juce::SmoothedValue<float> mySmoothedValue{0.0f};
@@ -173,6 +175,7 @@ private:
     float sampleRateInternal = 0;
     std::atomic<float> rawValue;
     std::atomic<float> smoothValue;
+    std::atomic<float> filteredSmoothTransient = 0;
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(DynaClipAudioProcessor)
 };

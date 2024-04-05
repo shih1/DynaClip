@@ -76,7 +76,7 @@ class App extends Component {
           </View>
 
           <View {...styles.evcontainer}>
-            {/* <EnvelopeFollowerDisplay /> */}
+            <EnvelopeFollowerDisplay />
           </View>
 
           <View
