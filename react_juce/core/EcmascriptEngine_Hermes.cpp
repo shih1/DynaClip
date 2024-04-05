@@ -4,9 +4,9 @@
 #pragma warning(push)
 #elif __clang__
 #pragma clang diagnostic push
- #pragma clang diagnostic ignored "-Winconsistent-missing-destructor-override"
- #pragma clang diagnostic ignored "-Wextra-semi"
- #pragma clang diagnostic ignored "-Wgnu-zero-variadic-macro-arguments"
+#pragma clang diagnostic ignored "-Winconsistent-missing-destructor-override"
+#pragma clang diagnostic ignored "-Wextra-semi"
+#pragma clang diagnostic ignored "-Wgnu-zero-variadic-macro-arguments"
 #elif __GNUC__
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wpedantic"
@@ -33,7 +33,8 @@ namespace reactjuce
         public:
             explicit JSIMemoryBuffer(std::unique_ptr<juce::MemoryBlock> mem)
                 : memBlock(std::move(mem))
-            { }
+            {
+            }
 
             size_t size() const override
             {
@@ -42,7 +43,7 @@ namespace reactjuce
 
             const uint8_t *data() const override
             {
-                return reinterpret_cast<const uint8_t*>(memBlock->getData());
+                return reinterpret_cast<const uint8_t *>(memBlock->getData());
             }
 
         private:
@@ -54,13 +55,14 @@ namespace reactjuce
         {
             explicit CopyableJSIMethodWrapper(jsi::Function f)
                 : fn(std::move(f))
-            { }
+            {
+            }
 
             jsi::Function fn;
         };
 
         //==============================================================================
-        juce::var  jsiValueToVar(const jsi::Value &v, jsi::Runtime &runtime);
+        juce::var jsiValueToVar(const jsi::Value &v, jsi::Runtime &runtime);
         jsi::Value varToJSIValue(const juce::var &v, jsi::Runtime &runtime);
 
         juce::var jsiArrayToVarArray(const jsi::Array &v, jsi::Runtime &runtime)
@@ -80,7 +82,7 @@ namespace reactjuce
         {
             auto fPtr = std::make_shared<CopyableJSIMethodWrapper>(std::move(v));
 
-            return [fPtr = fPtr, &rt = runtime] (const juce::var::NativeFunctionArgs &args)
+            return [fPtr = fPtr, &rt = runtime](const juce::var::NativeFunctionArgs &args)
             {
                 std::vector<jsi::Value> jsiArgs;
                 for (int i = 0; i < args.numArguments; ++i)
@@ -135,7 +137,7 @@ namespace reactjuce
                 if (obj.isArrayBuffer(runtime))
                 {
                     jsi::ArrayBuffer arrayBuffer = obj.getArrayBuffer(runtime);
-                    juce::MemoryBlock memBlock(static_cast<const void*>(arrayBuffer.data(runtime)),
+                    juce::MemoryBlock memBlock(static_cast<const void *>(arrayBuffer.data(runtime)),
                                                arrayBuffer.size(runtime));
 
                     return juce::var(memBlock);
@@ -172,7 +174,7 @@ namespace reactjuce
                 runtime,
                 jsi::PropNameID::forAscii(runtime, ""),
                 0,
-                [v = v](jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count)
+                [v = v](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count)
                 {
                     std::vector<juce::var> varArgs;
                     for (size_t i = 0; i < count; ++i)
@@ -182,8 +184,7 @@ namespace reactjuce
 
                     juce::var::NativeFunctionArgs nfArgs(jsiValueToVar(thisVal, rt), varArgs.data(), static_cast<int>(count));
                     return varToJSIValue(v(nfArgs), rt);
-                }
-            );
+                });
         }
 
         jsi::Array varArrayToJSIArray(const juce::Array<juce::var> *v, jsi::Runtime &runtime)
@@ -216,7 +217,7 @@ namespace reactjuce
                 return jsi::Value(static_cast<double>(v));
 
             if (v.isString())
-                return jsi::Value(runtime,  jsi::String::createFromAscii(runtime, v.toString().getCharPointer()));
+                return jsi::Value(runtime, jsi::String::createFromAscii(runtime, v.toString().getCharPointer()));
 
             if (v.isUndefined())
                 return jsi::Value::undefined();
@@ -238,7 +239,7 @@ namespace reactjuce
 
             if (v.isBinaryData())
             {
-                //TODO: Currently appears no way to create a jsi::ArrayBuffer from C++.
+                // TODO: Currently appears no way to create a jsi::ArrayBuffer from C++.
                 jassertfalse;
                 return {};
             }
@@ -258,7 +259,8 @@ namespace reactjuce
         {
             explicit TimeoutFunctionManager(jsi::Runtime &rt)
                 : runtime(rt)
-            { }
+            {
+            }
 
             ~TimeoutFunctionManager() override
             {
@@ -267,10 +269,8 @@ namespace reactjuce
 
             void clear()
             {
-                std::for_each(timeoutFunctions.cbegin(), timeoutFunctions.cend(), [this] (const auto &tf)
-                {
-                    stopTimer(tf.first);
-                });
+                std::for_each(timeoutFunctions.cbegin(), timeoutFunctions.cend(), [this](const auto &tf)
+                              { stopTimer(tf.first); });
 
                 timeoutFunctions.clear();
             }
@@ -285,7 +285,7 @@ namespace reactjuce
                 return jsi::Value();
             }
 
-            jsi::Value newTimeout(jsi::Function f, const int timeoutMillis, std::vector<jsi::Value> args, const bool repeats=false)
+            jsi::Value newTimeout(jsi::Function f, const int timeoutMillis, std::vector<jsi::Value> args, const bool repeats = false)
             {
                 static int nextId = 0;
                 timeoutFunctions.emplace(nextId, TimeoutFunction(std::move(f), std::move(args), repeats));
@@ -314,19 +314,18 @@ namespace reactjuce
         private:
             struct TimeoutFunction
             {
-                TimeoutFunction(jsi::Function _f, std::vector<jsi::Value> _args, const bool _repeats=false)
-                    : f(std::move(_f))
-                    , args(std::move(_args))
-                    , repeats(_repeats)
-                { }
+                TimeoutFunction(jsi::Function _f, std::vector<jsi::Value> _args, const bool _repeats = false)
+                    : f(std::move(_f)), args(std::move(_args)), repeats(_repeats)
+                {
+                }
 
-                jsi::Function           f;
+                jsi::Function f;
                 std::vector<jsi::Value> args;
-                const bool              repeats;
+                const bool repeats;
             };
 
-            jsi::Runtime                   &runtime;
-            std::map<int, TimeoutFunction>  timeoutFunctions;
+            jsi::Runtime &runtime;
+            std::map<int, TimeoutFunction> timeoutFunctions;
         };
 
         //==============================================================================
@@ -343,8 +342,8 @@ namespace reactjuce
             try
             {
                 auto jsiBuffer = std::make_shared<jsi::StringBuffer>(code.toStdString());
-                auto js        = runtime->prepareJavaScript(jsiBuffer, "");
-                auto result    = runtime->evaluatePreparedJavaScript(js);
+                auto js = runtime->prepareJavaScript(jsiBuffer, "");
+                auto result = runtime->evaluatePreparedJavaScript(js);
 
                 return jsiValueToVar(result, *runtime);
             }
@@ -359,8 +358,8 @@ namespace reactjuce
             try
             {
                 auto jsiBuffer = std::make_shared<jsi::StringBuffer>(code.loadFileAsString().toStdString());
-                auto js        = runtime->prepareJavaScript(jsiBuffer, code.getFullPathName().toStdString());
-                auto result    = runtime->evaluatePreparedJavaScript(js);
+                auto js = runtime->prepareJavaScript(jsiBuffer, code.getFullPathName().toStdString());
+                auto result = runtime->evaluatePreparedJavaScript(js);
 
                 return jsiValueToVar(result, *runtime);
             }
@@ -378,8 +377,8 @@ namespace reactjuce
                 code.loadFileAsData(*memBlock);
 
                 auto jsiBuffer = std::make_shared<JSIMemoryBuffer>(std::move(memBlock));
-                auto js        = runtime->prepareJavaScript(jsiBuffer, code.getFullPathName().toStdString());
-                auto result    = runtime->evaluatePreparedJavaScript(js);
+                auto js = runtime->prepareJavaScript(jsiBuffer, code.getFullPathName().toStdString());
+                auto result = runtime->evaluatePreparedJavaScript(js);
 
                 return jsiValueToVar(result, *runtime);
             }
@@ -416,7 +415,7 @@ namespace reactjuce
         }
 
         //==============================================================================
-        //TODO: We can probably improve on this by refining the invoke API
+        // TODO: We can probably improve on this by refining the invoke API
         juce::var invoke(const juce::String &name, const std::vector<juce::var> &vargs)
         {
             try
@@ -449,7 +448,7 @@ namespace reactjuce
 
                 return jsiValueToVar(result, *runtime);
             }
-            catch(const jsi::JSIException &e)
+            catch (const jsi::JSIException &e)
             {
                 throw Error(e.what());
             }
@@ -462,12 +461,12 @@ namespace reactjuce
                 *runtime,
                 jsi::PropNameID::forAscii(*runtime, ""),
                 0,
-                [=] (jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count)
+                [=](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count)
                 {
                     juce::ignoreUnused(thisVal);
 
-                    jsi::Function fn      = args[0].asObject(rt).asFunction(rt);
-                    const auto    timeout = static_cast<int>(args[1].asNumber());
+                    jsi::Function fn = args[0].asObject(rt).asFunction(rt);
+                    const auto timeout = static_cast<int>(args[1].asNumber());
 
                     std::vector<jsi::Value> timeoutArgs;
                     if (count > 2)
@@ -479,8 +478,7 @@ namespace reactjuce
                     }
 
                     return timeoutsManager->newTimeout(std::move(fn), timeout, std::move(timeoutArgs), isInterval);
-                }
-            );
+                });
         }
 
         jsi::Function createClearTimerFunction()
@@ -489,7 +487,7 @@ namespace reactjuce
                 *runtime,
                 jsi::PropNameID::forAscii(*runtime, ""),
                 0,
-                [this] (jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count)
+                [this](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count)
                 {
                     juce::ignoreUnused(rt);
                     juce::ignoreUnused(thisVal);
@@ -497,8 +495,7 @@ namespace reactjuce
 
                     const auto timerId = static_cast<int>(args[0].asNumber());
                     return timeoutsManager->clearTimeout(timerId);
-                }
-            );
+                });
         }
 
         //==============================================================================
@@ -507,7 +504,7 @@ namespace reactjuce
             if (timeoutsManager)
                 timeoutsManager->clear();
 
-            runtime         = facebook::hermes::makeHermesRuntime();
+            runtime = facebook::hermes::makeHermesRuntime();
             timeoutsManager = std::make_unique<TimeoutFunctionManager>(*runtime);
 
             // Quick and dirty console object provide. Could be improved upon.
@@ -516,7 +513,7 @@ namespace reactjuce
                     *runtime,
                     jsi::PropNameID::forAscii(*runtime, ""),
                     0,
-                    [] (jsi::Runtime& rt, const jsi::Value& thisVal, const jsi::Value* args, size_t count)
+                    [](jsi::Runtime &rt, const jsi::Value &thisVal, const jsi::Value *args, size_t count)
                     {
                         juce::ignoreUnused(thisVal);
                         juce::String logString;
@@ -530,32 +527,31 @@ namespace reactjuce
 
                         juce::Logger::writeToLog(logString);
                         return jsi::Value();
-                    }
-                );
+                    });
 
             auto console = jsi::Object(*runtime);
             console.setProperty(*runtime, "log", logFunction);
 
-            runtime->global().setProperty(*runtime, "console"      , console);
-            runtime->global().setProperty(*runtime, "setTimeout"   , createSetTimerFunction(false));
-            runtime->global().setProperty(*runtime, "setInterval"  , createSetTimerFunction(true));
-            runtime->global().setProperty(*runtime, "clearTimeout" , createClearTimerFunction());
+            runtime->global().setProperty(*runtime, "console", console);
+            runtime->global().setProperty(*runtime, "setTimeout", createSetTimerFunction(false));
+            runtime->global().setProperty(*runtime, "setInterval", createSetTimerFunction(true));
+            runtime->global().setProperty(*runtime, "clearTimeout", createClearTimerFunction());
             runtime->global().setProperty(*runtime, "clearInterval", createClearTimerFunction());
         }
 
         void debuggerAttach()
         {
-            //TODO: Implement Hermed debug support
+            // TODO: Implement Hermed debug support
             jassertfalse;
         }
 
         void debuggerDetach()
         {
-            //TODO: Implement Hermed debug support
+            // TODO: Implement Hermed debug support
             jassertfalse;
         }
 
-        std::unique_ptr<TimeoutFunctionManager>          timeoutsManager;
+        std::unique_ptr<TimeoutFunctionManager> timeoutsManager;
         std::unique_ptr<facebook::hermes::HermesRuntime> runtime;
     };
 
