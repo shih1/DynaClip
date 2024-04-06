@@ -16,7 +16,8 @@ export const ParamIds = {
   depth: "depth",
   time: "time",
   knee: "knee",
-  transient: "transient"
+  transient: "transient",
+  sensitivity: "sensitivity"
 };
 
 const defaultValues = {
@@ -56,6 +57,11 @@ const defaultValues = {
     stringValue: "loading"
   },
   transient: {
+    defaultValue: 0.0,
+    currentValue: 0.0,
+    stringValue: "loading"
+  },
+  sensitivity: {
     defaultValue: 0.0,
     currentValue: 0.0,
     stringValue: "loading"

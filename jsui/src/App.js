@@ -76,7 +76,7 @@ class App extends Component {
           </View>
 
           <View {...styles.evcontainer}>
-            <EnvelopeFollowerDisplay />
+            {/* <EnvelopeFollowerDisplay /> */}
           </View>
 
           <View
@@ -88,6 +88,7 @@ class App extends Component {
 
             <Knob paramId="time" label="time" />
             <Knob paramId="transient" label="transient" />
+            <Knob paramId="sensitivity" label="sensitivity" />
             <Knob
               paramId="knee"
               label="knee"
@@ -151,6 +152,7 @@ const styles = {
     marginTop: 10,
     width: "100%",
     height: "100%",
+    paddingBottom: 30,
     // backgroundColor: "#000000",
     flexDirection: "row" // Arrange children horizontally
   },

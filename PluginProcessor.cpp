@@ -40,7 +40,9 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
 
     layout.add(std::make_unique<juce::AudioParameterFloat>("clip", "clip", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 1.0f));
 
-    layout.add(std::make_unique<juce::AudioParameterFloat>("transient", "transient", juce::NormalisableRange<float>(0.0f, 2.0f, 0.00f, 1.f), 1.0f));
+    layout.add(std::make_unique<juce::AudioParameterFloat>("transient", "transient", juce::NormalisableRange<float>(0.0f, 10.0f, 0.00f, 1.f), 1.0f));
+
+    layout.add(std::make_unique<juce::AudioParameterFloat>("sensitivity", "sensitivity", juce::NormalisableRange<float>(0.0f, 20000.0f, 0.00f, 1.f), 1.0f));
 
     layout.add(std::make_unique<juce::AudioParameterBool>("makeupGain", "makeupGain", true));
 
@@ -325,21 +327,20 @@ void DynaClipAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBloc
 
     sampleRateInternal = sampleRate;
 
-    // TODO - make this filter into a param
-    filter.coefficients = juce::dsp::IIR::Coefficients<float>::makeFirstOrderHighPass(sampleRateInternal, 500);
-
     auto chainSettings = getChainSettings(apvts);
 
     mySmoothedValue.reset(sampleRate, chainSettings.time / 1000.f);
     mySmoothedValue.setCurrentAndTargetValue(0.0f);
     mySmoothedValue.setTargetValue(0.0f);
 
+    filter.coefficients = juce::dsp::IIR::Coefficients<float>::makeFirstOrderHighPass(sampleRateInternal, chainSettings.sensitivity);
     filter.reset();
 }
 
 void DynaClipAudioProcessor::releaseResources()
 {
     // When playback stops, you can use this as an opportunity to free up any
+
     // spare memory, etc.
 }
 
@@ -390,6 +391,9 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
     const int numSamples = buffer.getNumSamples();
     const int numChannels = buffer.getNumChannels();
 
+    // setup filter
+    filter.coefficients = juce::dsp::IIR::Coefficients<float>::makeFirstOrderHighPass(sampleRateInternal, chainSettings.sensitivity);
+
     // oversampling
     juce::dsp::AudioBlock<float> block(buffer, 0);
     size_t maximumNumberOfSamplesBeforeOversampling = 512;
@@ -398,6 +402,7 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
 
     for (int channel = 0; channel < numChannels; ++channel)
     {
+
         // check time
         if (time != chainSettings.time)
         {
@@ -411,17 +416,15 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
         for (int i = 0; i < numSamples; ++i)
         {
             float dryValue = channelData[i];
-            // test
-            // apply input Gain
-
-            // filtered signal
-            filteredSmoothTransient = filter.processSample(channelData[i]);
 
             float inputGainValue = dryValue * juce::Decibels::decibelsToGain(chainSettings.inputGain);
 
+            // filtered signal
+            filteredSmoothTransient = filter.processSample(inputGainValue);
+
             float absValueRaw = std::abs(inputGainValue);
 
-            float absValueFiltered = std::abs(inputGainValue);
+            float absValueFiltered = std::abs(filteredSmoothTransient);
 
             mySmoothedValue.setTargetValue(absValueFiltered);
             float absDrivenSmoothedValue = mySmoothedValue.getNextValue();
@@ -519,6 +522,7 @@ ChainSettings getChainSettings(juce::AudioProcessorValueTreeState &apvts)
     settings.clip = apvts.getRawParameterValue("clip")->load();
     settings.knee = apvts.getRawParameterValue("knee")->load();
     settings.transient = apvts.getRawParameterValue("transient")->load();
+    settings.sensitivity = apvts.getRawParameterValue("sensitivity")->load();
     settings.makeupGain = apvts.getRawParameterValue("makeupGain")->load();
     settings.oversample = apvts.getRawParameterValue("oversample")->load();
 

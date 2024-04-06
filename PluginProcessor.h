@@ -81,6 +81,7 @@ struct ChainSettings
     float y{0};
     float clip{0};
     float transient{0};
+    float sensitivity{0};
     bool makeupGain = true;
     bool oversample = true;
 };
