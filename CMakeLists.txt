@@ -66,7 +66,7 @@ juce_add_plugin(${PROJECT_NAME}
     PLUGIN_CODE Bupl                            # A unique four-character plugin id with exactly one upper-case character
                                                 # GarageBand 10.3 requires the first letter to be upper-case, and the remaining letters to be lower-case
     
-    HARDENED_RUNTIME_ENABLED TRUE
+    HARDENED_RUNTIME_ENABLED FALSE
     HARDENED_RUNTIME_OPTIONS "com.apple.security.device.audio-input"
 
 #    FORMATS VST3 AU               # The formats to build. Other valid formats are: AAX Unity VST AU AUv3
