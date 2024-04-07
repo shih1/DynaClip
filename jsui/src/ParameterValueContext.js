@@ -18,7 +18,8 @@ export const ParamIds = {
   knee: "knee",
   transient: "transient",
   sensitivity: "sensitivity",
-  oversample: "oversample"
+  oversample: "oversample",
+  makeupGain: "makeupGain"
 };
 
 const defaultValues = {
@@ -73,6 +74,11 @@ const defaultValues = {
     stringValue: "loading"
   },
   oversample: {
+    defaultValue: true,
+    currentValue: true,
+    stringValue: "loading",
+  },
+  makeupGain: {
     defaultValue: true,
     currentValue: true,
     stringValue: "loading",

@@ -25,13 +25,14 @@ class App extends Component {
     super(props);
 
     this._onOversampleToggled = this._onOversampleToggled.bind(this);
+    this._onMakeupGainToggled = this._onMakeupGainToggled.bind(this);
 
     this.state = {
       kneeParam: 0.5,
-      oversample: false
+      oversample: true,
+      makeupGain: true
     };
   }
-
 
   _onOversampleToggled(toggled) {
     this.setState({
@@ -39,6 +40,11 @@ class App extends Component {
     });
   }
 
+  _onMakeupGainToggled(toggled) {
+    this.setState({
+      makeupGain: toggled,
+    });
+  }
 
   _handleKneeParam = newValue => {
     this.setState({ kneeParam: newValue });
@@ -48,9 +54,18 @@ class App extends Component {
     const oversampleBackgroundColor = this.state.oversample
       ? lightBlue
       : "hsla(162, 97%, 70%, 0)";
+
     const oversampleTextColor = this.state.oversample
       ? "#17191f"
-      : "hsla(162, 97%, 70%, 1)";
+      : lightBlue;
+
+    const makeupGainBackgroundColor = this.state.makeupGain
+      ? lightBlue
+      : "hsla(162, 97%, 70%, 0)";
+
+    const makeupGainTextColor = this.state.makeupGain
+      ? "#17191f"
+      : lightBlue;
 
     const { kneeParam, oversample } = this.state;
 
@@ -94,9 +109,6 @@ class App extends Component {
             <LinearHorizontal paramId="x" />
           </View>
 
-          <View {...styles.evcontainer}>
-            {/* <EnvelopeFollowerDisplay /> */}
-          </View>
 
           <View
             {...styles.rowContainer}
@@ -125,18 +137,42 @@ class App extends Component {
             <Knob paramId="depth" label="depth" />
             <Knob paramId="outputGain" label="ceiling" />
           </View>
-          <ParameterToggleButton
-            paramId="oversample"
-            onToggled={this._onOversampleToggled}
-            background-color={oversampleBackgroundColor}
-            {...styles.mute_button}
+
+          <View
+            {...styles.rowContainer}
+            borderColor="#FFFFFF"
+            borderRadius="5"
+            borderWidth="1"
+            justifyContent="center"
+
           >
-            <Text color={oversampleTextColor} {...styles.oversample_button_text}>
-              oversample
-            </Text>
-          </ParameterToggleButton>
+
+            <ParameterToggleButton
+              paramId="oversample"
+              onToggled={this._onOversampleToggled}
+              background-color={oversampleBackgroundColor}
+              {...styles.oversample_button}
+            >
+              <Text color={oversampleTextColor} {...styles.oversample_button_text}>
+                oversample
+              </Text>
+            </ParameterToggleButton>
+            <View {...styles.buttonSpacer} />
+
+            <ParameterToggleButton
+              paramId="makeupGain"
+              onToggled={this._onMakeupGainToggled}
+              background-color={makeupGainBackgroundColor}
+              {...styles.oversample_button}
+            >
+              <Text color={makeupGainTextColor} {...styles.oversample_button_text}>
+                makeup gain
+              </Text>
+            </ParameterToggleButton>
+          </View>
+
         </View>
-      </View>
+      </View >
     );
   }
 }
@@ -229,7 +265,18 @@ const styles = {
     justifyContent: "center",
     alignItems: "center"
   },
-  mute_button: {
+  buttonSpacer: {
+    // borderRadius: 5.0,
+    // borderWidth: 2.0,
+    // borderColor: lightBlue,
+    flex: 0.01,
+    minWidth: 10.0,
+    minHeight: 10.0,
+
+    justifyContent: "center",
+    alignItems: "center"
+  },
+  oversample_button: {
     justifyContent: "center",
     alignItems: "center",
     borderRadius: 5.0,
@@ -239,7 +286,8 @@ const styles = {
     minWidth: 30.0,
     minHeight: 30.0,
     width: "20%",
-    height: "17.5%",
+    height: "25%",
+    // paddingLeft: 10,
   },
   oversample_button_text: {
     fontSize: 20.0,

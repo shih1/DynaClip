@@ -16,7 +16,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     juce::AudioProcessorValueTreeState::ParameterLayout layout;
 
     layout.add(std::make_unique<juce::AudioParameterFloat>(
-        "depth", "depth", juce::NormalisableRange<float>(0.0, 1.0), 0.8, String(),
+        "depth", "depth", juce::NormalisableRange<float>(0.0, 1.0), 1.0, String(),
         AudioProcessorParameter::genericParameter,
         [](float value, int /* maxLength */)
         {
