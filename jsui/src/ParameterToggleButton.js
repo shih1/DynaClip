@@ -6,6 +6,8 @@ import {
   endParameterChangeGesture,
   setParameterValueNotifyingHost
 } from "./nativeMethods";
+const lightBlue = "#87CEEB";
+const white = "#FFFFFF";
 
 class ParameterToggleButton extends Component {
   constructor(props) {
@@ -28,8 +30,9 @@ class ParameterToggleButton extends Component {
       ? paramState.currentValue
       : 0.0;
 
-    this.defaultBorderColor = "#66FDCF";
-    this.hoverBorderColor = "#66CFFD";
+    this.defaultBorderColor = lightBlue;
+    ;
+    this.hoverBorderColor = white;
 
     this.state = {
       defaultValue: initialDefaultValue,

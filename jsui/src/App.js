@@ -5,6 +5,7 @@ import ParameterToggleButton from "./ParameterToggleButton";
 import Label from "./Label";
 import Display from "./Display";
 import EnvelopeFollowerDisplay from "./EnvelopeFollowerDisplay";
+const lightBlue = "#87CEEB";
 
 function imageLoaded() {
   console.log("Image is loaded!");
@@ -22,8 +23,9 @@ class App extends Component {
 
   constructor(props) {
     super(props);
-    this._onMuteToggled = this._onMuteToggled.bind(this);
-    this.handleKneeParam = this.handleKneeParam.bind(this);
+
+    this._onOversampleToggled = this._onOversampleToggled.bind(this);
+
     this.state = {
       kneeParam: 0.5,
       oversample: false
@@ -31,22 +33,22 @@ class App extends Component {
   }
 
 
-  _onMuteToggled(toggled) {
+  _onOversampleToggled(toggled) {
     this.setState({
       oversample: toggled,
     });
   }
 
 
-  handleKneeParam = newValue => {
+  _handleKneeParam = newValue => {
     this.setState({ kneeParam: newValue });
   };
 
   render() {
-    const muteBackgroundColor = this.state.oversample
-      ? "#66FDCF"
+    const oversampleBackgroundColor = this.state.oversample
+      ? lightBlue
       : "hsla(162, 97%, 70%, 0)";
-    const muteTextColor = this.state.oversample
+    const oversampleTextColor = this.state.oversample
       ? "#17191f"
       : "hsla(162, 97%, 70%, 1)";
 
@@ -109,7 +111,7 @@ class App extends Component {
             <Knob
               paramId="knee"
               label="knee"
-              onValueChange={this.handleKneeParam}
+              onValueChange={this._handleKneeParam}
             />
           </View>
           <View
@@ -125,12 +127,12 @@ class App extends Component {
           </View>
           <ParameterToggleButton
             paramId="oversample"
-            onToggled={this._onMuteToggled}
-            background-color={muteBackgroundColor}
+            onToggled={this._onOversampleToggled}
+            background-color={oversampleBackgroundColor}
             {...styles.mute_button}
           >
-            <Text color={muteTextColor} {...styles.mute_button_text}>
-              MUTE
+            <Text color={oversampleTextColor} {...styles.oversample_button_text}>
+              oversample
             </Text>
           </ParameterToggleButton>
         </View>
@@ -232,14 +234,14 @@ const styles = {
     alignItems: "center",
     borderRadius: 5.0,
     borderWidth: 2.0,
-    borderColor: "rgba(102, 253, 207, 1)",
+    borderColor: lightBlue,
     marginTop: 10,
     minWidth: 30.0,
     minHeight: 30.0,
     width: "20%",
     height: "17.5%",
   },
-  mute_button_text: {
+  oversample_button_text: {
     fontSize: 20.0,
     lineSpacing: 1.6,
     fontStyle: Text.FontStyleFlags.bold,
