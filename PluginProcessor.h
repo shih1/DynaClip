@@ -152,15 +152,20 @@ public:
     Service::PresetManager &getPresetManager() { return *presetManager; }
     AudioProcessorValueTreeState &getValueTreeState()
     {
-        std::cout << "value tree" << std::endl;
         return apvts;
     }
 
     juce::AudioProcessorValueTreeState apvts;
     void timerCallback() override;
 
+    void process(dsp::AudioBlock<float> &blockToProcess, const ChainSettings &chainSettings);
+    void processBlockBypassed(AudioBuffer<float> &buffer, MidiBuffer &);
+
 private:
     juce::dsp::IIR::Filter<float> filter; // IIR filter object
+    size_t oversamplingFactor = 2;
+
+    dsp::DelayLine<float, dsp::DelayLineInterpolationTypes::Lagrange3rd> delayLine{100};
 
     juce::dsp::Oversampling<float> oversamplingModule;
 

@@ -17,7 +17,8 @@ export const ParamIds = {
   time: "time",
   knee: "knee",
   transient: "transient",
-  sensitivity: "sensitivity"
+  sensitivity: "sensitivity",
+  oversample: "oversample"
 };
 
 const defaultValues = {
@@ -70,6 +71,11 @@ const defaultValues = {
     defaultValue: 25.0,
     currentValue: 25.0,
     stringValue: "loading"
+  },
+  oversample: {
+    defaultValue: true,
+    currentValue: true,
+    stringValue: "loading",
   }
 };
 
@@ -81,7 +87,6 @@ export const useParameter = paramId => {
 
 export const ParameterValueProvider = ({ children }) => {
   const [params, setParams] = useState(defaultValues);
-
   const onParameterValueChange = useCallback(
     (index, changedParamId, defaultValue, currentValue, stringValue) => {
       if (!ParamIds[changedParamId]) {

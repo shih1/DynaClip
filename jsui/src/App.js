@@ -19,21 +19,38 @@ const logo_svg = require("./logo.svg");
 const pixel_svg = require("./pixel.svg");
 
 class App extends Component {
+
   constructor(props) {
     super(props);
+    this._onMuteToggled = this._onMuteToggled.bind(this);
+    this.handleKneeParam = this.handleKneeParam.bind(this);
     this.state = {
-      kneeParam: 0.5
+      kneeParam: 0.5,
+      oversample: false
     };
   }
+
+
+  _onMuteToggled(toggled) {
+    this.setState({
+      oversample: toggled,
+    });
+  }
+
 
   handleKneeParam = newValue => {
     this.setState({ kneeParam: newValue });
   };
 
   render() {
-    const { kneeParam } = this.state;
+    const muteBackgroundColor = this.state.oversample
+      ? "#66FDCF"
+      : "hsla(162, 97%, 70%, 0)";
+    const muteTextColor = this.state.oversample
+      ? "#17191f"
+      : "hsla(162, 97%, 70%, 1)";
 
-    console.log("value of knee is " + String(kneeParam));
+    const { kneeParam, oversample } = this.state;
 
     return (
       <View {...styles.container}>
@@ -106,6 +123,16 @@ class App extends Component {
             <Knob paramId="depth" label="depth" />
             <Knob paramId="outputGain" label="ceiling" />
           </View>
+          <ParameterToggleButton
+            paramId="oversample"
+            onToggled={this._onMuteToggled}
+            background-color={muteBackgroundColor}
+            {...styles.mute_button}
+          >
+            <Text color={muteTextColor} {...styles.mute_button_text}>
+              MUTE
+            </Text>
+          </ParameterToggleButton>
         </View>
       </View>
     );
@@ -199,7 +226,25 @@ const styles = {
     marginBottom: 5,
     justifyContent: "center",
     alignItems: "center"
-  }
+  },
+  mute_button: {
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 5.0,
+    borderWidth: 2.0,
+    borderColor: "rgba(102, 253, 207, 1)",
+    marginTop: 10,
+    minWidth: 30.0,
+    minHeight: 30.0,
+    width: "20%",
+    height: "17.5%",
+  },
+  mute_button_text: {
+    fontSize: 20.0,
+    lineSpacing: 1.6,
+    fontStyle: Text.FontStyleFlags.bold,
+  },
 };
+
 
 export default App;

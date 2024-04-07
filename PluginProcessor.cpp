@@ -247,7 +247,7 @@ DynaClipAudioProcessor::DynaClipAudioProcessor()
                          .withInput("Input", juce::AudioChannelSet::stereo(), true)
                          .withOutput("Output", juce::AudioChannelSet::stereo(), true)),
       apvts(*this, nullptr, JucePlugin_Name, createParameterLayout()),
-      oversamplingModule(2, 4, juce::dsp::Oversampling<float>::FilterType::filterHalfBandPolyphaseIIR)
+      oversamplingModule(getTotalNumOutputChannels(), oversamplingFactor, juce::dsp::Oversampling<float>::FilterType::filterHalfBandPolyphaseIIR)
 {
 
     // presetManager = std::make_unique<Service::PresetManager>(apvts);
@@ -323,10 +323,8 @@ void DynaClipAudioProcessor::changeProgramName(int index, const juce::String &ne
 //==============================================================================
 void DynaClipAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBlock)
 {
-    // Use this method as the place to do any pre-playback
 
     sampleRateInternal = sampleRate;
-
     auto chainSettings = getChainSettings(apvts);
 
     mySmoothedValue.reset(sampleRate, chainSettings.time / 1000.f);
@@ -335,6 +333,27 @@ void DynaClipAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBloc
 
     filter.coefficients = juce::dsp::IIR::Coefficients<float>::makeFirstOrderHighPass(sampleRateInternal, chainSettings.sensitivity);
     filter.reset();
+
+    dsp::ProcessSpec spec;
+    spec.sampleRate = sampleRate;
+    spec.maximumBlockSize = samplesPerBlock;
+    spec.numChannels = getTotalNumOutputChannels();
+
+    oversamplingModule.initProcessing(samplesPerBlock);
+    oversamplingModule.setUsingIntegerLatency(true);
+    oversamplingModule.reset();
+
+    setLatencySamples(oversamplingModule.getLatencyInSamples());
+    delayLine.setDelay(oversamplingModule.getLatencyInSamples());
+}
+
+void DynaClipAudioProcessor::processBlockBypassed(AudioBuffer<float> &buffer, MidiBuffer &midiMessages)
+{
+
+    ScopedNoDenormals noDenormals;
+    dsp::AudioBlock<float> block(buffer);
+
+    delayLine.process(dsp::ProcessContextReplacing<float>(block));
 }
 
 void DynaClipAudioProcessor::releaseResources()
@@ -369,51 +388,20 @@ bool DynaClipAudioProcessor::isBusesLayoutSupported(const BusesLayout &layouts) 
 }
 #endif
 
-void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce::MidiBuffer &midiMessages)
+void DynaClipAudioProcessor::process(dsp::AudioBlock<float> &blockToProcess, const ChainSettings &chainSettings)
 {
+    if (chainSettings.oversample)
+    {
+        sampleRateInternal *= std::pow(2.0, oversamplingFactor);
+        filter.coefficients = juce::dsp::IIR::Coefficients<float>::makeFirstOrderHighPass(sampleRateInternal, chainSettings.sensitivity);
+    }
 
-    juce::ScopedNoDenormals noDenormals;
-    auto totalNumInputChannels = getTotalNumInputChannels();
-    auto totalNumOutputChannels = getTotalNumOutputChannels();
-
-    // In case we have more outputs than inputs, this code clears any output
-    // channels that didn't contain input data, (because these aren't
-    // guaranteed to be empty - they may contain garbage).
-    // This is here to avoid people getting screaming feedback
-    // when they first compile a plugin, but obviously you don't need to keep
-    // this code if your algorithm always overwrites all the output channels.
-    for (auto i = totalNumInputChannels; i < totalNumOutputChannels; ++i)
-        buffer.clear(i, 0, buffer.getNumSamples());
-
-    // get settings
-    auto chainSettings = getChainSettings(apvts);
-
-    const int numSamples = buffer.getNumSamples();
-    const int numChannels = buffer.getNumChannels();
-
-    // setup filter
-    filter.coefficients = juce::dsp::IIR::Coefficients<float>::makeFirstOrderHighPass(sampleRateInternal, chainSettings.sensitivity);
-
-    // oversampling
-    juce::dsp::AudioBlock<float> block(buffer, 0);
-    size_t maximumNumberOfSamplesBeforeOversampling = 512;
-
-    oversamplingModule.initProcessing(maximumNumberOfSamplesBeforeOversampling);
-
-    for (int channel = 0; channel < numChannels; ++channel)
+    for (int channel = 0; channel < blockToProcess.getNumChannels(); ++channel)
     {
 
-        // check time
-        if (time != chainSettings.time)
-        {
-            time = chainSettings.time;
+        auto *channelData = blockToProcess.getChannelPointer(channel);
 
-            mySmoothedValue.reset(sampleRateInternal, chainSettings.time / 1000.f);
-        }
-
-        auto *channelData = buffer.getWritePointer(channel);
-
-        for (int i = 0; i < numSamples; ++i)
+        for (int i = 0; i < blockToProcess.getNumSamples(); ++i)
         {
             float dryValue = channelData[i];
 
@@ -451,12 +439,68 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
             wetValue *= juce::Decibels::decibelsToGain(chainSettings.outputGain);
 
             // Dry Wet Calculation
-            channelData[i] = dryValue * (1.0f - chainSettings.depth) + wetValue * chainSettings.depth;
+            float dryWetValue = dryValue * (1.0f - chainSettings.depth) + wetValue * chainSettings.depth;
+
+            channelData[i] = dryWetValue;
 
             // set atomic variables to send to display
             rawValue = absValueRaw;
             smoothValue = absValueFiltered;
         }
+    }
+}
+
+void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce::MidiBuffer &midiMessages)
+{
+
+    juce::ScopedNoDenormals noDenormals;
+    auto totalNumInputChannels = getTotalNumInputChannels();
+    auto totalNumOutputChannels = getTotalNumOutputChannels();
+
+    // In case we have more outputs than inputs, this code clears any output
+    // channels that didn't contain input data, (because these aren't
+    // guaranteed to be empty - they may contain garbage).
+    // This is here to avoid people getting screaming feedback
+    // when they first compile a plugin, but obviously you don't need to keep
+    // this code if your algorithm always overwrites all the output channels.
+    for (auto i = totalNumInputChannels; i < totalNumOutputChannels; ++i)
+        buffer.clear(i, 0, buffer.getNumSamples());
+
+    // get settings
+    auto chainSettings = getChainSettings(apvts);
+
+    const int numSamples = buffer.getNumSamples();
+    const int numChannels = buffer.getNumChannels();
+
+    // setup filter
+
+    // oversampling
+    juce::dsp::AudioBlock<float> block(buffer);
+
+    juce::dsp::AudioBlock<float> ovBlock = oversamplingModule.processSamplesUp(block);
+
+    if (time != chainSettings.time)
+    {
+        time = chainSettings.time;
+
+        mySmoothedValue.reset(sampleRateInternal, chainSettings.time / 1000.f);
+    }
+
+    // process
+    if (chainSettings.oversample)
+    {
+        process(ovBlock, chainSettings);
+    }
+    else if (!chainSettings.oversample)
+    {
+        process(block, chainSettings);
+    }
+
+    if (chainSettings.oversample)
+    {
+        oversamplingModule.processSamplesDown(block);
+
+        sampleRateInternal /= std::pow(2.0, oversamplingFactor);
     }
 }
 

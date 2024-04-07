@@ -40,6 +40,7 @@ class ParameterToggleButton extends Component {
     if (typeof this.props.onToggled === "function") {
       this.props.onToggled(initialValue !== 0.0);
     }
+
   }
 
   componentDidMount() {

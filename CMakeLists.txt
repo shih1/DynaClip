@@ -10,6 +10,7 @@ option(JUCE_BUILD_EXTRAS "Build JUCE Extras" OFF)
 
 add_subdirectory(ext/juce)                    # If you've put JUCE in a subdirectory called JUCE
 
+add_compile_definitions(DEBUG=1)
 
 # Change this option to set the JS Interpreter/Engine you wish to run React-JUCE against.
 #set(REACTJUCE_JS_LIBRARY DUKTAPE CACHE STRING "HERMES")

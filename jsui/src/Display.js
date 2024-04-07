@@ -80,9 +80,11 @@ class Display extends Component {
 
     // Draw a line to a new point
     for (let i = 0; i < array.length; i++) {
+      let x = i / array.length * this.state.width;
+      let y = height - array[i] * height;
       ctx.lineTo(
-        i / array.length * this.state.width,
-        height - array[i] * height
+        x,
+        y
       );
     }
 
