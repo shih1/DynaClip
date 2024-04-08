@@ -21,7 +21,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
         AudioProcessorParameter::genericParameter,
         [](float value, int /* maxLength */)
         {
-            return String(value * 100) + " %";
+            return String(value * 100) + "%";
         },
         nullptr));
 
