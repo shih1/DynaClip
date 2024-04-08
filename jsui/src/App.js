@@ -4,7 +4,6 @@ import { Knob, LinearVertical, LinearHorizontal } from "./Knob";
 import ParameterToggleButton from "./ParameterToggleButton";
 import Label from "./Label";
 import Display from "./Display";
-import EnvelopeFollowerDisplay from "./EnvelopeFollowerDisplay";
 const lightBlue = "#87CEEB";
 
 function imageLoaded() {
@@ -17,7 +16,6 @@ function imageError(error) {
 }
 const logo_svg = require("./logo.svg");
 
-const pixel_svg = require("./pixel.svg");
 
 class App extends Component {
 
@@ -74,13 +72,6 @@ class App extends Component {
         <View {...styles.content}>
 
           <View {...styles.topBar}>
-
-            {/* <Image
-              source={pixel_svg}
-              onLoad={imageLoaded}
-              onError={imageError}
-              {...styles.textLogo}
-            /> */}
             <Text color="#FFFFFF" fontFamily="rainyhearts" {...styles.textLogo}>
               pixel compress
             </Text>
@@ -115,9 +106,9 @@ class App extends Component {
 
           <View
             {...styles.rowContainer}
-            borderColor="#FFFFFF"
-            borderRadius="5"
-            borderWidth="1"
+          borderColor="#FFFFFF"
+          borderRadius="5"
+          borderWidth="1"
           >
 
             <Knob paramId="time" label="time" />
@@ -131,9 +122,9 @@ class App extends Component {
           </View>
           <View
             {...styles.rowContainer}
-            borderColor="#FFFFFF"
-            borderRadius="5"
-            borderWidth="1"
+          borderColor="#FFFFFF"
+          borderRadius="5"
+          borderWidth="1"
           >
 
             <Knob paramId="inputGain" label="drive" />
@@ -143,9 +134,8 @@ class App extends Component {
 
           <View
             {...styles.rowContainer}
-            borderColor="#FFFFFF"
-            borderRadius="5"
-            borderWidth="1"
+            // borderColor="#FFFFFF"
+            // borderWidth="1"
             justifyContent="center"
 
           >
@@ -207,7 +197,6 @@ const styles = {
     paddingBottom: 10,
     width: "100%",
     height: "40%",
-    // backgroundColor: "#000000",
     flexDirection: "row" // Arrange children horizontally
   },
   xContainer: {
@@ -215,21 +204,18 @@ const styles = {
     height: "50%",
     paddingBottom: 30
 
-    // backgroundColor: "#ff17191f"
   },
   displaySliderContainer: {
     marginTop: 10,
     width: "100%",
     height: "100%",
     paddingBottom: 30,
-    // backgroundColor: "#000000",
     flexDirection: "row" // Arrange children horizontally
   },
   topBar: {
     marginTop: 50,
     width: "100%",
     height: "20%",
-    // backgroundColor: "#ff17191f",
     flexDirection: "row" // Arrange children horizontally
   },
   content: {
@@ -249,7 +235,7 @@ const styles = {
     height: "100%"
   },
   textLogo: {
-    flex: 1.0,
+    flex: 0.1,
     height: 20.0,
     fontSize: 20.0,
     placement: Image.PlacementFlags.xLeft,
@@ -272,7 +258,6 @@ const styles = {
     alignItems: "center"
   },
   buttonSpacer: {
-    // borderRadius: 5.0,
     // borderWidth: 2.0,
     // borderColor: lightBlue,
     flex: 0.01,
