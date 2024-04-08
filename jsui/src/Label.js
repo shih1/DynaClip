@@ -4,7 +4,7 @@ import { Text, View } from "react-juce";
 const Label = ({ value, ...props }) => {
   return (
     <View {...props}>
-      <Text {...styles.labelText}>{value}</Text>
+      <Text fontFamily="rainyhearts" {...styles.labelText}>{value}</Text>
     </View>
   );
 };

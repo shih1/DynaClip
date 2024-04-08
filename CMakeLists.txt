@@ -62,9 +62,9 @@ juce_add_plugin(${PROJECT_NAME}
     NEEDS_MIDI_OUTPUT FALSE              # Does the plugin need midi output?
 #    IS_MIDI_EFFECT FALSE                 # Is this plugin a MIDI effect?
 #    EDITOR_WANTS_KEYBOARD_FOCUS FALSE    # Does the editor need keyboard focus?
-    COPY_PLUGIN_AFTER_BUILD FALSE        # Should the plugin be installed to a default location after building?
-    PLUGIN_MANUFACTURER_CODE Ahih              # A four-character manufacturer id with at least one upper-case character
-    PLUGIN_CODE Bupl                            # A unique four-character plugin id with exactly one upper-case character
+    COPY_PLUGIN_AFTER_BUILD TRUE        # Should the plugin be installed to a default location after building?
+    PLUGIN_MANUFACTURER_CODE Shih              # A four-character manufacturer id with at least one upper-case character
+    PLUGIN_CODE Aupl                            # A unique four-character plugin id with exactly one upper-case character
                                                 # GarageBand 10.3 requires the first letter to be upper-case, and the remaining letters to be lower-case
     
     HARDENED_RUNTIME_ENABLED FALSE

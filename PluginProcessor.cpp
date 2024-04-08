@@ -40,9 +40,9 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
 
     layout.add(std::make_unique<juce::AudioParameterFloat>("clip", "clip", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 1.0f));
 
-    layout.add(std::make_unique<juce::AudioParameterFloat>("transient", "transient", juce::NormalisableRange<float>(0.0f, 10.0f, 0.00f, 1.f), 1.0f));
+    layout.add(std::make_unique<juce::AudioParameterFloat>("transient", "transient", juce::NormalisableRange<float>(0.0f, 10.0f, 0.00f, 1.f), 0.0f));
 
-    layout.add(std::make_unique<juce::AudioParameterFloat>("sensitivity", "sensitivity", juce::NormalisableRange<float>(0.0f, 20000.0f, 0.00f, 1.f), 1.0f));
+    layout.add(std::make_unique<juce::AudioParameterFloat>("sensitivity", "sensitivity", juce::NormalisableRange<float>(0.0f, 22050.0f, 0.00f, 1.f), 1.0f));
 
     layout.add(std::make_unique<juce::AudioParameterBool>("makeupGain", "makeupGain", true));
 

@@ -75,12 +75,15 @@ class App extends Component {
 
           <View {...styles.topBar}>
 
-            <Image
+            {/* <Image
               source={pixel_svg}
               onLoad={imageLoaded}
               onError={imageError}
               {...styles.textLogo}
-            />
+            /> */}
+            <Text color="#FFFFFF" fontFamily="rainyhearts" {...styles.textLogo}>
+              pixel compress
+            </Text>
             <Image
               source={logo_svg}
               onLoad={imageLoaded}
@@ -153,7 +156,7 @@ class App extends Component {
               background-color={oversampleBackgroundColor}
               {...styles.oversample_button}
             >
-              <Text color={oversampleTextColor} {...styles.oversample_button_text}>
+              <Text fontFamily="rainyhearts" color={oversampleTextColor} {...styles.oversample_button_text}>
                 oversample
               </Text>
             </ParameterToggleButton>
@@ -165,10 +168,11 @@ class App extends Component {
               background-color={makeupGainBackgroundColor}
               {...styles.oversample_button}
             >
-              <Text color={makeupGainTextColor} {...styles.oversample_button_text}>
+              <Text fontFamily="rainyhearts" color={makeupGainTextColor} {...styles.oversample_button_text}>
                 makeup gain
               </Text>
             </ParameterToggleButton>
+
           </View>
 
         </View>
@@ -225,7 +229,7 @@ const styles = {
     marginTop: 50,
     width: "100%",
     height: "20%",
-    backgroundColor: "#ff17191f",
+    // backgroundColor: "#ff17191f",
     flexDirection: "row" // Arrange children horizontally
   },
   content: {
@@ -247,7 +251,9 @@ const styles = {
   textLogo: {
     flex: 1.0,
     height: 20.0,
-    placement: Image.PlacementFlags.xLeft
+    fontSize: 20.0,
+    placement: Image.PlacementFlags.xLeft,
+    backgroundColor: "hsla(240, 100%, 50%, 0.0)"
   },
   logo: {
     flex: 4.0,
