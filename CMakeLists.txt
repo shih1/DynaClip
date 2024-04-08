@@ -10,7 +10,7 @@ option(JUCE_BUILD_EXTRAS "Build JUCE Extras" OFF)
 
 add_subdirectory(ext/juce)                    # If you've put JUCE in a subdirectory called JUCE
 
-add_compile_definitions(DEBUG=1)
+# add_compile_definitions(DEBUG=1)
 
 # Change this option to set the JS Interpreter/Engine you wish to run React-JUCE against.
 #set(REACTJUCE_JS_LIBRARY DUKTAPE CACHE STRING "HERMES")
@@ -57,9 +57,9 @@ juce_add_plugin(${PROJECT_NAME}
     # VERSION ...                               # Set this if the plugin version is different to the project version
 
     COMPANY_NAME yoshih                          # Specify the name of the plugin's author
-    IS_SYNTH FALSE                       # Is this a synth or an effect?
-    NEEDS_MIDI_INPUT FALSE               # Does the plugin need midi input?
-    NEEDS_MIDI_OUTPUT FALSE              # Does the plugin need midi output?
+    # IS_SYNTH FALSE                       # Is this a synth or an effect?
+    # NEEDS_MIDI_INPUT FALSE               # Does the plugin need midi input?
+    # NEEDS_MIDI_OUTPUT FALSE              # Does the plugin need midi output?
 #    IS_MIDI_EFFECT FALSE                 # Is this plugin a MIDI effect?
 #    EDITOR_WANTS_KEYBOARD_FOCUS FALSE    # Does the editor need keyboard focus?
     COPY_PLUGIN_AFTER_BUILD TRUE        # Should the plugin be installed to a default location after building?
@@ -67,8 +67,8 @@ juce_add_plugin(${PROJECT_NAME}
     PLUGIN_CODE Aupl                            # A unique four-character plugin id with exactly one upper-case character
                                                 # GarageBand 10.3 requires the first letter to be upper-case, and the remaining letters to be lower-case
     
-    HARDENED_RUNTIME_ENABLED FALSE
-    HARDENED_RUNTIME_OPTIONS "com.apple.security.device.audio-input"
+    # HARDENED_RUNTIME_ENABLED FALSE
+    # HARDENED_RUNTIME_OPTIONS "com.apple.security.device.audio-input"
 
 #    FORMATS VST3 AU               # The formats to build. Other valid formats are: AAX Unity VST AU AUv3
     FORMATS Standalone VST3 AU
@@ -101,7 +101,7 @@ target_include_directories(DynaClipv1 PRIVATE react_juce)
 # definitions, pick unique names that are unlikely to collide! This is a standard CMake command.
 
 target_compile_definitions(DynaClipv1
-    PUBLIC
+    PRIVATE
         # JUCE_WEB_BROWSER and JUCE_USE_CURL would be on by default, but you might not need them.
         JUCE_WEB_BROWSER=0  # If you remove this, add `NEEDS_WEB_BROWSER TRUE` to the `juce_add_plugin` call
         JUCE_USE_CURL=0     # If you remove this, add `NEEDS_CURL TRUE` to the `juce_add_plugin` call
