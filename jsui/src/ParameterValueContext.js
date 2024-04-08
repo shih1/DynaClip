@@ -19,7 +19,8 @@ export const ParamIds = {
   transient: "transient",
   sensitivity: "sensitivity",
   oversample: "oversample",
-  makeupGain: "makeupGain"
+  makeupGain: "makeupGain",
+  sidechain: "sidechain"
 };
 
 const defaultValues = {
@@ -79,6 +80,11 @@ const defaultValues = {
     stringValue: "loading",
   },
   makeupGain: {
+    defaultValue: true,
+    currentValue: true,
+    stringValue: "loading",
+  },
+  sidechain: {
     defaultValue: true,
     currentValue: true,
     stringValue: "loading",

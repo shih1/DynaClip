@@ -84,6 +84,7 @@ struct ChainSettings
     float sensitivity{0};
     bool makeupGain = true;
     bool oversample = true;
+    bool sidechain = false;
 };
 
 struct TransferFunction

@@ -24,11 +24,13 @@ class App extends Component {
 
     this._onOversampleToggled = this._onOversampleToggled.bind(this);
     this._onMakeupGainToggled = this._onMakeupGainToggled.bind(this);
+    this._onSidechainToggled = this._onSidechainToggled.bind(this);
 
     this.state = {
       kneeParam: 0.5,
       oversample: true,
-      makeupGain: true
+      makeupGain: true,
+      sidechain: false,
     };
   }
 
@@ -44,28 +46,39 @@ class App extends Component {
     });
   }
 
+  _onSidechainToggled(toggled) {
+    this.setState({
+      sidechain: toggled,
+    });
+  }
+
   _handleKneeParam = newValue => {
     this.setState({ kneeParam: newValue });
   };
 
+  _setBackgroundColor = state =>{
+    return state
+    ? lightBlue
+    : "hsla(162, 97%, 70%, 0)";
+  }
+
+  _setTextColor = state =>{
+    return state
+    ? "#17191f"
+    : lightBlue;
+  }
+
   render() {
-    const oversampleBackgroundColor = this.state.oversample
-      ? lightBlue
-      : "hsla(162, 97%, 70%, 0)";
+    const oversampleBackgroundColor = this._setBackgroundColor(this.state.oversample);
+    const oversampleTextColor = this._setTextColor(this.state.oversample);
 
-    const oversampleTextColor = this.state.oversample
-      ? "#17191f"
-      : lightBlue;
+    const makeupGainBackgroundColor = this._setBackgroundColor(this.state.makeupGain);
+    const makeupGainTextColor = this._setTextColor(this.state.makeupGain);
 
-    const makeupGainBackgroundColor = this.state.makeupGain
-      ? lightBlue
-      : "hsla(162, 97%, 70%, 0)";
+    const sidechainBackgroundColor = this._setBackgroundColor(this.state.sidechain);
+    const sidechainTextColor = this._setTextColor(this.state.sidechain);
 
-    const makeupGainTextColor = this.state.makeupGain
-      ? "#17191f"
-      : lightBlue;
-
-    const { kneeParam, oversample } = this.state;
+    const { kneeParam } = this.state;
 
     return (
       <View {...styles.container}>
@@ -103,7 +116,6 @@ class App extends Component {
             <LinearHorizontal paramId="x" />
           </View>
 
-
           <View
             {...styles.rowContainer}
           borderColor="#FFFFFF"
@@ -137,7 +149,6 @@ class App extends Component {
             // borderColor="#FFFFFF"
             // borderWidth="1"
             justifyContent="center"
-
           >
 
             <ParameterToggleButton
@@ -160,6 +171,18 @@ class App extends Component {
             >
               <Text fontFamily="rainyhearts" color={makeupGainTextColor} {...styles.oversample_button_text}>
                 makeup gain
+              </Text>
+            </ParameterToggleButton>
+            <View {...styles.buttonSpacer} />
+
+            <ParameterToggleButton
+              paramId="sidechain"
+              onToggled={this._onSidechainToggled}
+              background-color={sidechainBackgroundColor}
+              {...styles.oversample_button}
+            >
+              <Text fontFamily="rainyhearts" color={sidechainTextColor} {...styles.oversample_button_text}>
+                sidechain
               </Text>
             </ParameterToggleButton>
 
