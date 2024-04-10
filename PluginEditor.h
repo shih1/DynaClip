@@ -29,7 +29,7 @@ struct CustomVerticalSlider : juce::Slider
 {
     CustomVerticalSlider() : juce::Slider(
                                  juce::Slider::SliderStyle::LinearVertical,
-                                 juce::Slider::TextEntryBoxPosition::NoTextBox)
+                                 juce::Slider::TextEntryBoxPosition::TextBoxBelow)
     {
     }
 };
@@ -38,7 +38,7 @@ struct CustomHorizontalSlider : juce::Slider
 {
     CustomHorizontalSlider() : juce::Slider(
                                    juce::Slider::SliderStyle::LinearHorizontal,
-                                   juce::Slider::TextEntryBoxPosition::NoTextBox)
+                                   juce::Slider::TextEntryBoxPosition::TextBoxBelow)
     {
     }
 };
@@ -115,7 +115,36 @@ private:
 
     // Gui::PresetPanel presetPanel;
 
-    CustomRotarySlider timeSlider, transientSlider, sensSlider, kneeSlider;
+    CustomRotarySlider
+        timeSlider,
+        transientSlider,
+        sensSlider,
+        kneeSlider,
+        driveSlider,
+        depthSlider,
+        ceilingSlider;
+
+    Attachment
+        timeSliderAttachment,
+        transientSliderAttachment,
+        sensSliderAttachment,
+        kneeSliderAttachment,
+        driveSliderAttachment,
+        depthSliderAttachment,
+        ceilingSliderAttachment;
+
+    CustomVerticalSlider
+        clipSlider,
+        ySlider;
+
+    CustomHorizontalSlider
+        xSlider;
+
+    // slider attachments
+    Attachment
+        clipSliderAttachment,
+        ySliderAttachment,
+        xSliderAttachment;
 
     std::vector<juce::Component *> getComps();
 

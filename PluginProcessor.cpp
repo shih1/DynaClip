@@ -558,9 +558,10 @@ bool DynaClipAudioProcessor::hasEditor() const
 
 juce::AudioProcessorEditor *DynaClipAudioProcessor::createEditor()
 {
+    // return new juce::GenericAudioProcessorEditor(*this);
     // File sourceDir = File(GAINPLUGIN_SOURCE_DIR);
     // File bundle = sourceDir.getChildFile("jsui/build/js/main.js");
-    File bundle = File("~/Software/DynaClip/jsui/build/js/main.js");
+    // File bundle = File("~/Software/DynaClip/jsui/build/js/main.js");
 
     auto *editor = new DynaClipAudioProcessorEditor(*this);
 

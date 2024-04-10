@@ -11,14 +11,32 @@
 
 //==============================================================================
 
-DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcessor &p) : AudioProcessorEditor(&p), audioProcessor(p)
+DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcessor &p)
+    : AudioProcessorEditor(&p),
+      audioProcessor(p),
+      timeSliderAttachment(p.apvts, "time", timeSlider),
+      transientSliderAttachment(p.apvts, "transient", transientSlider),
+      sensSliderAttachment(p.apvts, "sensitivity", sensSlider),
+      kneeSliderAttachment(p.apvts, "knee", kneeSlider),
+      driveSliderAttachment(p.apvts, "inputGain", driveSlider),
+      depthSliderAttachment(p.apvts, "depth", depthSlider),
+      ceilingSliderAttachment(p.apvts, "outputGain", ceilingSlider),
+      clipSliderAttachment(p.apvts, "clip", clipSlider),
+      xSliderAttachment(p.apvts, "x", xSlider),
+      ySliderAttachment(p.apvts, "y", ySlider)
 {
 
     for (auto *comp : getComps())
     {
         addAndMakeVisible(comp);
     }
-    setSize(600, 600);
+    int width = 600;
+    int height = 600;
+    int resizeLimitFactor = 3;
+    setResizable(true, true);
+    setResizeLimits(width, height, width * resizeLimitFactor, height * resizeLimitFactor);
+    getConstrainer()->setFixedAspectRatio(float(width) / float(height));
+    setSize(width, height);
 }
 
 DynaClipAudioProcessorEditor::~DynaClipAudioProcessorEditor()
@@ -39,14 +57,57 @@ void DynaClipAudioProcessorEditor::resized()
 
     auto bounds = getLocalBounds();
 
-    auto topArea = bounds.removeFromTop(bounds.getHeight() * 0.10);
-    auto timeSliderArea = bounds.removeFromTop(bounds.getHeight() * 0.10);
-    auto transientSliderArea = bounds.removeFromTop(bounds.getHeight() * 0.10);
-    auto kneeSliderArea = bounds.removeFromTop(bounds.getHeight() * 0.10);
+    auto topArea = bounds.removeFromTop(bounds.getHeight() * 0.70);
+    // remove 50 % off the top
+    // configure top area****==============****==============
+
+    auto logoArea = topArea.removeFromTop(topArea.getHeight() * 0.15);
+
+    auto displayArea = topArea.removeFromTop(topArea.getHeight() * 0.8);
+    auto displayBottomArea = displayArea.removeFromBottom(displayArea.getHeight() * 0.10);
+
+    //  configure display area
+    auto ySliderArea = displayArea.removeFromLeft(topArea.getWidth() * 0.10);
+    auto clipSliderArea = displayArea.removeFromRight(topArea.getWidth() * 0.10);
+
+    auto waveshaperDisplayArea = displayArea;
+
+    // confiure bottom area
+
+    auto throwawayArea = displayBottomArea.removeFromLeft(topArea.getWidth() * 0.10);
+    throwawayArea = displayBottomArea.removeFromRight(topArea.getWidth() * 0.10);
+
+    auto xSliderArea = displayBottomArea;
+
+    // set the areas
+    ySlider.setBounds(ySliderArea);
+    clipSlider.setBounds(clipSliderArea);
+    xSlider.setBounds(xSliderArea);
+
+    // configure bottom area****==============****==============
+    auto row1 = bounds.removeFromTop(bounds.getHeight() * 0.33);
+    auto row2 = bounds.removeFromTop(bounds.getHeight() * 0.5);
+    auto row3 = bounds;
+
+    // set row 1
+    auto timeSliderArea = row1.removeFromLeft(row1.getWidth() * 0.25);
+    auto transientSliderArea = row1.removeFromLeft(row1.getWidth() * 0.33);
+    auto sensSliderArea = row1.removeFromLeft(row1.getWidth() * 0.50);
+    auto kneeSliderArea = row1;
+
     timeSlider.setBounds(timeSliderArea);
-    transientSlider.setBounds(timeSliderArea);
+    transientSlider.setBounds(transientSliderArea);
+    sensSlider.setBounds(sensSliderArea);
     kneeSlider.setBounds(kneeSliderArea);
 
+    // set row 2
+    auto driveSliderArea = row2.removeFromLeft(row2.getWidth() * 0.33);
+    auto depthSliderArea = row2.removeFromLeft(row2.getWidth() * 0.53);
+    auto ceilingSliderArea = row2;
+
+    driveSlider.setBounds(driveSliderArea);
+    depthSlider.setBounds(depthSliderArea);
+    ceilingSlider.setBounds(ceilingSliderArea);
     // presetPanel.setBounds(presetPanelArea);
 }
 
@@ -57,5 +118,11 @@ std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
         &timeSlider,
         &transientSlider,
         &sensSlider,
-        &kneeSlider};
+        &kneeSlider,
+        &driveSlider,
+        &depthSlider,
+        &ceilingSlider,
+        &xSlider,
+        &ySlider,
+        &clipSlider};
 }
