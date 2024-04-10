@@ -306,7 +306,6 @@ DynaClipAudioProcessor::DynaClipAudioProcessor()
 
 DynaClipAudioProcessor::~DynaClipAudioProcessor()
 {
-    stopTimer();
 }
 
 //==============================================================================
@@ -459,7 +458,7 @@ void DynaClipAudioProcessor::process(dsp::AudioBlock<float> &blockToProcess, con
             float inputGainValue = dryValue * juce::Decibels::decibelsToGain(chainSettings.inputGain);
 
             // filtered signal
-            filteredSmoothTransient = filter.processSample(inputGainValue);
+            float filteredSmoothTransient = filter.processSample(inputGainValue);
 
             float absValueRaw = std::abs(inputGainValue);
 
@@ -493,10 +492,6 @@ void DynaClipAudioProcessor::process(dsp::AudioBlock<float> &blockToProcess, con
             float dryWetValue = dryValue * (1.0f - chainSettings.depth) + wetValue * chainSettings.depth;
 
             channelData[i] = dryWetValue;
-
-            // set atomic variables to send to display
-            rawValue = absValueRaw;
-            smoothValue = absValueFiltered;
         }
     }
 }
@@ -567,18 +562,15 @@ juce::AudioProcessorEditor *DynaClipAudioProcessor::createEditor()
     // File bundle = sourceDir.getChildFile("jsui/build/js/main.js");
     File bundle = File("~/Software/DynaClip/jsui/build/js/main.js");
 
-    auto *editor = new reactjuce::GenericEditor(*this, bundle);
+    auto *editor = new DynaClipAudioProcessorEditor(*this);
 
-    int width = 600;
-    int height = 600;
-    int resizeLimitFactor = 3;
-    editor->setResizable(true, true);
-    editor->setResizeLimits(width, height, width * resizeLimitFactor, height * resizeLimitFactor);
-    editor->getConstrainer()->setFixedAspectRatio(float(width) / float(height));
-    editor->setSize(width, height);
-
-    // Start timer to dispatch gainPeakValues event to update Meter values
-    startTimer(100);
+    // int width = 600;
+    // int height = 600;
+    // int resizeLimitFactor = 3;
+    // editor->setResizable(true, true);
+    // editor->setResizeLimits(width, height, width * resizeLimitFactor, height * resizeLimitFactor);
+    // editor->getConstrainer()->setFixedAspectRatio(float(width) / float(height));
+    // editor->setSize(width, height);
 
     return editor;
 }
@@ -622,25 +614,6 @@ ChainSettings getChainSettings(juce::AudioProcessorValueTreeState &apvts)
     settings.oversample = apvts.getRawParameterValue("oversample")->load();
 
     return settings;
-}
-
-void DynaClipAudioProcessor::timerCallback()
-{
-
-    if (auto *editor = dynamic_cast<reactjuce::GenericEditor *>(getActiveEditor()))
-    {
-        // Dispatch gainPeakValues event used by Meter React component
-        // rawValue = 0.5;
-        // smoothValue = 0.75;
-        editor->getReactAppRoot().dispatchEvent(
-            "transferFunctionCoordinates",
-            static_cast<float>(getTransferFunction().b.x),
-            static_cast<float>(getTransferFunction().b.y),
-            static_cast<float>(getTransferFunction().c.x),
-            static_cast<float>(getTransferFunction().c.y),
-            static_cast<float>(filteredSmoothTransient),
-            static_cast<float>(smoothValue));
-    }
 }
 
 //==============================================================================

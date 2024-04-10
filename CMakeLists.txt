@@ -12,46 +12,6 @@ add_subdirectory(ext/juce)                    # If you've put JUCE in a subdirec
 
 # add_compile_definitions(DEBUG=1)
 
-# Change this option to set the JS Interpreter/Engine you wish to run React-JUCE against.
-#set(REACTJUCE_JS_LIBRARY DUKTAPE CACHE STRING "HERMES")
-# set(REACTJUCE_JS_LIBRARY "HERMES" CACHE STRING "The JS Engine to use: either HERMES or DUKTAPE")
-set(REACTJUCE_JS_LIBRARY "HERMES" CACHE STRING "The JS Engine to use: either HERMES or DUKTAPE")
-
-
-juce_add_module(react_juce)
-
-if (REACTJUCE_JS_LIBRARY STREQUAL "HERMES")
-    add_subdirectory(react_juce/hermes)
-
-    target_compile_definitions(
-        react_juce
-        INTERFACE
-        REACTJUCE_USE_HERMES=1
-    )
-
-    #TODO: We should be able to remove this include bloc once the following PR is merged
-    #      over at hermes upstream: https://github.com/facebook/hermes/pull/454
-    target_include_directories(
-        react_juce
-        INTERFACE
-        react_juce/hermes/API/
-        react_juce/hermes/public/
-    )
-
-    target_link_libraries(
-        react_juce
-        INTERFACE
-        hermesapi
-    )
-elseif (REACTJUCE_JS_LIBRARY STREQUAL "QUICKJS")
-    #TODO: Add QuickJS cmake settings/includes here.
-elseif (REACTJUCE_JS_LIBRARY STREQUAL "DUKTAPE")
-    target_compile_definitions(
-        react_juce
-        INTERFACE
-        REACTJUCE_USE_DUKTAPE=1
-    )
-endif()
 
 juce_add_plugin(${PROJECT_NAME}
     # VERSION ...                               # Set this if the plugin version is different to the project version
@@ -91,7 +51,6 @@ target_sources(DynaClipv1
 )
 
 
-target_include_directories(DynaClipv1 PRIVATE react_juce)
 
 # `target_compile_definitions` adds some preprocessor definitions to our target. In a Projucer
 # project, these might be passed in the 'Preprocessor Definitions' field. JUCE modules also make use
@@ -127,7 +86,6 @@ target_link_libraries(DynaClipv1
         # AudioPluginData           # If we'd created a binary data target, we'd link to it here
         juce::juce_audio_utils
         juce::juce_dsp
-        react_juce
     PUBLIC
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags

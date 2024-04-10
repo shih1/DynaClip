@@ -103,7 +103,7 @@ struct TransferFunction
 
 ChainSettings getChainSettings(juce::AudioProcessorValueTreeState &apvts);
 
-class DynaClipAudioProcessor : public juce::AudioProcessor, private Timer
+class DynaClipAudioProcessor : public juce::AudioProcessor
 {
 public:
     //==============================================================================
@@ -157,7 +157,6 @@ public:
     }
 
     juce::AudioProcessorValueTreeState apvts;
-    void timerCallback() override;
 
     void process(dsp::AudioBlock<float> &blockToProcess, const ChainSettings &chainSettings);
     void processBlockBypassed(AudioBuffer<float> &buffer, MidiBuffer &);
@@ -180,9 +179,7 @@ private:
     float radius = 0.f;
     float time = 0.0f;
     float sampleRateInternal = 0;
-    std::atomic<float> rawValue;
-    std::atomic<float> smoothValue;
-    std::atomic<float> filteredSmoothTransient = 0;
+
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(DynaClipAudioProcessor)
 };

@@ -109,31 +109,15 @@ private:
     // access the processor object that created it.
     DynaClipAudioProcessor &audioProcessor;
 
-    //    OtherLookAndFeel otherLookAndFeel;
-
-    juce::Label dryWetLabel;
-    juce::Label timeLabel;
-    juce::Label kneeLabel;
-    juce::Label inputGainLabel;
-    juce::Label outputGainLabel;
-
-    juce::Label xLabel;
-    juce::Label yLabel;
-    //       juce::Label kneeLabel;
-
-    juce::Label titleLabel;
-    juce::Label makeupGainLabel;
-    juce::Label oversampleLabel;
-
     using APVTS = juce::AudioProcessorValueTreeState;
     using Attachment = APVTS::SliderAttachment;
     using ButtonAttachment = APVTS::ButtonAttachment;
 
-    Gui::PresetPanel presetPanel;
+    // Gui::PresetPanel presetPanel;
+
+    CustomRotarySlider timeSlider, transientSlider, sensSlider, kneeSlider;
 
     std::vector<juce::Component *> getComps();
-
-    reactjuce::ReactApplicationRoot appRoot;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(DynaClipAudioProcessorEditor)
 };
