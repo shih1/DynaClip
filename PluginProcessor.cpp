@@ -578,7 +578,7 @@ juce::AudioProcessorEditor *DynaClipAudioProcessor::createEditor()
     editor->setSize(width, height);
 
     // Start timer to dispatch gainPeakValues event to update Meter values
-    startTimer(50);
+    startTimer(100);
 
     return editor;
 }
