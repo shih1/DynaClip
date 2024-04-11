@@ -12,6 +12,8 @@ add_subdirectory(ext/juce)                    # If you've put JUCE in a subdirec
 
 # add_compile_definitions(DEBUG=1)
 
+juce_add_binary_data(font SOURCES rainyhearts.ttf)
+
 
 juce_add_plugin(${PROJECT_NAME}
     # VERSION ...                               # Set this if the plugin version is different to the project version
@@ -86,6 +88,7 @@ target_link_libraries(DynaClipv1
         # AudioPluginData           # If we'd created a binary data target, we'd link to it here
         juce::juce_audio_utils
         juce::juce_dsp
+        font
     PUBLIC
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags

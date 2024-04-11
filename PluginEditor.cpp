@@ -24,14 +24,17 @@ DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcesso
       clipSliderAttachment(p.apvts, "clip", clipSlider),
       xSliderAttachment(p.apvts, "x", xSlider),
       ySliderAttachment(p.apvts, "y", ySlider)
+
 {
+
+    setLookAndFeel(&otherLookAndFeel);
 
     for (auto *comp : getComps())
     {
         addAndMakeVisible(comp);
     }
-    int width = 600;
-    int height = 600;
+    int width = 300;
+    int height = 500;
     int resizeLimitFactor = 3;
     setResizable(true, true);
     setResizeLimits(width, height, width * resizeLimitFactor, height * resizeLimitFactor);
@@ -49,7 +52,7 @@ void DynaClipAudioProcessorEditor::paint(juce::Graphics &g)
     using namespace juce;
 
     // (Our component is opaque, so we must completely fill the background with a solid colour)
-    g.fillAll(Colours::grey);
+    g.fillAll(Colours::black);
 }
 
 void DynaClipAudioProcessorEditor::resized()
@@ -57,7 +60,7 @@ void DynaClipAudioProcessorEditor::resized()
 
     auto bounds = getLocalBounds();
 
-    auto topArea = bounds.removeFromTop(bounds.getHeight() * 0.70);
+    auto topArea = bounds.removeFromTop(bounds.getHeight() * 0.50);
     // remove 50 % off the top
     // configure top area****==============****==============
 
