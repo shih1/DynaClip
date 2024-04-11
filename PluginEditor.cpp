@@ -29,6 +29,9 @@ DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcesso
 
     setLookAndFeel(&otherLookAndFeel);
 
+    nameLabel.setText("pixel clip", juce::dontSendNotification);
+    nameLabel.setJustificationType(juce::Justification::centred);
+
     for (auto *comp : getComps())
     {
         addAndMakeVisible(comp);
@@ -65,6 +68,7 @@ void DynaClipAudioProcessorEditor::resized()
     // configure top area****==============****==============
 
     auto logoArea = topArea.removeFromTop(topArea.getHeight() * 0.15);
+    nameLabel.setBounds(logoArea);
 
     auto displayArea = topArea.removeFromTop(topArea.getHeight() * 0.8);
     auto displayBottomArea = displayArea.removeFromBottom(displayArea.getHeight() * 0.10);
@@ -127,5 +131,6 @@ std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
         &ceilingSlider,
         &xSlider,
         &ySlider,
-        &clipSlider};
+        &clipSlider,
+        &nameLabel};
 }

@@ -36,9 +36,10 @@ public:
     }
     Font getLabelFont(juce::Label &label)
     {
-        if (dynamic_cast<juce::Slider *>(label.getParentComponent()))
-            return customFont;
-        return LookAndFeel_V4::getLabelFont(label);
+        return customFont;
+
+        // if (dynamic_cast<juce::Slider *>(label.getParentComponent()))
+        // return LookAndFeel_V4::getLabelFont(label);
     }
     Label *createSliderTextBox(Slider &slider) override
     {
@@ -193,6 +194,8 @@ private:
     using APVTS = juce::AudioProcessorValueTreeState;
     using Attachment = APVTS::SliderAttachment;
     using ButtonAttachment = APVTS::ButtonAttachment;
+
+    juce::Label nameLabel;
 
     // Gui::PresetPanel presetPanel;
     OtherLookAndFeel otherLookAndFeel;
