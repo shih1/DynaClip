@@ -2,11 +2,12 @@
 #pragma once
 
 #include <JuceHeader.h>
-
+#include "TransferFunction.h"
+#include "PluginProcessor.h"
 struct DisplayComponent : juce::Component,
                           juce::Timer
 {
-    DisplayComponent(DynaClipAudioProcessor &);
+    DisplayComponent(DynaClipAudioProcessor *p);
     ~DisplayComponent();
 
     void timerCallback() override;
@@ -16,13 +17,13 @@ struct DisplayComponent : juce::Component,
 
 private:
     //
-    //    Point a;
-    //    Point b;
-    //    Point c;
-    //    float radius;
-    //
-    //    TransferFunction transferFunction;
+    // TransferCoordinate a;
+    // TransferCoordinate b;
+    // TransferCoordinate c;
+    // float radius;
 
-    DynaClipAudioProcessor &audioProcessor;
+    // TransferFunction transferFunction;
+
+    DynaClipAudioProcessor *audioProcessor;
     //    juce::Atomic<bool> parametersChanged{false};
 };

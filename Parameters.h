@@ -20,7 +20,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     // this is really the Y of point C
 
     layout.add(std::make_unique<juce::AudioParameterFloat>(
-        "attackTime", "attackTime", juce::NormalisableRange<float>(0.0f, 3000.0f, 1.0f, 1.f), 200.0f,
+        "attackTime", "attackTime", juce::NormalisableRange<float>(0.0f, 10000.0f, 1.0f, 1.f), 200.0f,
         String(),
         AudioProcessorParameter::genericParameter,
         [](float value, int /* maxLength */)
@@ -31,7 +31,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
         nullptr));
 
     layout.add(std::make_unique<juce::AudioParameterFloat>(
-        "releaseTime", "releaseTime", juce::NormalisableRange<float>(0.0f, 3000.0f, 1.0f, 1.f), 200.0f,
+        "releaseTime", "releaseTime", juce::NormalisableRange<float>(0.0f, 10000.0f, 1.0f, 1.f), 200.0f,
         String(),
         AudioProcessorParameter::genericParameter,
         [](float value, int /* maxLength */)
@@ -78,7 +78,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     layout.add(std::make_unique<juce::AudioParameterFloat>("clip", "clip", juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f, 1.f), 1.0f));
 
     layout.add(std::make_unique<juce::AudioParameterFloat>(
-        "transient", "transient", juce::NormalisableRange<float>(0.0f, 10.0f, 0.00f, 1.f), 0.0f,
+        "transient", "transient", juce::NormalisableRange<float>(0.0f, 10.0f, 0.00f, 1.f), 1.0f,
         String(),
         AudioProcessorParameter::genericParameter,
         [](float value, int /* maxLength */)
@@ -88,7 +88,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
         nullptr));
 
     layout.add(std::make_unique<juce::AudioParameterFloat>(
-        "sensitivity", "sensitivity", juce::NormalisableRange<float>(0.0f, 22050.0f, 0.00f, 1.f), 1.0f,
+        "sensitivity", "sensitivity", juce::NormalisableRange<float>(0.0f, 22050.0f, 0.00f, 1.f), 5000.0f,
         String(),
         AudioProcessorParameter::genericParameter,
         [](float value, int /* maxLength */)

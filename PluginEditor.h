@@ -13,6 +13,7 @@
 #include "PresetPanel.h"
 #include <BinaryData.h>
 #include "DynaClipLookAndFeel.h"
+#include "Display.h"
 //==============================================================================
 
 class DynaClipAudioProcessorEditor : public juce::AudioProcessorEditor
@@ -29,6 +30,7 @@ private:
     // This reference is provided as a quick way for your editor to
     // access the processor object that created it.
     DynaClipAudioProcessor &audioProcessor;
+    DisplayComponent display;
 
     using APVTS = juce::AudioProcessorValueTreeState;
     using Attachment = APVTS::SliderAttachment;

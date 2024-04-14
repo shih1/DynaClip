@@ -51,6 +51,7 @@ target_sources(DynaClipv1
         PluginProcessor.cpp
         PresetManager.cpp
         TransferFunction.cpp
+        Display.cpp
 )
 
 

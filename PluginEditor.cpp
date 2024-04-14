@@ -13,9 +13,10 @@
 
 DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcessor &p)
     : AudioProcessorEditor(&p),
+      display(&p),
       audioProcessor(p),
-      attackTimeSliderAttachment(p.apvts, "time", attackTimeSlider),
-      releaseTimeSliderAttachment(p.apvts, "time", releaseTimeSlider),
+      attackTimeSliderAttachment(p.apvts, "attackTime", attackTimeSlider),
+      releaseTimeSliderAttachment(p.apvts, "releaseTime", releaseTimeSlider),
       transientSliderAttachment(p.apvts, "transient", transientSlider),
       sensSliderAttachment(p.apvts, "sensitivity", sensSlider),
       kneeSliderAttachment(p.apvts, "knee", kneeSlider),
@@ -73,13 +74,12 @@ void DynaClipAudioProcessorEditor::resized()
 
     auto displayArea = topArea.removeFromTop(topArea.getHeight() * 0.8);
     auto displayBottomArea = displayArea.removeFromBottom(displayArea.getHeight() * 0.10);
-
     //  configure display area
     auto ySliderArea = displayArea.removeFromLeft(topArea.getWidth() * 0.10);
     auto clipSliderArea = displayArea.removeFromRight(topArea.getWidth() * 0.10);
 
     auto waveshaperDisplayArea = displayArea;
-
+    display.setBounds(waveshaperDisplayArea);
     // confiure bottom area
 
     auto throwawayArea = displayBottomArea.removeFromLeft(topArea.getWidth() * 0.10);
@@ -125,6 +125,7 @@ std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
 {
 
     return {
+        &display,
         &attackTimeSlider,
         &releaseTimeSlider,
         &transientSlider,
