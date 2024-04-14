@@ -311,3 +311,29 @@ void ResponseCurveComponent::paint(juce::Graphics &g)
 //     sliderX = sliderBounds.getX();
 //     sliderY = sliderBounds.getY();
 //     outputGainLabel.setBounds (sliderX-10,  sliderY, outputGainSlider.getTextBoxWidth(),  outputGainSlider.getTextBoxHeight());
+
+// From PluginEditor.h
+
+struct ResponseCurveComponent : juce::Component,
+                                juce::Timer
+{
+    ResponseCurveComponent(DynaClipAudioProcessor &);
+    ~ResponseCurveComponent();
+
+    void timerCallback() override;
+    void paint(juce::Graphics &g) override;
+
+    //    void mouseDown(const juce::MouseEvent& event) override;
+
+private:
+    //
+    //    Point a;
+    //    Point b;
+    //    Point c;
+    //    float radius;
+    //
+    //    TransferFunction transferFunction;
+
+    DynaClipAudioProcessor &audioProcessor;
+    //    juce::Atomic<bool> parametersChanged{false};
+};
