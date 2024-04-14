@@ -10,96 +10,8 @@
 
 #include <JuceHeader.h>
 #include "PresetPanel.h"
-
+#include "TransferFunction.h"
 //==============================================================================
-
-namespace yo
-{
-    struct Point
-    {
-        float x;
-        float y;
-
-        // Default constructor
-        Point() : x(0), y(0) {}
-
-        // Constructor with coordinates
-        Point(float x, float y) : x(x), y(y) {}
-    };
-
-}
-struct Vector
-{
-
-    Vector(yo::Point origin, yo::Point dest)
-    {
-        x = dest.x - origin.x;
-        y = dest.y - origin.y;
-    }
-
-    float x;
-    float y;
-
-    void scale(float amount)
-    {
-        x *= amount;
-        y *= amount;
-    }
-    float magnitude()
-    {
-        return sqrt(x * x + y * y);
-    }
-    void normalize()
-    {
-        float mag = sqrt(x * x + y * y);
-        x = x / mag;
-        y = y / mag;
-    }
-    void rotate(float degRadians)
-    {
-        float x_tmp = x;
-        float y_tmp = y;
-        x = x_tmp * cos(degRadians) - y_tmp * sin(degRadians);
-        y = x_tmp * sin(degRadians) + y_tmp * cos(degRadians);
-    }
-};
-
-inline std::ostream &operator<<(std::ostream &os, const Vector &vector)
-{
-    return os << "Vector X: " << vector.x << std::endl
-              << "Vector Y: " << vector.y << std::endl;
-    ;
-}
-struct ChainSettings
-{
-    float depth{0};
-    float time{0}; // Ramp time for JUCE smoothed value, used in PrepareToPlay
-    float knee{0};
-    float inputGain{0};
-    float outputGain{0};
-    float x{0};
-    float y{0};
-    float clip{0};
-    float transient{0};
-    float sensitivity{0};
-    bool makeupGain = true;
-    bool oversample = true;
-    bool sidechain = false;
-};
-
-struct TransferFunction
-{
-    yo::Point a{0, 0};
-    yo::Point b{0.5f, 0.5f};
-    yo::Point c{1.f, 0.5f};
-    float radius;
-    void update(const ChainSettings &chainSettings, const float &smoothedSignal);
-
-    float addSmoothing(const ChainSettings &chainSettings, const float &channelData);
-    float transferSimple(const ChainSettings &chainSettings, const float &channelData);
-
-    float transfer(const float &channelData);
-};
 
 ChainSettings getChainSettings(juce::AudioProcessorValueTreeState &apvts);
 
@@ -168,6 +80,7 @@ private:
     dsp::DelayLine<float, dsp::DelayLineInterpolationTypes::Lagrange3rd> delayLine{100};
 
     juce::dsp::Oversampling<float> oversamplingModule;
+    juce::dsp::Gain<float> gainModule;
 
     juce::SmoothedValue<float> mySmoothedValue{0.0f};
 
