@@ -4,7 +4,6 @@ DisplayComponent::DisplayComponent(DynaClipAudioProcessor *p) : audioProcessor(p
 {
 
     //    setInterceptsMouseClicks(true, true);
-    std::cout << "creating" << std::endl;
     startTimerHz(120);
 }
 
