@@ -39,7 +39,8 @@ private:
     // Gui::PresetPanel presetPanel;
     OtherLookAndFeel otherLookAndFeel;
     CustomRotarySlider
-        timeSlider,
+        attackTimeSlider,
+        releaseTimeSlider,
         transientSlider,
         sensSlider,
         kneeSlider,
@@ -48,7 +49,8 @@ private:
         ceilingSlider;
 
     Attachment
-        timeSliderAttachment,
+        attackTimeSliderAttachment,
+        releaseTimeSliderAttachment,
         transientSliderAttachment,
         sensSliderAttachment,
         kneeSliderAttachment,

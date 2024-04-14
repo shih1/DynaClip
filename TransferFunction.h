@@ -3,6 +3,29 @@
 #include <iostream>
 #include "ChainSettings.h"
 
+struct TransferFunctionUpdate
+{
+    static const TransferFunctionUpdate createFromChainSettings(const ChainSettings &chainSettings)
+    {
+        TransferFunctionUpdate update;
+
+        // Initialize the TransferFunctionUpdate members from ChainSettings
+        update.clip = chainSettings.clip;
+        update.x = chainSettings.x;
+        update.y = chainSettings.y;
+        update.transient = chainSettings.transient;
+        update.knee = chainSettings.knee;
+
+        return update;
+    }
+
+    float clip{0};
+    float x{0};
+    float y{0};
+    float transient{0};
+    float knee{0};
+};
+
 struct TransferCoordinate
 {
     float x;
@@ -64,7 +87,7 @@ struct TransferFunction
     TransferCoordinate c{1.f, 0.5f};
 
     float radius;
-    void update(const ChainSettings &chainSettings, const float &smoothedSignal);
+    void update(const TransferFunctionUpdate &chainSettings, const float &smoothedSignal);
 
     float addSmoothing(const ChainSettings &chainSettings, const float &channelData);
     float transferSimple(const ChainSettings &chainSettings, const float &channelData);

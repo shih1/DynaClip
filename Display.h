@@ -6,8 +6,8 @@
 struct DisplayComponent : juce::Component,
                           juce::Timer
 {
-    ResponseCurveComponent(DynaClipAudioProcessor &);
-    ~ResponseCurveComponent();
+    DisplayComponent(DynaClipAudioProcessor &);
+    ~DisplayComponent();
 
     void timerCallback() override;
     void paint(juce::Graphics &g) override;

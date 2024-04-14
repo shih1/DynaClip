@@ -14,7 +14,8 @@
 DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcessor &p)
     : AudioProcessorEditor(&p),
       audioProcessor(p),
-      timeSliderAttachment(p.apvts, "time", timeSlider),
+      attackTimeSliderAttachment(p.apvts, "time", attackTimeSlider),
+      releaseTimeSliderAttachment(p.apvts, "time", releaseTimeSlider),
       transientSliderAttachment(p.apvts, "transient", transientSlider),
       sensSliderAttachment(p.apvts, "sensitivity", sensSlider),
       kneeSliderAttachment(p.apvts, "knee", kneeSlider),
@@ -97,12 +98,14 @@ void DynaClipAudioProcessorEditor::resized()
     auto row3 = bounds;
 
     // set row 1
-    auto timeSliderArea = row1.removeFromLeft(row1.getWidth() * 0.25);
+    auto attackTimeSliderArea = row1.removeFromLeft(row1.getWidth() * 0.20);
+    auto releaseTimeSliderArea = row1.removeFromLeft(row1.getWidth() * 0.25);
     auto transientSliderArea = row1.removeFromLeft(row1.getWidth() * 0.33);
     auto sensSliderArea = row1.removeFromLeft(row1.getWidth() * 0.50);
     auto kneeSliderArea = row1;
 
-    timeSlider.setBounds(timeSliderArea);
+    attackTimeSlider.setBounds(attackTimeSliderArea);
+    releaseTimeSlider.setBounds(releaseTimeSliderArea);
     transientSlider.setBounds(transientSliderArea);
     sensSlider.setBounds(sensSliderArea);
     kneeSlider.setBounds(kneeSliderArea);
@@ -122,7 +125,8 @@ std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
 {
 
     return {
-        &timeSlider,
+        &attackTimeSlider,
+        &releaseTimeSlider,
         &transientSlider,
         &sensSlider,
         &kneeSlider,

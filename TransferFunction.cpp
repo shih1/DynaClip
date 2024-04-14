@@ -149,7 +149,7 @@ float TransferFunction::transferSimple(const ChainSettings &chainSettings, const
     }
 }
 
-void TransferFunction::update(const ChainSettings &chainSettings, const float &smoothedSignal)
+void TransferFunction::update(const TransferFunctionUpdate &chainSettings, const float &smoothedSignal)
 {
 
     //    c.y = chainSettings.depth;

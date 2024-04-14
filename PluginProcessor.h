@@ -86,7 +86,7 @@ private:
     juce::dsp::DryWetMixer<float> mixer;
 
     juce::SmoothedValue<float> mySmoothedValue{0.0f};
-
+    juce::dsp::BallisticsFilter<float> ballisticsFilter;
     std::unique_ptr<Service::PresetManager> presetManager;
 
     //    float inputGain = 0.f;

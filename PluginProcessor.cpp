@@ -98,7 +98,7 @@ void DynaClipAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBloc
     sampleRateInternal = sampleRate;
     auto chainSettings = getChainSettings(apvts);
 
-    mySmoothedValue.reset(sampleRate, chainSettings.time / 1000.f);
+    mySmoothedValue.reset(sampleRate, chainSettings.attackTime / 1000.f);
     mySmoothedValue.setCurrentAndTargetValue(0.0f);
     mySmoothedValue.setTargetValue(0.0f);
 
@@ -126,6 +126,11 @@ void DynaClipAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBloc
     mixer.setMixingRule(dsp::DryWetMixingRule::linear);
     mixer.setWetLatency(oversamplingModule.getLatencyInSamples());
     mixer.prepare(spec);
+
+    ballisticsFilter.setAttackTime(0);
+    ballisticsFilter.setReleaseTime(0);
+    ballisticsFilter.setLevelCalculationType(dsp::BallisticsFilterLevelCalculationType::peak);
+    ballisticsFilter.prepare(spec);
 }
 
 void DynaClipAudioProcessor::processBlockBypassed(AudioBuffer<float> &buffer, MidiBuffer &midiMessages)
@@ -190,6 +195,7 @@ void DynaClipAudioProcessor::process(dsp::AudioBlock<float> &blockToProcess, con
         for (int i = 0; i < blockToProcess.getNumSamples(); ++i)
         {
             float dryValue = channelData[i];
+            float ballisticValue = ballisticsFilter.processSample(channel, dryValue);
 
             // filtered signal
             float filteredSmoothTransient = filter.processSample(dryValue);
@@ -198,11 +204,12 @@ void DynaClipAudioProcessor::process(dsp::AudioBlock<float> &blockToProcess, con
 
             float absValueFiltered = std::abs(filteredSmoothTransient);
 
-            mySmoothedValue.setTargetValue(absValueFiltered);
-            float absDrivenSmoothedValue = mySmoothedValue.getNextValue();
+            // mySmoothedValue.setTargetValue(absValueFiltered);
+            // = mySmoothedValue.getNextValue();
 
             // update transfer function
-            transferFunction.update(chainSettings, absDrivenSmoothedValue);
+            TransferFunctionUpdate update = TransferFunctionUpdate::createFromChainSettings(chainSettings);
+            transferFunction.update(update, ballisticValue);
 
             float wetValue = transferFunction.transfer(absValueRaw);
 
@@ -266,12 +273,15 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
 
     juce::dsp::AudioBlock<float> ovBlock = oversamplingModule.processSamplesUp(block);
 
-    if (time != chainSettings.time)
+    if (time != chainSettings.attackTime)
     {
-        time = chainSettings.time;
+        time = chainSettings.attackTime;
 
-        mySmoothedValue.reset(sampleRateInternal, chainSettings.time / 1000.f);
+        mySmoothedValue.reset(sampleRateInternal, chainSettings.attackTime / 1000.f);
     }
+
+    ballisticsFilter.setAttackTime(chainSettings.attackTime);
+    ballisticsFilter.setReleaseTime(chainSettings.releaseTime);
 
     // process
     if (chainSettings.oversample)
@@ -349,7 +359,8 @@ ChainSettings getChainSettings(juce::AudioProcessorValueTreeState &apvts)
     ChainSettings settings;
 
     settings.depth = apvts.getRawParameterValue("depth")->load();
-    settings.time = apvts.getRawParameterValue("time")->load();
+    settings.attackTime = apvts.getRawParameterValue("attackTime")->load();
+    settings.releaseTime = apvts.getRawParameterValue("releaseTime")->load();
     settings.inputGain = apvts.getRawParameterValue("inputGain")->load();
     settings.outputGain = apvts.getRawParameterValue("outputGain")->load();
     settings.x = apvts.getRawParameterValue("x")->load();
