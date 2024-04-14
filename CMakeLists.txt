@@ -50,6 +50,7 @@ target_sources(DynaClipv1
         PluginEditor.cpp
         PluginProcessor.cpp
         PresetManager.cpp
+        TransferFunction.cpp
 )
 
 
