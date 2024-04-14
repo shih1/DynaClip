@@ -191,12 +191,10 @@ void DynaClipAudioProcessor::process(dsp::AudioBlock<float> &blockToProcess, con
         {
             float dryValue = channelData[i];
 
-            float inputGainValue = dryValue * juce::Decibels::decibelsToGain(chainSettings.inputGain);
-
             // filtered signal
-            float filteredSmoothTransient = filter.processSample(inputGainValue);
+            float filteredSmoothTransient = filter.processSample(dryValue);
 
-            float absValueRaw = std::abs(inputGainValue);
+            float absValueRaw = std::abs(dryValue);
 
             float absValueFiltered = std::abs(filteredSmoothTransient);
 
