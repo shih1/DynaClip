@@ -110,7 +110,7 @@ struct CustomRotarySlider : juce::Slider
 struct CustomVerticalSlider : juce::Slider
 {
     CustomVerticalSlider() : juce::Slider(
-                                 juce::Slider::SliderStyle::LinearVertical,
+                                 juce::Slider::SliderStyle::LinearBarVertical,
                                  juce::Slider::TextEntryBoxPosition::TextBoxBelow)
     {
     }
@@ -119,7 +119,7 @@ struct CustomVerticalSlider : juce::Slider
 struct CustomHorizontalSlider : juce::Slider
 {
     CustomHorizontalSlider() : juce::Slider(
-                                   juce::Slider::SliderStyle::LinearHorizontal,
+                                   juce::Slider::SliderStyle::LinearBar,
                                    juce::Slider::TextEntryBoxPosition::TextBoxBelow)
     {
     }
