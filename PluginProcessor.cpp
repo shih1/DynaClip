@@ -298,7 +298,8 @@ DynaClipAudioProcessor::DynaClipAudioProcessor()
                          .withInput("Input", juce::AudioChannelSet::stereo(), true)
                          .withOutput("Output", juce::AudioChannelSet::stereo(), true)),
       apvts(*this, nullptr, JucePlugin_Name, createParameterLayout()),
-      oversamplingModule(getTotalNumOutputChannels(), oversamplingFactor, juce::dsp::Oversampling<float>::FilterType::filterHalfBandPolyphaseIIR)
+      oversamplingModule(getTotalNumOutputChannels(), oversamplingFactor, juce::dsp::Oversampling<float>::FilterType::filterHalfBandPolyphaseIIR),
+      mixer(32)
 {
 
     // presetManager = std::make_unique<Service::PresetManager>(apvts);
@@ -395,6 +396,16 @@ void DynaClipAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBloc
 
     setLatencySamples(oversamplingModule.getLatencyInSamples());
     delayLine.setDelay(oversamplingModule.getLatencyInSamples());
+
+    inputGainModule.prepare(spec);
+    inputGainModule.setRampDurationSeconds(0.1); // seconds
+
+    outputGainModule.prepare(spec);
+    outputGainModule.setRampDurationSeconds(0.1); // seconds
+
+    mixer.setMixingRule(dsp::DryWetMixingRule::linear);
+    mixer.setWetLatency(oversamplingModule.getLatencyInSamples());
+    mixer.prepare(spec);
 }
 
 void DynaClipAudioProcessor::processBlockBypassed(AudioBuffer<float> &buffer, MidiBuffer &midiMessages)
@@ -404,6 +415,10 @@ void DynaClipAudioProcessor::processBlockBypassed(AudioBuffer<float> &buffer, Mi
     dsp::AudioBlock<float> block(buffer);
 
     delayLine.process(dsp::ProcessContextReplacing<float>(block));
+}
+
+void DynaClipAudioProcessor::prepareDsp(const dsp::ProcessSpec &spec)
+{
 }
 
 void DynaClipAudioProcessor::releaseResources()
@@ -440,6 +455,7 @@ bool DynaClipAudioProcessor::isBusesLayoutSupported(const BusesLayout &layouts) 
 
 void DynaClipAudioProcessor::process(dsp::AudioBlock<float> &blockToProcess, const ChainSettings &chainSettings)
 {
+
     if (chainSettings.oversample)
     {
         sampleRateInternal *= std::pow(2.0, oversamplingFactor);
@@ -486,12 +502,13 @@ void DynaClipAudioProcessor::process(dsp::AudioBlock<float> &blockToProcess, con
             }
 
             // apply output Gain
-            wetValue *= juce::Decibels::decibelsToGain(chainSettings.outputGain);
+
+            // wetValue *= ;
 
             // Dry Wet Calculation
-            float dryWetValue = dryValue * (1.0f - chainSettings.depth) + wetValue * chainSettings.depth;
+            // float dryWetValue = dryValue * (1.0f - chainSettings.depth) + wetValue * chainSettings.depth;
 
-            channelData[i] = dryWetValue;
+            channelData[i] = wetValue;
         }
     }
 }
@@ -523,6 +540,12 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
     // oversampling
     juce::dsp::AudioBlock<float> block(buffer);
 
+    // apply output Gain
+    inputGainModule.setGainDecibels(chainSettings.inputGain);
+    inputGainModule.process(dsp::ProcessContextReplacing<float>(block));
+
+    mixer.pushDrySamples(block);
+
     juce::dsp::AudioBlock<float> ovBlock = oversamplingModule.processSamplesUp(block);
 
     if (time != chainSettings.time)
@@ -548,6 +571,12 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
 
         sampleRateInternal /= std::pow(2.0, oversamplingFactor);
     }
+
+    // apply output Gain
+    outputGainModule.setGainDecibels(chainSettings.outputGain);
+    outputGainModule.process(dsp::ProcessContextReplacing<float>(block));
+    mixer.setWetMixProportion(chainSettings.depth);
+    mixer.mixWetSamples(block);
 }
 
 //==============================================================================

@@ -72,6 +72,7 @@ public:
 
     void process(dsp::AudioBlock<float> &blockToProcess, const ChainSettings &chainSettings);
     void processBlockBypassed(AudioBuffer<float> &buffer, MidiBuffer &);
+    void prepareDsp(const dsp::ProcessSpec &spec);
 
 private:
     juce::dsp::IIR::Filter<float> filter; // IIR filter object
@@ -80,7 +81,9 @@ private:
     dsp::DelayLine<float, dsp::DelayLineInterpolationTypes::Lagrange3rd> delayLine{100};
 
     juce::dsp::Oversampling<float> oversamplingModule;
-    juce::dsp::Gain<float> gainModule;
+    juce::dsp::Gain<float> inputGainModule;
+    juce::dsp::Gain<float> outputGainModule;
+    juce::dsp::DryWetMixer<float> mixer;
 
     juce::SmoothedValue<float> mySmoothedValue{0.0f};
 
