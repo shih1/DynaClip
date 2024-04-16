@@ -73,7 +73,14 @@ private:
         ySliderAttachment,
         xSliderAttachment;
 
-    std::vector<juce::Component *> getComps();
+    Rectangle<float> rowBoundary0;
+    Rectangle<float> rowBoundary1;
+
+    Label rowLabel0;
+    Label rowLabel1;
+
+    std::vector<juce::Component *>
+    getComps();
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(DynaClipAudioProcessorEditor)
 };

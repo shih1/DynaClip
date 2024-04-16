@@ -88,11 +88,15 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
         nullptr));
 
     layout.add(std::make_unique<juce::AudioParameterFloat>(
-        "sensitivity", "sensitivity", juce::NormalisableRange<float>(0.0f, 22050.0f, 0.00f, 1.f), 5000.0f,
+        "sensitivity", "sensitivity", juce::NormalisableRange<float>(0.0f, 22050.0f, 0.00f, 0.5f), 5000.0f,
         String(),
         AudioProcessorParameter::genericParameter,
         [](float value, int /* maxLength */)
         {
+            if (value >= 1000)
+            {
+                return String(value / 1000) + " khz";
+            }
             return String(value) + " hz";
         },
         nullptr));

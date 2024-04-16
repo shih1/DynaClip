@@ -34,17 +34,33 @@ DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcesso
     nameLabel.setText("pixel clip", juce::dontSendNotification);
     nameLabel.setJustificationType(juce::Justification::centred);
 
+    rowLabel0.setText("transient controls", NotificationType::dontSendNotification);
+    rowLabel0.setColour(Label::ColourIds::backgroundColourId, Colours::black);
+
+    rowLabel1.setText("io controls", NotificationType::dontSendNotification);
+    rowLabel1.setColour(Label::ColourIds::backgroundColourId, Colours::black);
+
+    attackTimeSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    releaseTimeSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    transientSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    sensSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    kneeSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    driveSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    depthSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    ceilingSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+
     for (auto *comp : getComps())
     {
         addAndMakeVisible(comp);
     }
     int width = 300;
     int height = 500;
+    float initialScaleFactor = 1.2;
     int resizeLimitFactor = 3;
     setResizable(true, true);
-    setResizeLimits(width, height, width * resizeLimitFactor, height * resizeLimitFactor);
+    setResizeLimits(width * initialScaleFactor, height * initialScaleFactor, width * resizeLimitFactor, height * resizeLimitFactor);
     getConstrainer()->setFixedAspectRatio(float(width) / float(height));
-    setSize(width, height);
+    setSize(width * initialScaleFactor, height * initialScaleFactor);
 }
 
 DynaClipAudioProcessorEditor::~DynaClipAudioProcessorEditor()
@@ -58,12 +74,20 @@ void DynaClipAudioProcessorEditor::paint(juce::Graphics &g)
 
     // (Our component is opaque, so we must completely fill the background with a solid colour)
     g.fillAll(Colours::black);
+
+    g.setColour(juce::Colours::white);
+
+    int cornerSize = 5;
+    int lineThinckness = 1;
+    g.drawRoundedRectangle(rowBoundary0.reduced(5), cornerSize, lineThinckness);
+    g.drawRoundedRectangle(rowBoundary1.reduced(5), cornerSize, lineThinckness);
 }
 
 void DynaClipAudioProcessorEditor::resized()
 {
 
     auto bounds = getLocalBounds();
+    // auto parentBounds = getBoundsInParent();
 
     auto topArea = bounds.removeFromTop(bounds.getHeight() * 0.50);
     // remove 50 % off the top
@@ -94,7 +118,17 @@ void DynaClipAudioProcessorEditor::resized()
 
     // configure bottom area****==============****==============
     auto row1 = bounds.removeFromTop(bounds.getHeight() * 0.33);
+    rowLabel0.setBounds(row1.getX() + row1.getWidth() / 20, row1.getY(), rowLabel0.getFont().getStringWidth(rowLabel0.getText()), rowLabel0.getFont().getHeight());
+    row1.removeFromTop(row1.getHeight() / 20);
+    rowBoundary0.setBounds(row1.getX(), row1.getY(), row1.getWidth(), row1.getHeight());
+
+    // take some off the top for the label
+
     auto row2 = bounds.removeFromTop(bounds.getHeight() * 0.5);
+    rowLabel1.setBounds(row2.getX() + row2.getWidth() / 20, row2.getY(), rowLabel1.getFont().getStringWidth(rowLabel1.getText()), rowLabel1.getFont().getHeight());
+    row2.removeFromTop(row2.getHeight() / 20);
+    rowBoundary1.setBounds(row2.getX(), row2.getY(), row2.getWidth(), row2.getHeight());
+
     auto row3 = bounds;
 
     // set row 1
@@ -137,5 +171,7 @@ std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
         &xSlider,
         &ySlider,
         &clipSlider,
-        &nameLabel};
+        &nameLabel,
+        &rowLabel0,
+        &rowLabel1};
 }
