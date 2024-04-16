@@ -8,10 +8,36 @@ struct CustomRotarySlider : juce::Slider
                                juce::Slider::SliderStyle::RotaryHorizontalVerticalDrag,
                                juce::Slider::TextEntryBoxPosition::TextBoxBelow)
     {
-        parameterLabel.setText("parameter", NotificationType::dontSendNotification);
     }
-    String paramID;
-    Label parameterLabel;
+};
+
+class LabeledSlider : public Component
+
+{
+public:
+    LabeledSlider(const String &name, float pos)
+    {
+        label.setText(name, NotificationType::dontSendNotification);
+        label.setJustificationType(Justification::centredTop);
+        addAndMakeVisible(slider);
+        addAndMakeVisible(label);
+        labelPosition = pos;
+    }
+
+    void resized() override
+    {
+        auto bounds = getLocalBounds();
+        slider.setBounds(bounds);
+        bounds = getLocalBounds();
+        auto labelArea = bounds.removeFromBottom(bounds.getHeight() * labelPosition);
+        label.setBounds(labelArea);
+    }
+    void paint(juce::Graphics &g)
+    {
+    }
+    float labelPosition; // this is so hacky but this positions the label wrt the local bounds vertically
+    CustomRotarySlider slider;
+    Label label;
 };
 
 struct CustomVerticalSlider : juce::Slider

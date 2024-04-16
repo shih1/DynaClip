@@ -27,6 +27,8 @@ public:
     void resized() override;
 
 private:
+    float labelPositionRow0 = 0.23;
+    float labelPositionRow1 = 0.21;
     // This reference is provided as a quick way for your editor to
     // access the processor object that created it.
     DynaClipAudioProcessor &audioProcessor;
@@ -40,7 +42,8 @@ private:
 
     // Gui::PresetPanel presetPanel;
     OtherLookAndFeel otherLookAndFeel;
-    CustomRotarySlider
+
+    LabeledSlider
         attackTimeSlider,
         releaseTimeSlider,
         transientSlider,

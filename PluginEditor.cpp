@@ -15,14 +15,22 @@ DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcesso
     : AudioProcessorEditor(&p),
       display(&p),
       audioProcessor(p),
-      attackTimeSliderAttachment(p.apvts, "attackTime", attackTimeSlider),
-      releaseTimeSliderAttachment(p.apvts, "releaseTime", releaseTimeSlider),
-      transientSliderAttachment(p.apvts, "transient", transientSlider),
-      sensSliderAttachment(p.apvts, "sensitivity", sensSlider),
-      kneeSliderAttachment(p.apvts, "knee", kneeSlider),
-      driveSliderAttachment(p.apvts, "inputGain", driveSlider),
-      depthSliderAttachment(p.apvts, "depth", depthSlider),
-      ceilingSliderAttachment(p.apvts, "outputGain", ceilingSlider),
+      attackTimeSlider("attack", labelPositionRow0),
+      releaseTimeSlider("release", labelPositionRow0),
+      transientSlider("transients", labelPositionRow0),
+      sensSlider("sens", labelPositionRow0),
+      kneeSlider("knee", labelPositionRow0),
+      driveSlider("drive", labelPositionRow1),
+      depthSlider("wet", labelPositionRow1),
+      ceilingSlider("ceiling", labelPositionRow1),
+      attackTimeSliderAttachment(p.apvts, "attackTime", attackTimeSlider.slider),
+      releaseTimeSliderAttachment(p.apvts, "releaseTime", releaseTimeSlider.slider),
+      transientSliderAttachment(p.apvts, "transient", transientSlider.slider),
+      sensSliderAttachment(p.apvts, "sensitivity", sensSlider.slider),
+      kneeSliderAttachment(p.apvts, "knee", kneeSlider.slider),
+      driveSliderAttachment(p.apvts, "inputGain", driveSlider.slider),
+      depthSliderAttachment(p.apvts, "depth", depthSlider.slider),
+      ceilingSliderAttachment(p.apvts, "outputGain", ceilingSlider.slider),
       clipSliderAttachment(p.apvts, "clip", clipSlider),
       xSliderAttachment(p.apvts, "x", xSlider),
       ySliderAttachment(p.apvts, "y", ySlider)
@@ -40,14 +48,14 @@ DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcesso
     rowLabel1.setText("io controls", NotificationType::dontSendNotification);
     rowLabel1.setColour(Label::ColourIds::backgroundColourId, Colours::black);
 
-    attackTimeSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
-    releaseTimeSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
-    transientSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
-    sensSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
-    kneeSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
-    driveSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
-    depthSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
-    ceilingSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    attackTimeSlider.slider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    releaseTimeSlider.slider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    transientSlider.slider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    sensSlider.slider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    kneeSlider.slider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    driveSlider.slider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    depthSlider.slider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    ceilingSlider.slider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
 
     for (auto *comp : getComps())
     {
