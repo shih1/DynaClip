@@ -11,6 +11,7 @@
 #include <JuceHeader.h>
 #include "PresetPanel.h"
 #include "TransferFunction.h"
+#include "dRowAudio_AudioOscilloscope.h"
 //==============================================================================
 
 ChainSettings getChainSettings(juce::AudioProcessorValueTreeState &apvts);
@@ -73,6 +74,8 @@ public:
     void process(dsp::AudioBlock<float> &blockToProcess, const ChainSettings &chainSettings);
     void processBlockBypassed(AudioBuffer<float> &buffer, MidiBuffer &);
     void prepareDsp(const dsp::ProcessSpec &spec);
+
+    AudioOscilloscope oscilloscopeL, oscilloscopeR;
 
 private:
     juce::dsp::IIR::Filter<float> filter; // IIR filter object

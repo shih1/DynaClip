@@ -89,6 +89,7 @@ void DynaClipAudioProcessorEditor::paint(juce::Graphics &g)
     int lineThinckness = 1;
     g.drawRoundedRectangle(rowBoundary0.reduced(5), cornerSize, lineThinckness);
     g.drawRoundedRectangle(rowBoundary1.reduced(5), cornerSize, lineThinckness);
+    audioProcessor.oscilloscopeL.paint(g);
 }
 
 void DynaClipAudioProcessorEditor::resized()
@@ -111,7 +112,7 @@ void DynaClipAudioProcessorEditor::resized()
     auto clipSliderArea = displayArea.removeFromRight(topArea.getWidth() * 0.10);
 
     auto waveshaperDisplayArea = displayArea;
-    display.setBounds(waveshaperDisplayArea);
+    // display.setBounds(waveshaperDisplayArea);
     // confiure bottom area
 
     auto throwawayArea = displayBottomArea.removeFromLeft(topArea.getWidth() * 0.10);
@@ -161,13 +162,17 @@ void DynaClipAudioProcessorEditor::resized()
     depthSlider.setBounds(depthSliderArea);
     ceilingSlider.setBounds(ceilingSliderArea);
     // presetPanel.setBounds(presetPanelArea);
+    audioProcessor.oscilloscopeL.resized();
+    audioProcessor.oscilloscopeR.resized();
+    audioProcessor.oscilloscopeL.setBounds(waveshaperDisplayArea.removeFromTop(waveshaperDisplayArea.getHeight() / 2));
+    audioProcessor.oscilloscopeR.setBounds(waveshaperDisplayArea);
 }
 
 std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
 {
 
     return {
-        &display,
+        // &display,
         &attackTimeSlider,
         &releaseTimeSlider,
         &transientSlider,
@@ -181,5 +186,7 @@ std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
         &clipSlider,
         &nameLabel,
         &rowLabel0,
-        &rowLabel1};
+        &rowLabel1,
+        &audioProcessor.oscilloscopeL,
+        &audioProcessor.oscilloscopeR};
 }

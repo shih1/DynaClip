@@ -9,8 +9,8 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
 #include "Parameters.h"
-
-//==============================================================================
+#include "dRowAudio_AudioOscilloscope.h"
+//=============W=================================================================
 
 DynaClipAudioProcessor::DynaClipAudioProcessor()
     : AudioProcessor(BusesProperties()
@@ -131,6 +131,11 @@ void DynaClipAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBloc
     ballisticsFilter.setReleaseTime(0);
     ballisticsFilter.setLevelCalculationType(dsp::BallisticsFilterLevelCalculationType::peak);
     ballisticsFilter.prepare(spec);
+
+    oscilloscopeL.clear();
+    oscilloscopeR.clear();
+    oscilloscopeL.setTraceColour(Colours::red);
+    oscilloscopeR.setTraceColour(Colours::blue);
 }
 
 void DynaClipAudioProcessor::processBlockBypassed(AudioBuffer<float> &buffer, MidiBuffer &midiMessages)
@@ -270,6 +275,7 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
     inputGainModule.process(dsp::ProcessContextReplacing<float>(block));
 
     mixer.pushDrySamples(block);
+    oscilloscopeL.processBlock(block.getChannelPointer(0), block.getNumSamples());
 
     juce::dsp::AudioBlock<float> ovBlock = oversamplingModule.processSamplesUp(block);
 
@@ -284,6 +290,7 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
     ballisticsFilter.setReleaseTime(chainSettings.releaseTime);
 
     // process
+
     if (chainSettings.oversample)
     {
         process(ovBlock, chainSettings);
@@ -305,6 +312,7 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
     outputGainModule.process(dsp::ProcessContextReplacing<float>(block));
     mixer.setWetMixProportion(chainSettings.depth);
     mixer.mixWetSamples(block);
+    oscilloscopeR.processBlock(block.getChannelPointer(0), block.getNumSamples());
 }
 
 //==============================================================================
