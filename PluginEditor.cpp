@@ -113,6 +113,7 @@ void DynaClipAudioProcessorEditor::resized()
 
     auto waveshaperDisplayArea = displayArea;
     // display.setBounds(waveshaperDisplayArea);
+    audioProcessor.overlappingOscilloscope.setBounds(waveshaperDisplayArea);
     // confiure bottom area
 
     auto throwawayArea = displayBottomArea.removeFromLeft(topArea.getWidth() * 0.10);
