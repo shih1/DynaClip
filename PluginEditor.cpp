@@ -89,7 +89,7 @@ void DynaClipAudioProcessorEditor::paint(juce::Graphics &g)
     int lineThinckness = 1;
     g.drawRoundedRectangle(rowBoundary0.reduced(5), cornerSize, lineThinckness);
     g.drawRoundedRectangle(rowBoundary1.reduced(5), cornerSize, lineThinckness);
-    audioProcessor.oscilloscopeL.paint(g);
+    audioProcessor.overlappingOscilloscope.paint(g);
 }
 
 void DynaClipAudioProcessorEditor::resized()
@@ -162,10 +162,6 @@ void DynaClipAudioProcessorEditor::resized()
     depthSlider.setBounds(depthSliderArea);
     ceilingSlider.setBounds(ceilingSliderArea);
     // presetPanel.setBounds(presetPanelArea);
-    audioProcessor.oscilloscopeL.resized();
-    audioProcessor.oscilloscopeR.resized();
-    audioProcessor.oscilloscopeL.setBounds(waveshaperDisplayArea.removeFromTop(waveshaperDisplayArea.getHeight() / 2));
-    audioProcessor.oscilloscopeR.setBounds(waveshaperDisplayArea);
 }
 
 std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
@@ -187,6 +183,7 @@ std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
         &nameLabel,
         &rowLabel0,
         &rowLabel1,
-        &audioProcessor.oscilloscopeL,
-        &audioProcessor.oscilloscopeR};
+        &audioProcessor.overlappingOscilloscope,
+        // &audioProcessor.oscilloscopeR
+    };
 }

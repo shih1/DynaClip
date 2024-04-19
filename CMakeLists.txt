@@ -53,6 +53,7 @@ target_sources(DynaClipv1
         TransferFunction.cpp
         Display.cpp
         dRowAudio_AudioOscilloscope.cpp
+        OverlappingOscilloscope.cpp
         )
 
 

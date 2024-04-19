@@ -12,6 +12,8 @@
 #include "PresetPanel.h"
 #include "TransferFunction.h"
 #include "dRowAudio_AudioOscilloscope.h"
+#include "OverlappingOscilloscope.h"
+
 //==============================================================================
 
 ChainSettings getChainSettings(juce::AudioProcessorValueTreeState &apvts);
@@ -75,7 +77,8 @@ public:
     void processBlockBypassed(AudioBuffer<float> &buffer, MidiBuffer &);
     void prepareDsp(const dsp::ProcessSpec &spec);
 
-    AudioOscilloscope oscilloscopeL, oscilloscopeR;
+    // AudioOscilloscope oscilloscopeL, oscilloscopeR;
+    OverlappingOscilloscope overlappingOscilloscope;
 
 private:
     juce::dsp::IIR::Filter<float> filter; // IIR filter object
