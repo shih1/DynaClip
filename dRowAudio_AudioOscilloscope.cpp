@@ -48,7 +48,7 @@ AudioOscilloscope::AudioOscilloscope() : bufferSizeMask(2047),
     circularBufferMin.calloc(bufferSize.load());
     clear();
 
-    setOpaque(true);
+    setOpaque(false);
     resized(); // Initialises the image
     startTimerHz(50);
 }

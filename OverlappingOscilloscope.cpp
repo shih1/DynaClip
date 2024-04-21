@@ -28,7 +28,10 @@ void OverlappingOscilloscope::resized()
 
     oscilloscope1->resized();
     oscilloscope0->resized();
-    oscilloscope0->setBounds(bounds.removeFromTop(bounds.getHeight() / 2));
+
+    // oscilloscope0->setBounds(bounds.removeFromTop(bounds.getHeight() / 2));
+    oscilloscope0->setBounds(bounds);
+    bounds = getLocalBounds();
     oscilloscope1->setBounds(bounds);
 }
 
