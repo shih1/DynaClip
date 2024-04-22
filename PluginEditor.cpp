@@ -112,8 +112,8 @@ void DynaClipAudioProcessorEditor::resized()
     auto clipSliderArea = displayArea.removeFromRight(topArea.getWidth() * 0.10);
 
     auto waveshaperDisplayArea = displayArea;
-    // display.setBounds(waveshaperDisplayArea);
-    audioProcessor.overlappingOscilloscope.setBounds(waveshaperDisplayArea);
+    display.setBounds(waveshaperDisplayArea);
+
     // confiure bottom area
 
     auto throwawayArea = displayBottomArea.removeFromLeft(topArea.getWidth() * 0.10);
@@ -127,6 +127,10 @@ void DynaClipAudioProcessorEditor::resized()
     xSlider.setBounds(xSliderArea);
 
     // configure bottom area****==============****==============
+
+    auto row0 = bounds.removeFromTop(bounds.getHeight() * 0.25);
+    audioProcessor.overlappingOscilloscope.setBounds(row0);
+
     auto row1 = bounds.removeFromTop(bounds.getHeight() * 0.33);
     rowLabel0.setBounds(row1.getX() + row1.getWidth() / 20, row1.getY(), rowLabel0.getFont().getStringWidth(rowLabel0.getText()), rowLabel0.getFont().getHeight());
     row1.removeFromTop(row1.getHeight() / 20);
@@ -169,7 +173,7 @@ std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
 {
 
     return {
-        // &display,
+        &display,
         &attackTimeSlider,
         &releaseTimeSlider,
         &transientSlider,
@@ -185,6 +189,7 @@ std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
         &rowLabel0,
         &rowLabel1,
         &audioProcessor.overlappingOscilloscope,
+
         // &audioProcessor.oscilloscopeR
     };
 }
