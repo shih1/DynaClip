@@ -189,7 +189,5 @@ std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
         &rowLabel0,
         &rowLabel1,
         &audioProcessor.overlappingOscilloscope,
-
-        // &audioProcessor.oscilloscopeR
     };
 }
