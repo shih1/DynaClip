@@ -63,6 +63,7 @@ AudioOscilloscope::AudioOscilloscope() : bufferSizeMask(2047),
 {
     circularBufferMax.calloc(bufferSize.load());
     circularBufferMin.calloc(bufferSize.load());
+    circularBufferPower.calloc(bufferSize.load());
     clear();
 
     setOpaque(false);
@@ -83,6 +84,7 @@ void AudioOscilloscope::clear()
 {
     zeromem(circularBufferMax, sizeof(float) * size_t(bufferSize));
     zeromem(circularBufferMin, sizeof(float) * size_t(bufferSize));
+    zeromem(circularBufferPower, sizeof(float) * size_t(bufferSize));
 }
 
 //==============================================================================
@@ -164,6 +166,7 @@ void AudioOscilloscope::addSample(const float sample)
         bufferPos = bufferPos & bufferSizeMask;
         circularBufferMax[bufferPos.load()] = currentMax;
         circularBufferMin[bufferPos.load()] = currentMin;
+        circularBufferPower[bufferPos.load()] = sample * sample;
         bufferPos++;
 
         numSamplesIn = 0;
