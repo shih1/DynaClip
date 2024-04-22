@@ -72,7 +72,7 @@ void AudioOscilloscope::clear()
 void AudioOscilloscope::resized()
 {
     Image oldImage(waveformImage);
-    waveformImage = Image(Image::RGB,
+    waveformImage = Image(Image::ARGB,
                           jmax(1, getWidth()), jmax(1, getHeight()),
                           true);
     waveformImage.clear(waveformImage.getBounds(), Colours::black);
