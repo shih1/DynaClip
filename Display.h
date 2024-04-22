@@ -12,18 +12,10 @@ struct DisplayComponent : juce::Component,
 
     void timerCallback() override;
     void paint(juce::Graphics &g) override;
-
-    //    void mouseDown(const juce::MouseEvent& event) override;
+    void resized();
 
 private:
-    //
-    // TransferCoordinate a;
-    // TransferCoordinate b;
-    // TransferCoordinate c;
-    // float radius;
-
-    // TransferFunction transferFunction;
+    juce::Image displayImage;
 
     DynaClipAudioProcessor *audioProcessor;
-    //    juce::Atomic<bool> parametersChanged{false};
 };
