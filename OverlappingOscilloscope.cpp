@@ -6,8 +6,8 @@ OverlappingOscilloscope::OverlappingOscilloscope()
     oscilloscope0 = std::make_unique<AudioOscilloscope>();
     oscilloscope1 = std::make_unique<AudioOscilloscope>();
 
-    addAndMakeVisible(*oscilloscope0);
     addAndMakeVisible(*oscilloscope1);
+    addAndMakeVisible(*oscilloscope0);
 
     oscilloscope0->clear();
     oscilloscope1->clear();
@@ -37,6 +37,6 @@ void OverlappingOscilloscope::resized()
 
 void OverlappingOscilloscope::paint(juce::Graphics &g)
 {
-    oscilloscope1->paint(g);
-    oscilloscope0->paint(g);
+    // oscilloscope1->paint(g);
+    // oscilloscope0->paint(g);
 }

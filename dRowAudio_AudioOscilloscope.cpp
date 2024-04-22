@@ -30,6 +30,23 @@
 */
 #include "dRowAudio_AudioOscilloscope.h"
 
+juce::Image replaceColor(Image &image, const Colour &targetColour, const Colour &replacementColour)
+{
+
+    for (int width = 0; width < image.getWidth(); width++)
+    {
+        for (int height = 0; height < image.getHeight(); height++)
+        {
+            auto pixel = image.getPixelAt(width, height);
+
+            if (pixel == Colours::black)
+            {
+                image.setPixelAt(width, height, Colours::transparentBlack);
+            }
+        }
+    }
+    return image;
+}
 AudioOscilloscope::AudioOscilloscope() : bufferSizeMask(2047),
                                          currentMax(-1.0f),
                                          currentMin(1.0f),
@@ -129,6 +146,7 @@ void AudioOscilloscope::timerCallback()
 
     lastBufferPos = bufferPos.load();
 
+    waveformImage = replaceColor(waveformImage, Colours::black, Colours::transparentBlack);
     repaint();
 }
 
