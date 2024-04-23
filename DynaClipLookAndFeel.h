@@ -43,18 +43,24 @@ public:
 struct CustomVerticalSlider : juce::Slider
 {
     CustomVerticalSlider() : juce::Slider(
-                                 juce::Slider::SliderStyle::LinearBarVertical,
+                                 juce::Slider::SliderStyle::LinearVertical,
                                  juce::Slider::TextEntryBoxPosition::TextBoxBelow)
     {
+        setColour(Slider::backgroundColourId, Colours::white);
+        setColour(Slider::trackColourId, Colours::blue);
+        setColour(Slider::thumbColourId, Colours::grey);
     }
 };
 
 struct CustomHorizontalSlider : juce::Slider
 {
     CustomHorizontalSlider() : juce::Slider(
-                                   juce::Slider::SliderStyle::LinearBar,
+                                   juce::Slider::SliderStyle::LinearHorizontal,
                                    juce::Slider::TextEntryBoxPosition::TextBoxBelow)
     {
+        setColour(Slider::backgroundColourId, Colours::white);
+        setColour(Slider::trackColourId, Colours::blue);
+        setColour(Slider::thumbColourId, Colours::grey);
     }
 };
 

@@ -89,6 +89,8 @@ void DynaClipAudioProcessorEditor::paint(juce::Graphics &g)
     int lineThinckness = 1;
     g.drawRoundedRectangle(rowBoundary0.reduced(5), cornerSize, lineThinckness);
     g.drawRoundedRectangle(rowBoundary1.reduced(5), cornerSize, lineThinckness);
+    g.drawRoundedRectangle(displayBoundary.reduced(0), cornerSize, 2);
+    // std::cout << displayBoundary.getWidth() << std::endl;
     audioProcessor.overlappingOscilloscope.paint(g);
 }
 
@@ -99,29 +101,43 @@ void DynaClipAudioProcessorEditor::resized()
     // auto parentBounds = getBoundsInParent();
 
     auto topArea = bounds.removeFromTop(bounds.getHeight() * 0.50);
-    // remove 50 % off the top
+    // remove 40 % off the top
     // configure top area****==============****==============
 
-    auto logoArea = topArea.removeFromTop(topArea.getHeight() * 0.15);
+    auto logoArea = topArea.removeFromTop(topArea.getHeight() * 0.05);
     nameLabel.setBounds(logoArea);
 
-    auto displayArea = topArea.removeFromTop(topArea.getHeight() * 0.8);
-    auto displayBottomArea = displayArea.removeFromBottom(displayArea.getHeight() * 0.10);
+    auto xSliderArea = topArea.removeFromBottom(topArea.getHeight() * 40 / 280);
+
+    auto ySliderArea = topArea.removeFromLeft(topArea.getWidth() * 80 / 400);
+    auto clipSliderArea = topArea.removeFromRight(topArea.getWidth() * 80 / 320);
+
+    auto displayArea = topArea;
     //  configure display area
-    auto ySliderArea = displayArea.removeFromLeft(topArea.getWidth() * 0.10);
-    auto clipSliderArea = displayArea.removeFromRight(topArea.getWidth() * 0.10);
+    // auto ySliderArea = displayArea.removeFromLeft(topArea.getWidth() * 0.10);
+    // auto clipSliderArea = displayArea.removeFromRight(topArea.getWidth() * 0.10);
+    // auto waveshaperDisplayArea = displayArea;
+    // display.setBounds(waveshaperDisplayArea);
 
-    auto waveshaperDisplayArea = displayArea;
-    display.setBounds(waveshaperDisplayArea);
+    int maxDisplayWidth = displayArea.getWidth();
 
-    // confiure bottom area
+    // assuming a [280, 400] aspect ratio in notebook
+    int displayWidth = maxDisplayWidth * 240 / 400;
 
-    auto throwawayArea = displayBottomArea.removeFromLeft(topArea.getWidth() * 0.10);
-    throwawayArea = displayBottomArea.removeFromRight(topArea.getWidth() * 0.10);
+    displayArea.setSize(displayWidth, displayWidth);
+    displayArea.setCentre(displayArea.getX() + maxDisplayWidth / 2, displayArea.getY() + displayWidth / 2);
 
-    auto xSliderArea = displayBottomArea;
+    display.setBounds(displayArea);
+    displayBoundary.setBounds(displayArea.getX(), displayArea.getY(), displayArea.getWidth(), displayArea.getHeight());
+
+    // take the left side of the displayArea
+
+    // configure bottom area
+
+    // auto xSliderArea = displayBottomArea;
 
     // set the areas
+
     ySlider.setBounds(ySliderArea);
     clipSlider.setBounds(clipSliderArea);
     xSlider.setBounds(xSliderArea);
