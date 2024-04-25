@@ -44,7 +44,7 @@ struct CustomVerticalSlider : juce::Slider
 {
     CustomVerticalSlider() : juce::Slider(
                                  juce::Slider::SliderStyle::LinearVertical,
-                                 juce::Slider::TextEntryBoxPosition::TextBoxBelow)
+                                 juce::Slider::TextEntryBoxPosition::TextBoxAbove)
     {
         setColour(Slider::backgroundColourId, Colours::white);
         setColour(Slider::trackColourId, Colours::blue);
@@ -56,7 +56,7 @@ struct CustomHorizontalSlider : juce::Slider
 {
     CustomHorizontalSlider() : juce::Slider(
                                    juce::Slider::SliderStyle::LinearHorizontal,
-                                   juce::Slider::TextEntryBoxPosition::TextBoxBelow)
+                                   juce::Slider::TextEntryBoxPosition::TextBoxAbove)
     {
         setColour(Slider::backgroundColourId, Colours::white);
         setColour(Slider::trackColourId, Colours::blue);
@@ -175,7 +175,7 @@ public:
             {
                 layout.textBoxBounds = localBounds;
             }
-            else // if rotary knob
+            else // not a bar
             {
 
                 layout.textBoxBounds.setWidth(textBoxWidth);
@@ -189,14 +189,17 @@ public:
 
                 // set into the middle
                 layout.textBoxBounds.setX((localBounds.getWidth() - textBoxWidth) / 2);
+                layout.textBoxBounds.setY((localBounds.getHeight() - textBoxHeight) / 2);
 
                 //     if (textBoxPos == Slider::TextBoxAbove)
                 //         layout.textBoxBounds.setY(0);
-                //     else if (textBoxPos == Slider::TextBoxBelow)
-                //         layout.textBoxBounds.setY(localBounds.getHeight() - textBoxHeight);
+                if (textBoxPos == Slider::TextBoxAbove)
+                    layout.textBoxBounds.setY(localBounds.getHeight() - textBoxHeight);
                 //     else /* left or right -> centre vertically */
-                layout.textBoxBounds.setY((localBounds.getHeight() - textBoxHeight) / 2);
-                // }
+                else
+                {
+                    // layout.textBoxBounds.setY((localBounds.getHeight() - textBoxHeight) / 2);
+                }
             }
 
             // 3. set the slider bounds
@@ -215,8 +218,8 @@ public:
                 //     layout.sliderBounds.removeFromRight(textBoxWidth);
                 // else if (textBoxPos == Slider::TextBoxAbove)
                 //     layout.sliderBounds.removeFromTop(textBoxHeight);
-                // else if (textBoxPos == Slider::TextBoxBelow)
-                //     layout.sliderBounds.removeFromBottom(textBoxHeight);
+                if (textBoxPos == Slider::TextBoxAbove)
+                    layout.sliderBounds.removeFromBottom(textBoxHeight);
 
                 // const int thumbIndent = getSliderThumbRadius(slider);
 

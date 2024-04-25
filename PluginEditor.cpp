@@ -123,7 +123,8 @@ void DynaClipAudioProcessorEditor::resized()
     int maxDisplayWidth = displayArea.getWidth();
 
     // assuming a [280, 400] aspect ratio in notebook
-    int displayWidth = maxDisplayWidth * 240 / 400;
+    // int displayWidth = maxDisplayWidth * 240 / 400;
+    int displayWidth = maxDisplayWidth * 0.9;
 
     displayArea.setSize(displayWidth, displayWidth);
     displayArea.setCentre(displayArea.getX() + maxDisplayWidth / 2, displayArea.getY() + displayWidth / 2);
