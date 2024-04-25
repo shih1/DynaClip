@@ -91,7 +91,9 @@ void DynaClipAudioProcessorEditor::paint(juce::Graphics &g)
     g.drawRoundedRectangle(rowBoundary1.reduced(5), cornerSize, lineThinckness);
     g.drawRoundedRectangle(displayBoundary.reduced(0), cornerSize, 2);
     g.drawRoundedRectangle(oscilloscopeBoundary.reduced(5), cornerSize, 0.5);
+    g.drawRoundedRectangle(topBoundary.reduced(0), cornerSize, 0.5);
     // std::cout << displayBoundary.getWidth() << std::endl;
+
     audioProcessor.overlappingOscilloscope.paint(g);
 }
 
@@ -101,37 +103,38 @@ void DynaClipAudioProcessorEditor::resized()
     auto bounds = getLocalBounds();
     // auto parentBounds = getBoundsInParent();
 
-    auto topArea = bounds.removeFromTop(bounds.getHeight() * 0.50);
+    // bounds.getWidth() / bounds.getHeight()
+    auto topSquareArea = bounds.removeFromTop(bounds.getWidth());
+
+    topBoundary.setBounds(topSquareArea.getX(), topSquareArea.getY(), topSquareArea.getWidth(), topSquareArea.getHeight());
+
     // remove 40 % off the top
     // configure top area****==============****==============
 
-    auto logoArea = topArea.removeFromTop(topArea.getHeight() * 0.05);
-    nameLabel.setBounds(logoArea);
+    // auto logoArea = topArea.removeFromTop(topArea.getHeight() * 0.05);
+    // nameLabel.setBounds(logoArea);
 
-    auto xSliderArea = topArea.removeFromBottom(topArea.getHeight() * 40 / 280);
+    auto sliderWidth = topSquareArea.getHeight() / 10;
+    auto xSliderArea = topSquareArea.removeFromBottom(sliderWidth);
+    auto oscilloscopeArea = topSquareArea.removeFromBottom(sliderWidth);
 
-    auto ySliderArea = topArea.removeFromLeft(topArea.getWidth() * 80 / 400);
-    auto clipSliderArea = topArea.removeFromRight(topArea.getWidth() * 80 / 320);
+    auto ySliderArea = topSquareArea.removeFromLeft(sliderWidth);
+    auto clipSliderArea = topSquareArea.removeFromRight(sliderWidth);
 
-    auto displayArea = topArea;
+    auto displayArea = topSquareArea;
     //  configure display area
     // auto ySliderArea = displayArea.removeFromLeft(topArea.getWidth() * 0.10);
     // auto clipSliderArea = displayArea.removeFromRight(topArea.getWidth() * 0.10);
     // auto waveshaperDisplayArea = displayArea;
     // display.setBounds(waveshaperDisplayArea);
 
-    int maxDisplayWidth = displayArea.getWidth();
-
-    // assuming a [280, 400] aspect ratio in notebook
-    // int displayWidth = maxDisplayWidth * 240 / 400;
-    int displayWidth = maxDisplayWidth * 0.9;
-
-    displayArea.setSize(displayWidth, displayWidth);
-    displayArea.setCentre(displayArea.getX() + maxDisplayWidth / 2, displayArea.getY() + displayWidth / 2);
+    // int maxDisplayWidth = displayArea.getWidth();
 
     display.setBounds(displayArea);
     displayBoundary.setBounds(displayArea.getX(), displayArea.getY(), displayArea.getWidth(), displayArea.getHeight());
 
+    std::cout << displayArea.getWidth() << std::endl;
+    std::cout << displayArea.getHeight() << std::endl;
     // take the left side of the displayArea
 
     // configure bottom area
@@ -145,10 +148,10 @@ void DynaClipAudioProcessorEditor::resized()
     xSlider.setBounds(xSliderArea);
 
     // configure bottom area****==============****==============
+    oscilloscopeBoundary.setBounds(oscilloscopeArea.getX(), oscilloscopeArea.getY(), oscilloscopeArea.getWidth(), oscilloscopeArea.getHeight());
+    audioProcessor.overlappingOscilloscope.setBounds(oscilloscopeArea);
 
     auto row0 = bounds.removeFromTop(bounds.getHeight() * 0.25);
-    audioProcessor.overlappingOscilloscope.setBounds(row0);
-    oscilloscopeBoundary.setBounds(row0.getX(), row0.getY(), row0.getWidth(), row0.getHeight());
 
     auto row1 = bounds.removeFromTop(bounds.getHeight() * 0.33);
     rowLabel0.setBounds(row1.getX() + row1.getWidth() / 20, row1.getY(), rowLabel0.getFont().getStringWidth(rowLabel0.getText()), rowLabel0.getFont().getHeight());

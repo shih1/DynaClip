@@ -81,6 +81,7 @@ private:
     Rectangle<float> rowBoundary1;
     Rectangle<float> displayBoundary;
     Rectangle<float> oscilloscopeBoundary;
+    Rectangle<float> topBoundary;
 
     Label rowLabel0;
     Label rowLabel1;
