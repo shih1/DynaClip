@@ -57,14 +57,18 @@ DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcesso
     depthSlider.slider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
     ceilingSlider.slider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
 
+    xSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    ySlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+    clipSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
+
     for (auto *comp : getComps())
     {
         addAndMakeVisible(comp);
     }
-    int width = 300;
-    int height = 500;
-    float initialScaleFactor = 1.2;
-    int resizeLimitFactor = 3;
+    int width = 375;
+    int height = 667;
+    float initialScaleFactor = 1;
+    int resizeLimitFactor = 2;
     setResizable(true, true);
     setResizeLimits(width * initialScaleFactor, height * initialScaleFactor, width * resizeLimitFactor, height * resizeLimitFactor);
     getConstrainer()->setFixedAspectRatio(float(width) / float(height));
@@ -87,11 +91,16 @@ void DynaClipAudioProcessorEditor::paint(juce::Graphics &g)
 
     int cornerSize = 5;
     int lineThinckness = 1;
-    g.drawRoundedRectangle(rowBoundary0.reduced(5), cornerSize, lineThinckness);
-    g.drawRoundedRectangle(rowBoundary1.reduced(5), cornerSize, lineThinckness);
     g.drawRoundedRectangle(displayBoundary.reduced(0), cornerSize, 2);
-    g.drawRoundedRectangle(oscilloscopeBoundary.reduced(5), cornerSize, 0.5);
-    g.drawRoundedRectangle(topBoundary.reduced(0), cornerSize, 0.5);
+
+    if (false)
+    {
+        g.drawRoundedRectangle(oscilloscopeBoundary.reduced(5), cornerSize, 0.5);
+        g.drawRoundedRectangle(rowBoundary0.reduced(5), cornerSize, lineThinckness);
+        g.drawRoundedRectangle(rowBoundary1.reduced(5), cornerSize, lineThinckness);
+
+        g.drawRoundedRectangle(topBoundary.reduced(0), cornerSize, 0.5);
+    }
     // std::cout << displayBoundary.getWidth() << std::endl;
 
     audioProcessor.overlappingOscilloscope.paint(g);
@@ -111,47 +120,35 @@ void DynaClipAudioProcessorEditor::resized()
     // remove 40 % off the top
     // configure top area****==============****==============
 
-    // auto logoArea = topArea.removeFromTop(topArea.getHeight() * 0.05);
-    // nameLabel.setBounds(logoArea);
-
-    auto sliderWidth = topSquareArea.getHeight() / 10;
-    auto xSliderArea = topSquareArea.removeFromBottom(sliderWidth);
-    auto oscilloscopeArea = topSquareArea.removeFromBottom(sliderWidth);
+    auto sliderWidth = topSquareArea.getHeight() / 7;
+    auto logoArea = topSquareArea.removeFromTop(sliderWidth);
 
     auto ySliderArea = topSquareArea.removeFromLeft(sliderWidth);
     auto clipSliderArea = topSquareArea.removeFromRight(sliderWidth);
 
-    auto displayArea = topSquareArea;
-    //  configure display area
-    // auto ySliderArea = displayArea.removeFromLeft(topArea.getWidth() * 0.10);
-    // auto clipSliderArea = displayArea.removeFromRight(topArea.getWidth() * 0.10);
-    // auto waveshaperDisplayArea = displayArea;
-    // display.setBounds(waveshaperDisplayArea);
+    float vertSliderLabelClip = sliderWidth * 3 / 5;
+    ySliderArea.removeFromBottom(vertSliderLabelClip);
+    clipSliderArea.removeFromBottom(vertSliderLabelClip);
 
-    // int maxDisplayWidth = displayArea.getWidth();
+    auto xSliderArea = topSquareArea.removeFromBottom(sliderWidth);
+
+    auto displayArea = topSquareArea;
 
     display.setBounds(displayArea);
     displayBoundary.setBounds(displayArea.getX(), displayArea.getY(), displayArea.getWidth(), displayArea.getHeight());
-
-    std::cout << displayArea.getWidth() << std::endl;
-    std::cout << displayArea.getHeight() << std::endl;
-    // take the left side of the displayArea
-
-    // configure bottom area
-
-    // auto xSliderArea = displayBottomArea;
-
-    // set the areas
 
     ySlider.setBounds(ySliderArea);
     clipSlider.setBounds(clipSliderArea);
     xSlider.setBounds(xSliderArea);
 
+    nameLabel.setBounds(logoArea);
+
+    auto oscilloscopeArea = bounds.removeFromTop(bounds.getHeight() * 0.30);
+
+    // oscilloscopeArea += scopeExtension;
     // configure bottom area****==============****==============
     oscilloscopeBoundary.setBounds(oscilloscopeArea.getX(), oscilloscopeArea.getY(), oscilloscopeArea.getWidth(), oscilloscopeArea.getHeight());
     audioProcessor.overlappingOscilloscope.setBounds(oscilloscopeArea);
-
-    auto row0 = bounds.removeFromTop(bounds.getHeight() * 0.25);
 
     auto row1 = bounds.removeFromTop(bounds.getHeight() * 0.33);
     rowLabel0.setBounds(row1.getX() + row1.getWidth() / 20, row1.getY(), rowLabel0.getFont().getStringWidth(rowLabel0.getText()), rowLabel0.getFont().getHeight());
