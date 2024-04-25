@@ -90,6 +90,7 @@ void DynaClipAudioProcessorEditor::paint(juce::Graphics &g)
     g.drawRoundedRectangle(rowBoundary0.reduced(5), cornerSize, lineThinckness);
     g.drawRoundedRectangle(rowBoundary1.reduced(5), cornerSize, lineThinckness);
     g.drawRoundedRectangle(displayBoundary.reduced(0), cornerSize, 2);
+    g.drawRoundedRectangle(oscilloscopeBoundary.reduced(5), cornerSize, 0.5);
     // std::cout << displayBoundary.getWidth() << std::endl;
     audioProcessor.overlappingOscilloscope.paint(g);
 }
@@ -146,6 +147,7 @@ void DynaClipAudioProcessorEditor::resized()
 
     auto row0 = bounds.removeFromTop(bounds.getHeight() * 0.25);
     audioProcessor.overlappingOscilloscope.setBounds(row0);
+    oscilloscopeBoundary.setBounds(row0.getX(), row0.getY(), row0.getWidth(), row0.getHeight());
 
     auto row1 = bounds.removeFromTop(bounds.getHeight() * 0.33);
     rowLabel0.setBounds(row1.getX() + row1.getWidth() / 20, row1.getY(), rowLabel0.getFont().getStringWidth(rowLabel0.getText()), rowLabel0.getFont().getHeight());
