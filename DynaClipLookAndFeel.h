@@ -293,13 +293,26 @@ public:
 
             valueTrack.startNewSubPath(minPoint);
             valueTrack.lineTo(isThreeVal ? thumbPoint : maxPoint);
+
             g.setColour(slider.findColour(Slider::trackColourId));
             g.strokePath(valueTrack, {trackWidth, PathStrokeType::curved, PathStrokeType::rounded});
 
             if (!isTwoVal)
             {
-                g.setColour(slider.findColour(Slider::thumbColourId));
-                g.fillEllipse(Rectangle<float>(static_cast<float>(thumbWidth), static_cast<float>(thumbWidth)).withCentre(isThreeVal ? thumbPoint : maxPoint));
+                g.setColour(Colours::white);
+                Point<float> tri0, tri1, tri2;
+                tri0 = maxPoint;
+                tri1 = maxPoint;
+                tri2 = maxPoint;
+
+                tri1.x -= thumbWidth;
+                tri2.x -= thumbWidth;
+                tri1.y += thumbWidth / 1.73205080757;
+                tri2.y -= thumbWidth / 1.73205080757;
+
+                Path triangle;
+                triangle.addTriangle(tri0, tri1, tri2);
+                g.fillPath(triangle);
             }
 
             if (isTwoVal || isThreeVal)
