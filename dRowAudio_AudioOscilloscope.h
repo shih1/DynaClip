@@ -100,20 +100,9 @@ public:
     /** @internal */
     void timerCallback() override;
 
-    float getPowerAverage(int samples)
-    {
-        float powerAverage = 0;
-        for (int x = samples; --x >= 0;)
-        {
-            powerAverage += circularBufferPower[bufferPos.load()];
-        }
-        return powerAverage;
-    }
-
 private:
     //==============================================================================
     juce::HeapBlock<float> circularBufferMax, circularBufferMin;
-    juce::HeapBlock<float> circularBufferPower;
 
     int bufferSizeMask;
     float currentMax, currentMin;

@@ -102,7 +102,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
         nullptr));
 
     layout.add(std::make_unique<juce::AudioParameterBool>("makeupGain", "makeupGain", true));
-    layout.add(std::make_unique<juce::AudioParameterBool>("oversample", "oversample", true));
+    layout.add(std::make_unique<juce::AudioParameterBool>("oversample", "oversample", false));
     layout.add(std::make_unique<juce::AudioParameterBool>("sidechain", "sidechain", false));
 
     return layout;

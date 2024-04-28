@@ -84,6 +84,8 @@ void DynaClipAudioProcessorEditor::paint(juce::Graphics &g)
 {
     using namespace juce;
 
+    nameLabel.setText("power " + String(audioProcessor.rmsLevelDry) + " " + String(audioProcessor.rmsLevelWet), juce::dontSendNotification);
+
     // (Our component is opaque, so we must completely fill the background with a solid colour)
     g.fillAll(Colours::black);
 
@@ -103,6 +105,17 @@ void DynaClipAudioProcessorEditor::paint(juce::Graphics &g)
     }
     // std::cout << displayBoundary.getWidth() << std::endl;
 
+    if (audioProcessor.rmsLevelDry > audioProcessor.rmsLevelWet)
+    {
+        // removeAllChildren()
+        removeChildComponent(&*audioProcessor.overlappingOscilloscope.oscilloscope1);
+        addAndMakeVisible(*audioProcessor.overlappingOscilloscope.oscilloscope1);
+    }
+    else
+    {
+        removeChildComponent(&*audioProcessor.overlappingOscilloscope.oscilloscope0);
+        addAndMakeVisible(*audioProcessor.overlappingOscilloscope.oscilloscope0);
+    }
     audioProcessor.overlappingOscilloscope.paint(g);
 }
 
@@ -148,7 +161,9 @@ void DynaClipAudioProcessorEditor::resized()
     // oscilloscopeArea += scopeExtension;
     // configure bottom area****==============****==============
     oscilloscopeBoundary.setBounds(oscilloscopeArea.getX(), oscilloscopeArea.getY(), oscilloscopeArea.getWidth(), oscilloscopeArea.getHeight());
-    audioProcessor.overlappingOscilloscope.setBounds(oscilloscopeArea);
+    // audioProcessor.overlappingOscilloscope.setBounds(oscilloscopeArea);
+    audioProcessor.overlappingOscilloscope.oscilloscope0->setBounds(oscilloscopeArea);
+    audioProcessor.overlappingOscilloscope.oscilloscope1->setBounds(oscilloscopeArea);
 
     auto row1 = bounds.removeFromTop(bounds.getHeight() * 0.33);
     rowLabel0.setBounds(row1.getX() + row1.getWidth() / 20, row1.getY(), rowLabel0.getFont().getStringWidth(rowLabel0.getText()), rowLabel0.getFont().getHeight());
@@ -207,6 +222,6 @@ std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
         &nameLabel,
         &rowLabel0,
         &rowLabel1,
-        &audioProcessor.overlappingOscilloscope,
-    };
+        &*audioProcessor.overlappingOscilloscope.oscilloscope0,
+        &*audioProcessor.overlappingOscilloscope.oscilloscope1};
 }
