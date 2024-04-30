@@ -14,9 +14,10 @@
 #include <BinaryData.h>
 #include "DynaClipLookAndFeel.h"
 #include "Display.h"
+#include "HorizontalMeter.h"
 //==============================================================================
 
-class DynaClipAudioProcessorEditor : public juce::AudioProcessorEditor
+class DynaClipAudioProcessorEditor : public juce::AudioProcessorEditor, juce::Timer
 {
 public:
     DynaClipAudioProcessorEditor(DynaClipAudioProcessor &);
@@ -25,6 +26,7 @@ public:
     //==============================================================================
     void paint(juce::Graphics &) override;
     void resized() override;
+    void timerCallback() override;
 
 private:
     float labelPositionRow0 = 0.23;
@@ -85,6 +87,8 @@ private:
 
     Label rowLabel0;
     Label rowLabel1;
+
+    HorizontalMeter horizontalMeterDry, horizontalMeterWet;
 
     std::vector<juce::Component *>
     getComps();

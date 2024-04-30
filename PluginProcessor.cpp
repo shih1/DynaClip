@@ -245,7 +245,6 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
     auto totalNumInputChannels = getTotalNumInputChannels();
     auto totalNumOutputChannels = getTotalNumOutputChannels();
 
-    rmsLevelDry = buffer.getRMSLevel(0, 0, buffer.getNumSamples());
     // In case we have more outputs than inputs, this code clears any output
     // channels that didn't contain input data, (because these aren't
     // guaranteed to be empty - they may contain garbage).
@@ -269,6 +268,8 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
     // apply output Gain
     inputGainModule.setGainDecibels(chainSettings.inputGain);
     inputGainModule.process(dsp::ProcessContextReplacing<float>(block));
+
+    rmsLevelDry = Decibels::gainToDecibels(buffer.getRMSLevel(0, 0, buffer.getNumSamples()));
 
     mixer.pushDrySamples(block);
     overlappingOscilloscope.oscilloscope0->processBlock(block.getChannelPointer(0), block.getNumSamples());
@@ -309,7 +310,7 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
     mixer.setWetMixProportion(chainSettings.depth);
     mixer.mixWetSamples(block);
     overlappingOscilloscope.oscilloscope1->processBlock(block.getChannelPointer(0), block.getNumSamples());
-    rmsLevelWet = buffer.getRMSLevel(0, 0, buffer.getNumSamples());
+    rmsLevelWet = Decibels::gainToDecibels(buffer.getRMSLevel(0, 0, buffer.getNumSamples()));
 }
 
 //==============================================================================

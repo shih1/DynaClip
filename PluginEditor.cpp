@@ -73,6 +73,8 @@ DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcesso
     setResizeLimits(width * initialScaleFactor, height * initialScaleFactor, width * resizeLimitFactor, height * resizeLimitFactor);
     getConstrainer()->setFixedAspectRatio(float(width) / float(height));
     setSize(width * initialScaleFactor, height * initialScaleFactor);
+
+    startTimerHz(24);
 }
 
 DynaClipAudioProcessorEditor::~DynaClipAudioProcessorEditor()
@@ -117,6 +119,14 @@ void DynaClipAudioProcessorEditor::paint(juce::Graphics &g)
         addAndMakeVisible(*audioProcessor.overlappingOscilloscope.oscilloscope0);
     }
     audioProcessor.overlappingOscilloscope.paint(g);
+}
+
+void DynaClipAudioProcessorEditor::timerCallback()
+{
+    horizontalMeterDry.setLevel(audioProcessor.rmsLevelDry);
+    horizontalMeterWet.setLevel(audioProcessor.rmsLevelWet);
+    horizontalMeterDry.repaint();
+    horizontalMeterWet.repaint();
 }
 
 void DynaClipAudioProcessorEditor::resized()
@@ -177,7 +187,10 @@ void DynaClipAudioProcessorEditor::resized()
     row2.removeFromTop(row2.getHeight() / 20);
     rowBoundary1.setBounds(row2.getX(), row2.getY(), row2.getWidth(), row2.getHeight());
 
-    auto row3 = bounds;
+    auto row3 = bounds; // should be the buttons but we will add some meters down here
+
+    horizontalMeterDry.setBounds(row3.removeFromTop(row3.getHeight() / 2));
+    horizontalMeterWet.setBounds(row3);
 
     // set row 1
     auto attackTimeSliderArea = row1.removeFromLeft(row1.getWidth() * 0.20);
@@ -223,5 +236,9 @@ std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
         &rowLabel0,
         &rowLabel1,
         &*audioProcessor.overlappingOscilloscope.oscilloscope0,
-        &*audioProcessor.overlappingOscilloscope.oscilloscope1};
+        &*audioProcessor.overlappingOscilloscope.oscilloscope1,
+        &horizontalMeterDry,
+        &horizontalMeterWet
+
+    };
 }
