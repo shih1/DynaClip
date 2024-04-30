@@ -131,6 +131,12 @@ void DynaClipAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBloc
     ballisticsFilter.setReleaseTime(0);
     ballisticsFilter.setLevelCalculationType(dsp::BallisticsFilterLevelCalculationType::peak);
     ballisticsFilter.prepare(spec);
+
+    rmsLevelDry.reset(sampleRate, 0.5);
+    rmsLevelWet.reset(sampleRate, 0.5);
+
+    rmsLevelDry.setTargetValue(-100.f);
+    rmsLevelWet.setTargetValue(-100.f);
 }
 
 void DynaClipAudioProcessor::processBlockBypassed(AudioBuffer<float> &buffer, MidiBuffer &midiMessages)
@@ -242,6 +248,10 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
 {
 
     juce::ScopedNoDenormals noDenormals;
+
+    rmsLevelDry.skip(buffer.getNumSamples());
+    rmsLevelWet.skip(buffer.getNumSamples());
+
     auto totalNumInputChannels = getTotalNumInputChannels();
     auto totalNumOutputChannels = getTotalNumOutputChannels();
 
@@ -269,8 +279,16 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
     inputGainModule.setGainDecibels(chainSettings.inputGain);
     inputGainModule.process(dsp::ProcessContextReplacing<float>(block));
 
-    rmsLevelDry = Decibels::gainToDecibels(buffer.getRMSLevel(0, 0, buffer.getNumSamples()));
+    const auto rmsLevelDryTmp = Decibels::gainToDecibels(buffer.getRMSLevel(0, 0, buffer.getNumSamples()));
 
+    if (rmsLevelDryTmp <= rmsLevelWet.getCurrentValue())
+    {
+        rmsLevelDry.setTargetValue(rmsLevelDryTmp);
+    }
+    else
+    {
+        rmsLevelDry.setCurrentAndTargetValue(rmsLevelDryTmp);
+    }
     mixer.pushDrySamples(block);
     overlappingOscilloscope.oscilloscope0->processBlock(block.getChannelPointer(0), block.getNumSamples());
 
@@ -310,7 +328,15 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
     mixer.setWetMixProportion(chainSettings.depth);
     mixer.mixWetSamples(block);
     overlappingOscilloscope.oscilloscope1->processBlock(block.getChannelPointer(0), block.getNumSamples());
-    rmsLevelWet = Decibels::gainToDecibels(buffer.getRMSLevel(0, 0, buffer.getNumSamples()));
+    const auto rmsLevelWetTmp = Decibels::gainToDecibels(buffer.getRMSLevel(0, 0, buffer.getNumSamples()));
+    if (rmsLevelWetTmp <= rmsLevelWet.getCurrentValue())
+    {
+        rmsLevelWet.setTargetValue(rmsLevelWetTmp);
+    }
+    else
+    {
+        rmsLevelWet.setCurrentAndTargetValue(rmsLevelWetTmp);
+    }
 }
 
 //==============================================================================

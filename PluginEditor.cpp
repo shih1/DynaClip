@@ -86,7 +86,7 @@ void DynaClipAudioProcessorEditor::paint(juce::Graphics &g)
 {
     using namespace juce;
 
-    nameLabel.setText("power " + String(audioProcessor.rmsLevelDry) + " " + String(audioProcessor.rmsLevelWet), juce::dontSendNotification);
+    // nameLabel.setText("power " + String(audioProcessor.rmsLevelDry) + " " + String(audioProcessor.rmsLevelWet), juce::dontSendNotification);
 
     // (Our component is opaque, so we must completely fill the background with a solid colour)
     g.fillAll(Colours::black);
@@ -107,7 +107,7 @@ void DynaClipAudioProcessorEditor::paint(juce::Graphics &g)
     }
     // std::cout << displayBoundary.getWidth() << std::endl;
 
-    if (audioProcessor.rmsLevelDry > audioProcessor.rmsLevelWet)
+    if (audioProcessor.rmsLevelDry.getCurrentValue() > audioProcessor.rmsLevelWet.getCurrentValue())
     {
         // removeAllChildren()
         removeChildComponent(&*audioProcessor.overlappingOscilloscope.oscilloscope1);
@@ -123,8 +123,8 @@ void DynaClipAudioProcessorEditor::paint(juce::Graphics &g)
 
 void DynaClipAudioProcessorEditor::timerCallback()
 {
-    horizontalMeterDry.setLevel(audioProcessor.rmsLevelDry);
-    horizontalMeterWet.setLevel(audioProcessor.rmsLevelWet);
+    horizontalMeterDry.setLevel(audioProcessor.rmsLevelDry.getCurrentValue());
+    horizontalMeterWet.setLevel(audioProcessor.rmsLevelWet.getCurrentValue());
     horizontalMeterDry.repaint();
     horizontalMeterWet.repaint();
 }
