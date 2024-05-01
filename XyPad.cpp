@@ -72,6 +72,29 @@ void XyPad::resized()
     }
 }
 
+void XyPad::paint(Graphics &g)
+{
+    const auto bounds = getLocalBounds().toFloat();
+    g.setGradientFill(ColourGradient{Colours::black.brighter(0.2f), bounds.getTopLeft(), Colours::black.brighter(0.1f), bounds.getBottomLeft(), false});
+    g.fillRoundedRectangle(bounds, 10);
+
+    const auto r = thumbWidth / 2.f;
+    const auto thumbX = thumb.getX() + r;
+    const auto thumbY = thumb.getY() + r;
+
+    g.setColour(Colours::violet);
+    g.drawLine(Line<float>{{0.f, thumbY}, {bounds.getWidth(), thumbY}});
+
+    g.setColour(Colours::cyan);
+    g.drawLine(Line<float>{{thumbX, 0.f}, {thumbX, bounds.getHeight()}});
+
+    Path circle;
+    circle.addEllipse(thumb.getBoundsInParent().toFloat());
+
+    const DropShadow dropShadow;
+    dropShadow.drawForPath(g, circle);
+}
+
 void XyPad::sliderValueChanged(Slider *slider)
 {
     if (thumb.isMouseOverOrDragging(false))

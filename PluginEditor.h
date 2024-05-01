@@ -16,6 +16,7 @@
 #include "Display.h"
 #include "HorizontalMeter.h"
 #include "VerticalMeter.h"
+#include "XyPad.h"
 //==============================================================================
 
 class DynaClipAudioProcessorEditor : public juce::AudioProcessorEditor, juce::Timer
@@ -93,6 +94,7 @@ private:
 
     VerticalMeter verticalMeterDry, verticalMeterWet;
 
+    XyPad xyPad;
     std::vector<juce::Component *>
     getComps();
 

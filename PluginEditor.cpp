@@ -65,10 +65,14 @@ DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcesso
     ySlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
     clipSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
 
+    xyPad.registerSlider(&xSlider, XyPad::Axis::Y);
+    xyPad.registerSlider(&ySlider, XyPad::Axis::X);
+
     for (auto *comp : getComps())
     {
         addAndMakeVisible(comp);
     }
+
     int width = 375;
     int height = 667;
     float initialScaleFactor = 1;
@@ -83,6 +87,8 @@ DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcesso
 
 DynaClipAudioProcessorEditor::~DynaClipAudioProcessorEditor()
 {
+    xyPad.deregisterSlider(&xSlider);
+    xyPad.deregisterSlider(&ySlider);
 }
 
 //==============================================================================
@@ -162,9 +168,10 @@ void DynaClipAudioProcessorEditor::resized()
 
     auto displayArea = topSquareArea;
 
-    display.setBounds(displayArea);
+    display.setBounds(logoArea);
     displayBoundary.setBounds(displayArea.getX(), displayArea.getY(), displayArea.getWidth(), displayArea.getHeight());
 
+    xyPad.setBounds(displayArea);
     ySlider.setBounds(ySliderArea);
     clipSlider.setBounds(clipSliderArea);
     xSlider.setBounds(xSliderArea);
@@ -250,7 +257,8 @@ std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
         &horizontalMeterDry,
         &horizontalMeterWet,
         &verticalMeterDry,
-        &verticalMeterWet
+        &verticalMeterWet,
+        &xyPad
 
     };
 }
