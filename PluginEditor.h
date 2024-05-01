@@ -15,6 +15,7 @@
 #include "DynaClipLookAndFeel.h"
 #include "Display.h"
 #include "HorizontalMeter.h"
+#include "VerticalMeter.h"
 //==============================================================================
 
 class DynaClipAudioProcessorEditor : public juce::AudioProcessorEditor, juce::Timer
@@ -89,6 +90,8 @@ private:
     Label rowLabel1;
 
     HorizontalMeter horizontalMeterDry, horizontalMeterWet;
+
+    VerticalMeter verticalMeterDry, verticalMeterWet;
 
     std::vector<juce::Component *>
     getComps();

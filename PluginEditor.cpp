@@ -33,7 +33,11 @@ DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcesso
       ceilingSliderAttachment(p.apvts, "outputGain", ceilingSlider.slider),
       clipSliderAttachment(p.apvts, "clip", clipSlider),
       xSliderAttachment(p.apvts, "x", xSlider),
-      ySliderAttachment(p.apvts, "y", ySlider)
+      ySliderAttachment(p.apvts, "y", ySlider),
+      verticalMeterDry([&]() -> float
+                       { return audioProcessor.rmsLevelDry.getCurrentValue(); }),
+      verticalMeterWet([&]() -> float
+                       { return audioProcessor.rmsLevelWet.getCurrentValue(); })
 
 {
 
@@ -97,13 +101,14 @@ void DynaClipAudioProcessorEditor::paint(juce::Graphics &g)
     int lineThinckness = 1;
     g.drawRoundedRectangle(displayBoundary.reduced(0), cornerSize, 2);
 
+    g.drawRoundedRectangle(rowBoundary0.reduced(2), cornerSize, lineThinckness);
+    g.drawRoundedRectangle(rowBoundary1.reduced(2), cornerSize, lineThinckness);
+
     if (false)
     {
-        g.drawRoundedRectangle(oscilloscopeBoundary.reduced(5), cornerSize, 0.5);
-        g.drawRoundedRectangle(rowBoundary0.reduced(5), cornerSize, lineThinckness);
-        g.drawRoundedRectangle(rowBoundary1.reduced(5), cornerSize, lineThinckness);
-
         g.drawRoundedRectangle(topBoundary.reduced(0), cornerSize, 0.5);
+
+        g.drawRoundedRectangle(oscilloscopeBoundary.reduced(5), cornerSize, 0.5);
     }
     // std::cout << displayBoundary.getWidth() << std::endl;
 
@@ -168,6 +173,11 @@ void DynaClipAudioProcessorEditor::resized()
 
     auto oscilloscopeArea = bounds.removeFromTop(bounds.getHeight() * 0.30);
 
+    auto leftVerticalMeter = oscilloscopeArea.removeFromLeft(oscilloscopeArea.getWidth() / 10);
+    auto rightVerticalMeter = oscilloscopeArea.removeFromRight(oscilloscopeArea.getWidth() * 10 / 90);
+
+    verticalMeterDry.setBounds(leftVerticalMeter);
+    verticalMeterWet.setBounds(rightVerticalMeter);
     // oscilloscopeArea += scopeExtension;
     // configure bottom area****==============****==============
     oscilloscopeBoundary.setBounds(oscilloscopeArea.getX(), oscilloscopeArea.getY(), oscilloscopeArea.getWidth(), oscilloscopeArea.getHeight());
@@ -238,7 +248,9 @@ std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
         &*audioProcessor.overlappingOscilloscope.oscilloscope0,
         &*audioProcessor.overlappingOscilloscope.oscilloscope1,
         &horizontalMeterDry,
-        &horizontalMeterWet
+        &horizontalMeterWet,
+        &verticalMeterDry,
+        &verticalMeterWet
 
     };
 }
