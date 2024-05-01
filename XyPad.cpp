@@ -1,0 +1,92 @@
+#pragma once
+
+#include <JuceHeader.h>
+#include "XyPad.h"
+
+XyPad::Thumb::Thumb()
+{
+    constrainer.setMinimumOnscreenAmounts(thumbWidth, thumbWidth, thumbWidth, thumbWidth);
+}
+
+void XyPad::Thumb::mouseDown(const MouseEvent &event)
+{
+    dragger.startDraggingComponent(this, event);
+}
+
+void XyPad::Thumb::mouseDrag(const MouseEvent &event)
+{
+    dragger.dragComponent(this, event, &constrainer);
+    if (moveCallback)
+        moveCallback(getPosition().toDouble());
+}
+void XyPad::Thumb::paint(Graphics &g)
+{
+    g.setColour(Colours::white);
+    g.fillEllipse(getLocalBounds().toFloat());
+}
+
+XyPad::XyPad()
+{
+    addAndMakeVisible(thumb);
+    thumb.moveCallback = [&](Point<double> position)
+    {
+        const std::lock_guard<std::mutex> lock(mutex);
+        const auto bounds = getLocalBounds().toDouble();
+        const auto w = static_cast<double>(thumbWidth);
+
+        xSlider->setValue(jmap(position.getX(), 0.0, bounds.getWidth() - w, xSlider->getMinimum(), xSlider->getMaximum()));
+        ySlider->setValue(jmap(position.getY(), 0.0, bounds.getHeight() - w, ySlider->getMinimum(), ySlider->getMaximum()));
+
+        repaint();
+    };
+}
+
+void XyPad::registerSlider(Slider *slider, Axis axis)
+{
+    slider->addListener(this);
+    // not sure if mutex is needed during registartion??
+    const std::lock_guard<std::mutex> lock(mutex);
+    if (axis == X)
+        xSlider = slider;
+    if (axis == Y)
+        ySlider = slider;
+}
+
+void XyPad::deregisterSlider(Slider *slider)
+{
+    slider->removeListener(this);
+    const std::lock_guard<std::mutex> lock(mutex);
+}
+
+void XyPad::resized()
+{
+    thumb.setBounds(getLocalBounds().withSizeKeepingCentre(thumbWidth, thumbWidth));
+
+    if (!(xSlider == nullptr))
+    {
+        sliderValueChanged(xSlider);
+    }
+    if (!(ySlider == nullptr))
+    {
+        sliderValueChanged(ySlider);
+    }
+}
+
+void XyPad::sliderValueChanged(Slider *slider)
+{
+    if (thumb.isMouseOverOrDragging(false))
+        return;
+    const auto bounds = getLocalBounds().toDouble();
+    const auto w = static_cast<double>(thumbWidth);
+    if (slider == xSlider)
+    {
+        thumb.setTopLeftPosition(
+            jmap(slider->getValue(), slider->getMinimum(), slider->getMaximum(), 0.0, bounds.getWidth() - w), thumb.getY());
+    }
+    if (slider == ySlider)
+    {
+        thumb.setTopLeftPosition(
+            thumb.getX(), jmap(slider->getValue(), slider->getMinimum(), slider->getMaximum(), 0.0, bounds.getWidth() - w));
+    }
+    repaint();
+}
