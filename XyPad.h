@@ -1,8 +1,9 @@
 #pragma once
 
 #include <JuceHeader.h>
+#include "PluginProcessor.h"
 
-class XyPad : public Component, Slider::Listener
+class XyPad : public Component, Slider::Listener, juce::Timer
 {
 public:
     enum Axis
@@ -25,7 +26,7 @@ public:
         ComponentDragger dragger;
     };
 
-    XyPad();
+    XyPad(DynaClipAudioProcessor *audioProcessor);
 
     void registerSlider(Slider *slider, Axis axis);
     void deregisterSlider(Slider *slider);
@@ -33,12 +34,17 @@ public:
     void resized() override;
     void paint(Graphics &g) override;
 
+    void timerCallback() override;
+
 private:
     void sliderValueChanged(Slider *slider) override;
+    juce::Image displayImage;
 
     Thumb thumb;
     Slider *xSlider, *ySlider;
-    static constexpr int thumbWidth = 5;
+    DynaClipAudioProcessor *audioProcessor;
+
+    static constexpr int thumbWidth = 10;
 
     std::mutex mutex;
 };

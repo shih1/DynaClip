@@ -37,7 +37,7 @@ private:
     // This reference is provided as a quick way for your editor to
     // access the processor object that created it.
     DynaClipAudioProcessor &audioProcessor;
-    DisplayComponent display;
+    // DisplayComponent display;
 
     using APVTS = juce::AudioProcessorValueTreeState;
     using Attachment = APVTS::SliderAttachment;

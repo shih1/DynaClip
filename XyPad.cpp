@@ -21,11 +21,15 @@ void XyPad::Thumb::mouseDrag(const MouseEvent &event)
 }
 void XyPad::Thumb::paint(Graphics &g)
 {
+
     g.setColour(Colours::white);
     g.fillEllipse(getLocalBounds().toFloat());
 }
+// DisplayComponent::DisplayComponent(DynaClipAudioProcessor *p) : audioProcessor(p)
 
-XyPad::XyPad()
+// XyPad(DynaClipAudioProcessor *audioProcessor);
+
+XyPad::XyPad(DynaClipAudioProcessor *audioProcessor) : audioProcessor(audioProcessor)
 {
     addAndMakeVisible(thumb);
     thumb.moveCallback = [&](Point<double> position)
@@ -35,10 +39,11 @@ XyPad::XyPad()
         const auto w = static_cast<double>(thumbWidth);
 
         xSlider->setValue(jmap(position.getX(), 0.0, bounds.getWidth() - w, xSlider->getMinimum(), xSlider->getMaximum()));
-        ySlider->setValue(jmap(position.getY(), 0.0, bounds.getHeight() - w, ySlider->getMinimum(), ySlider->getMaximum()));
+        ySlider->setValue(jmap(position.getY(), 0.0, bounds.getHeight() - w, ySlider->getMaximum(), ySlider->getMinimum()));
 
         repaint();
     };
+    startTimerHz(120);
 }
 
 void XyPad::registerSlider(Slider *slider, Axis axis)
@@ -70,19 +75,32 @@ void XyPad::resized()
     {
         sliderValueChanged(ySlider);
     }
+
+    Image oldImage(displayImage);
+    displayImage = Image(Image::ARGB,
+                         jmax(1, getWidth() - thumbWidth), jmax(1, getHeight() - thumbWidth),
+                         true);
+    displayImage.clear(displayImage.getBounds(), Colours::black);
+
+    if (oldImage.isValid())
+        displayImage = oldImage.rescaled(displayImage.getWidth(), displayImage.getHeight());
 }
 
 void XyPad::paint(Graphics &g)
 {
     const auto bounds = getLocalBounds().toFloat();
-    g.setGradientFill(ColourGradient{Colours::black.brighter(0.2f), bounds.getTopLeft(), Colours::black.brighter(0.1f), bounds.getBottomLeft(), false});
-    g.fillRoundedRectangle(bounds, 10);
+
+    // g.setGradientFill(ColourGradient{Colours::black.brighter(0.2f), bounds.getTopLeft(), Colours::black.brighter(0.1f), bounds.getBottomLeft(), false});
+    // g.fillRoundedRectangle(bounds, 10);
+    g.setColour(Colours::black);
+    g.fillRoundedRectangle(bounds, 1);
+    g.drawImageAt(displayImage, thumbWidth / 2, thumbWidth / 2);
 
     const auto r = thumbWidth / 2.f;
     const auto thumbX = thumb.getX() + r;
     const auto thumbY = thumb.getY() + r;
 
-    g.setColour(Colours::violet);
+    g.setColour(Colours::cyan);
     g.drawLine(Line<float>{{0.f, thumbY}, {bounds.getWidth(), thumbY}});
 
     g.setColour(Colours::cyan);
@@ -111,5 +129,48 @@ void XyPad::sliderValueChanged(Slider *slider)
         thumb.setTopLeftPosition(
             thumb.getX(), jmap(slider->getValue(), slider->getMaximum(), slider->getMinimum(), 0.0, bounds.getWidth() - w));
     }
+    repaint();
+}
+
+void XyPad::timerCallback()
+{
+    using namespace juce;
+
+    auto chainSettings = getChainSettings(audioProcessor->apvts);
+
+    // (Our component is opaque, so we must completely fill the background with a solid colour)
+    Graphics g(displayImage);
+
+    g.fillAll(Colours::black);
+
+    auto responseArea = getLocalBounds();
+    auto w = responseArea.getWidth();
+
+    std::vector<double> mags;
+
+    for (float i = 0; i < w; i++)
+    {
+        mags.push_back(audioProcessor->transferFunction.transfer(i / w));
+    }
+
+    Path responseCurve;
+
+    const double outputMin = responseArea.getBottom();
+    const double outputMax = responseArea.getY();
+
+    auto map = [outputMin, outputMax](double input)
+    {
+        return jmap(input, 0.0, 1.0, outputMin, outputMax);
+    };
+
+    responseCurve.startNewSubPath(responseArea.getX(), map(mags.front()));
+
+    for (size_t i = 1; i < mags.size(); ++i)
+    {
+        responseCurve.lineTo(responseArea.getX() + i, map(mags[i]));
+    }
+
+    g.setColour(Colours::white);
+    g.strokePath(responseCurve, PathStrokeType(2.0f));
     repaint();
 }

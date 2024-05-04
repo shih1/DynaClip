@@ -13,7 +13,8 @@
 
 DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcessor &p)
     : AudioProcessorEditor(&p),
-      display(&p),
+      //   display(&p),
+      xyPad(&p),
       audioProcessor(p),
       attackTimeSlider("attack", labelPositionRow0),
       releaseTimeSlider("release", labelPositionRow0),
@@ -168,7 +169,7 @@ void DynaClipAudioProcessorEditor::resized()
 
     auto displayArea = topSquareArea;
 
-    display.setBounds(logoArea);
+    // display.setBounds(logoArea);
     displayBoundary.setBounds(displayArea.getX(), displayArea.getY(), displayArea.getWidth(), displayArea.getHeight());
 
     xyPad.setBounds(displayArea);
@@ -237,7 +238,7 @@ std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
 {
 
     return {
-        &display,
+        // &display,
         &attackTimeSlider,
         &releaseTimeSlider,
         &transientSlider,
