@@ -80,6 +80,13 @@ void XyPad::resized()
     displayImage = Image(Image::ARGB,
                          jmax(1, getWidth() - thumbWidth), jmax(1, getHeight() - thumbWidth),
                          true);
+
+    std::cout << "Height" << std::endl;
+    std::cout << displayImage.getWidth() << std::endl;
+    std::cout << getWidth() << std::endl;
+    std::cout << "Width" << std::endl;
+    std::cout << displayImage.getHeight() << std::endl;
+    std::cout << getHeight() << std::endl;
     displayImage.clear(displayImage.getBounds(), Colours::black);
 
     if (oldImage.isValid())
@@ -95,6 +102,7 @@ void XyPad::paint(Graphics &g)
     g.setColour(Colours::black);
     g.fillRoundedRectangle(bounds, 1);
     g.drawImageAt(displayImage, thumbWidth / 2, thumbWidth / 2);
+    // g.drawImageAt(displayImage, thumbWidth, thumbWidth);
 
     const auto r = thumbWidth / 2.f;
     const auto thumbX = thumb.getX() + r;

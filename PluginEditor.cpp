@@ -66,7 +66,7 @@ DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcesso
     ySlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
     clipSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
 
-    xyPad.registerSlider(&ySlider, XyPad::Axis::Y);
+    xyPad.registerSlider(&clipSlider, XyPad::Axis::Y);
     xyPad.registerSlider(&xSlider, XyPad::Axis::X);
 
     for (auto *comp : getComps())
@@ -152,7 +152,6 @@ void DynaClipAudioProcessorEditor::resized()
 
     topBoundary.setBounds(topSquareArea.getX(), topSquareArea.getY(), topSquareArea.getWidth(), topSquareArea.getHeight());
 
-    // remove 40 % off the top
     // configure top area****==============****==============
 
     auto sliderWidth = topSquareArea.getHeight() / 7;
