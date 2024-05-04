@@ -38,7 +38,7 @@ private:
 
     Thumb thumb;
     Slider *xSlider, *ySlider;
-    static constexpr int thumbWidth = 40;
+    static constexpr int thumbWidth = 5;
 
     std::mutex mutex;
 };

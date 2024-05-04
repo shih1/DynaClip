@@ -109,7 +109,7 @@ void XyPad::sliderValueChanged(Slider *slider)
     if (slider == ySlider)
     {
         thumb.setTopLeftPosition(
-            thumb.getX(), jmap(slider->getValue(), slider->getMinimum(), slider->getMaximum(), 0.0, bounds.getWidth() - w));
+            thumb.getX(), jmap(slider->getValue(), slider->getMaximum(), slider->getMinimum(), 0.0, bounds.getWidth() - w));
     }
     repaint();
 }
