@@ -65,8 +65,8 @@ DynaClipAudioProcessorEditor::DynaClipAudioProcessorEditor(DynaClipAudioProcesso
     ySlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
     clipSlider.setColour(Slider::ColourIds::textBoxOutlineColourId, Colours::transparentBlack);
 
-    xyPad.registerSlider(&xSlider, XyPad::Axis::Y);
-    xyPad.registerSlider(&ySlider, XyPad::Axis::X);
+    xyPad.registerSlider(&ySlider, XyPad::Axis::Y);
+    xyPad.registerSlider(&xSlider, XyPad::Axis::X);
 
     for (auto *comp : getComps())
     {
