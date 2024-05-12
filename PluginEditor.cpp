@@ -210,27 +210,26 @@ void DynaClipAudioProcessorEditor::resized()
     horizontalMeterWet.setBounds(row3);
 
     // set row 1
-    auto attackTimeSliderArea = row1.removeFromLeft(row1.getWidth() * 0.20);
-    auto releaseTimeSliderArea = row1.removeFromLeft(row1.getWidth() * 0.25);
-    auto transientSliderArea = row1.removeFromLeft(row1.getWidth() * 0.33);
-    auto sensSliderArea = row1.removeFromLeft(row1.getWidth() * 0.50);
-    auto kneeSliderArea = row1;
+    auto attackTimeSliderArea = row1.removeFromLeft(row1.getWidth() * 0.25);
+    auto releaseTimeSliderArea = row1.removeFromLeft(row1.getWidth() * 0.33);
+    auto transientSliderArea = row1.removeFromLeft(row1.getWidth() * 0.5);
+    auto sensSliderArea = row1;
 
     attackTimeSlider.setBounds(attackTimeSliderArea);
     releaseTimeSlider.setBounds(releaseTimeSliderArea);
     transientSlider.setBounds(transientSliderArea);
     sensSlider.setBounds(sensSliderArea);
-    kneeSlider.setBounds(kneeSliderArea);
 
     // set row 2
-    auto driveSliderArea = row2.removeFromLeft(row2.getWidth() * 0.33);
-    auto depthSliderArea = row2.removeFromLeft(row2.getWidth() * 0.53);
+    auto kneeSliderArea = row2.removeFromLeft(row2.getWidth() * 0.25);
+    auto depthSliderArea = row2.removeFromLeft(row2.getWidth() * 0.33);
+    auto driveSliderArea = row2.removeFromLeft(row2.getWidth() * 0.50);
     auto ceilingSliderArea = row2;
 
     driveSlider.setBounds(driveSliderArea);
     depthSlider.setBounds(depthSliderArea);
     ceilingSlider.setBounds(ceilingSliderArea);
-    // presetPanel.setBounds(presetPanelArea);
+    kneeSlider.setBounds(kneeSliderArea);
 }
 
 std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
