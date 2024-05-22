@@ -77,16 +77,12 @@ void XyPad::resized()
     }
 
     Image oldImage(displayImage);
-    displayImage = Image(Image::ARGB,
-                         jmax(1, getWidth() - thumbWidth), jmax(1, getHeight() - thumbWidth),
-                         true);
 
-    std::cout << "Height" << std::endl;
-    std::cout << displayImage.getWidth() << std::endl;
-    std::cout << getWidth() << std::endl;
-    std::cout << "Width" << std::endl;
-    std::cout << displayImage.getHeight() << std::endl;
-    std::cout << getHeight() << std::endl;
+    imageSize = jmax(1, getWidth() - (thumbWidth));
+    // int imageHeight = jmax(1, getWidth() - 3 * thumbWidth);
+
+    displayImage = Image(Image::ARGB, imageSize, imageSize, true);
+
     displayImage.clear(displayImage.getBounds(), Colours::black);
 
     if (oldImage.isValid())
@@ -152,18 +148,18 @@ void XyPad::timerCallback()
     g.fillAll(Colours::black);
 
     auto responseArea = getLocalBounds();
-    auto w = responseArea.getWidth();
 
     std::vector<double> mags;
 
-    for (float i = 0; i < w; i++)
+    for (float i = 0; i < imageSize; i++)
     {
-        mags.push_back(audioProcessor->transferFunction.transfer(i / w));
+        mags.push_back(audioProcessor->transferFunction.transfer(i / imageSize));
     }
 
     Path responseCurve;
 
-    const double outputMin = responseArea.getBottom();
+    // y coordinates for the image
+    const double outputMin = responseArea.getBottom() - thumbWidth;
     const double outputMax = responseArea.getY();
 
     auto map = [outputMin, outputMax](double input)

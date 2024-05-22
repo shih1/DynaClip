@@ -39,6 +39,7 @@ public:
 private:
     void sliderValueChanged(Slider *slider) override;
     juce::Image displayImage;
+    int imageSize;
 
     Thumb thumb;
     Slider *xSlider, *ySlider;
