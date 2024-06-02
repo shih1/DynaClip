@@ -151,9 +151,6 @@ float TransferFunction::transferSimple(const ChainSettings &chainSettings, const
 
 void TransferFunction::update(const TransferFunctionUpdate &chainSettings, const float &smoothedSignal)
 {
-
-    //    c.y = chainSettings.depth;
-    //
     c.y = 1.f - (1 - chainSettings.clip) - smoothedSignal * (chainSettings.transient);
 
     if (c.y <= 0.f)

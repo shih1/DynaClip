@@ -98,10 +98,6 @@ void DynaClipAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBloc
     sampleRateInternal = sampleRate;
     auto chainSettings = getChainSettings(apvts);
 
-    mySmoothedValue.reset(sampleRate, chainSettings.attackTime / 1000.f);
-    mySmoothedValue.setCurrentAndTargetValue(0.0f);
-    mySmoothedValue.setTargetValue(0.0f);
-
     filter.coefficients = juce::dsp::IIR::Coefficients<float>::makeFirstOrderHighPass(sampleRateInternal, chainSettings.sensitivity);
     filter.reset();
 
@@ -210,9 +206,6 @@ void DynaClipAudioProcessor::process(dsp::AudioBlock<float> &blockToProcess, con
 
             float absValueFiltered = std::abs(filteredSmoothTransient);
 
-            // mySmoothedValue.setTargetValue(absValueFiltered);
-            // = mySmoothedValue.getNextValue();
-
             // update transfer function
             TransferFunctionUpdate update = TransferFunctionUpdate::createFromChainSettings(chainSettings);
             transferFunction.update(update, ballisticValue);
@@ -293,13 +286,6 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
     overlappingOscilloscope.oscilloscope0->processBlock(block.getChannelPointer(0), block.getNumSamples());
 
     juce::dsp::AudioBlock<float> ovBlock = oversamplingModule.processSamplesUp(block);
-
-    if (time != chainSettings.attackTime)
-    {
-        time = chainSettings.attackTime;
-
-        mySmoothedValue.reset(sampleRateInternal, chainSettings.attackTime / 1000.f);
-    }
 
     ballisticsFilter.setAttackTime(chainSettings.attackTime);
     ballisticsFilter.setReleaseTime(chainSettings.releaseTime);
