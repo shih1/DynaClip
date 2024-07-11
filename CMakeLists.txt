@@ -4,7 +4,7 @@
 cmake_minimum_required(VERSION 3.15)
 
 
-project(DynaClipv1 VERSION 1.0.0)
+project(DynaClipV2 VERSION 1.0.0)
 
 option(JUCE_BUILD_EXTRAS "Build JUCE Extras" OFF)
 
@@ -34,18 +34,18 @@ juce_add_plugin(${PROJECT_NAME}
 
 #    FORMATS VST3 AU               # The formats to build. Other valid formats are: AAX Unity VST AU AUv3
     FORMATS Standalone VST3 AU
-    PRODUCT_NAME "DynaClipv1"
+    PRODUCT_NAME "DynaClipV2"
     )        # The name of the final executable, which can differ from the target name
 
 
-juce_generate_juce_header(DynaClipv1)
+juce_generate_juce_header(DynaClipV2)
 
 # `target_sources` adds source files to a target. We pass the target that needs the sources as the
 # first argument, then a visibility parameter for the sources which should normally be PRIVATE.
 # Finally, we supply a list of source files that will be built into the target. This is a standard
 # CMake command.
 
-target_sources(DynaClipv1
+target_sources(DynaClipV2
     PRIVATE
         PluginEditor.cpp
         PluginProcessor.cpp
@@ -66,7 +66,7 @@ target_sources(DynaClipv1
 # definitions will be visible both to your code, and also the JUCE module code, so for new
 # definitions, pick unique names that are unlikely to collide! This is a standard CMake command.
 
-target_compile_definitions(DynaClipv1
+target_compile_definitions(DynaClipV2
     PRIVATE
         # JUCE_WEB_BROWSER and JUCE_USE_CURL would be on by default, but you might not need them.
         JUCE_WEB_BROWSER=0  # If you remove this, add `NEEDS_WEB_BROWSER TRUE` to the `juce_add_plugin` call
@@ -88,7 +88,7 @@ target_compile_definitions(DynaClipv1
 # linked automatically. If we'd generated a binary data target above, we would need to link to it
 # here too. This is a standard CMake command.
 
-target_link_libraries(DynaClipv1
+target_link_libraries(DynaClipV2
     PRIVATE
         # AudioPluginData           # If we'd created a binary data target, we'd link to it here
         juce::juce_audio_utils
