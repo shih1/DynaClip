@@ -26,7 +26,7 @@ juce_add_plugin(${PROJECT_NAME}
 #    EDITOR_WANTS_KEYBOARD_FOCUS FALSE    # Does the editor need keyboard focus?
     COPY_PLUGIN_AFTER_BUILD TRUE        # Should the plugin be installed to a default location after building?
     PLUGIN_MANUFACTURER_CODE Shih              # A four-character manufacturer id with at least one upper-case character
-    PLUGIN_CODE Pixl                            # A unique four-character plugin id with exactly one upper-case character
+    PLUGIN_CODE abcd                            # A unique four-character plugin id with exactly one upper-case character
                                                 # GarageBand 10.3 requires the first letter to be upper-case, and the remaining letters to be lower-case
     
     # HARDENED_RUNTIME_ENABLED FALSE
