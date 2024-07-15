@@ -244,6 +244,7 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
 
     rmsLevelDry.skip(buffer.getNumSamples());
     rmsLevelWet.skip(buffer.getNumSamples());
+    controlSignal.skip(buffer.getNumSamples());
 
     auto totalNumInputChannels = getTotalNumInputChannels();
     auto totalNumOutputChannels = getTotalNumOutputChannels();
@@ -274,7 +275,7 @@ void DynaClipAudioProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce
 
     const auto rmsLevelDryTmp = Decibels::gainToDecibels(buffer.getRMSLevel(0, 0, buffer.getNumSamples()));
 
-    if (rmsLevelDryTmp <= rmsLevelWet.getCurrentValue())
+    if (rmsLevelDryTmp <= rmsLevelDry.getCurrentValue())
     {
         rmsLevelDry.setTargetValue(rmsLevelDryTmp);
     }

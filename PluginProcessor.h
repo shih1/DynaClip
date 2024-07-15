@@ -79,7 +79,7 @@ public:
 
     // AudioOscilloscope oscilloscopeL, oscilloscopeR;
     OverlappingOscilloscope overlappingOscilloscope;
-    LinearSmoothedValue<float> rmsLevelDry, rmsLevelWet;
+    LinearSmoothedValue<float> rmsLevelDry, rmsLevelWet, controlSignal;
 
 private:
     juce::dsp::IIR::Filter<float> filter; // IIR filter object
