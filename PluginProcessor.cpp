@@ -130,6 +130,7 @@ void DynaClipAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBloc
 
     rmsLevelDry.reset(sampleRate, 0.5);
     rmsLevelWet.reset(sampleRate, 0.5);
+    controlSignal.reset(sampleRate, 0.015); // ramp in seconds
 
     rmsLevelDry.setTargetValue(-100.f);
     rmsLevelWet.setTargetValue(-100.f);
@@ -206,9 +207,17 @@ void DynaClipAudioProcessor::process(dsp::AudioBlock<float> &blockToProcess, con
 
             float absValueFiltered = std::abs(filteredSmoothTransient);
 
+            if (ballisticValue <= controlSignal.getCurrentValue())
+            {
+                controlSignal.setTargetValue(ballisticValue);
+            }
+            else
+            {
+                controlSignal.setCurrentAndTargetValue(ballisticValue);
+            }
             // update transfer function
             TransferFunctionUpdate update = TransferFunctionUpdate::createFromChainSettings(chainSettings);
-            transferFunction.update(update, ballisticValue);
+            transferFunction.update(update, controlSignal.getCurrentValue());
 
             float wetValue = transferFunction.transfer(absValueRaw);
 
