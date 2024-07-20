@@ -207,14 +207,16 @@ void DynaClipAudioProcessor::process(dsp::AudioBlock<float> &blockToProcess, con
 
             float absValueFiltered = std::abs(filteredSmoothTransient);
 
-            if (ballisticValue <= controlSignal.getCurrentValue())
-            {
-                controlSignal.setTargetValue(ballisticValue);
-            }
-            else
-            {
-                controlSignal.setCurrentAndTargetValue(ballisticValue);
-            }
+            // if (ballisticValue <= controlSignal.getCurrentValue())
+            // {
+            //     controlSignal.setTargetValue(ballisticValue);
+            // }
+            // else
+            // {
+            //     controlSignal.setCurrentAndTargetValue(ballisticValue);
+            // }
+            controlSignal.setTargetValue(ballisticValue);
+
             // update transfer function
             TransferFunctionUpdate update = TransferFunctionUpdate::createFromChainSettings(chainSettings);
             transferFunction.update(update, controlSignal.getCurrentValue());
