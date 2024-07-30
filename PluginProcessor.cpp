@@ -19,8 +19,11 @@ DynaClipAudioProcessor::DynaClipAudioProcessor()
                          .withOutput("Output", juce::AudioChannelSet::stereo(), true)),
       apvts(*this, nullptr, JucePlugin_Name, createParameterLayout()),
       oversamplingModule(getTotalNumOutputChannels(), oversamplingFactor, juce::dsp::Oversampling<float>::FilterType::filterHalfBandPolyphaseIIR),
+      //   controlSignalDisplay(),
       mixer(32)
 {
+    controlSignalDisplay.clear();
+    controlSignalDisplay.setTraceColour(Colours::green);
 
     // presetManager = std::make_unique<Service::PresetManager>(apvts);
 }
@@ -130,7 +133,7 @@ void DynaClipAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBloc
 
     rmsLevelDry.reset(sampleRate, 0.5);
     rmsLevelWet.reset(sampleRate, 0.5);
-    controlSignal.reset(sampleRate, 0.015); // ramp in seconds
+    controlSignal.reset(sampleRate, 0.005); // ramp in seconds
 
     rmsLevelDry.setTargetValue(-100.f);
     rmsLevelWet.setTargetValue(-100.f);
@@ -197,25 +200,41 @@ void DynaClipAudioProcessor::process(dsp::AudioBlock<float> &blockToProcess, con
 
         for (int i = 0; i < blockToProcess.getNumSamples(); ++i)
         {
+
             float dryValue = channelData[i];
-            float ballisticValue = ballisticsFilter.processSample(channel, dryValue);
 
             // filtered signal
             float filteredSmoothTransient = filter.processSample(dryValue);
+            float absValueFiltered = std::abs(filteredSmoothTransient);
+
+            float ballisticValue = ballisticsFilter.processSample(channel, absValueFiltered);
 
             float absValueRaw = std::abs(dryValue);
 
-            float absValueFiltered = std::abs(filteredSmoothTransient);
+            if (ballisticValue <= controlSignal.getCurrentValue())
+            {
+                controlSignal.setTargetValue(ballisticValue);
+            }
+            else
+            {
+                controlSignal.setCurrentAndTargetValue(ballisticValue);
+            }
 
-            // if (ballisticValue <= controlSignal.getCurrentValue())
+            // if (ballisticValue > controlSignal.getCurrentValue())
             // {
-            //     controlSignal.setTargetValue(ballisticValue);
+            //     controlSignal.reset(0);
             // }
             // else
             // {
-            //     controlSignal.setCurrentAndTargetValue(ballisticValue);
             // }
-            controlSignal.setTargetValue(ballisticValue);
+
+            // if (absValueFiltered > controlSignal.getCurrentValue())
+            // {
+            // }
+            // std::cout << ballisticValue << std::endl;
+            // controlSignalDisplay.addSample(controlSignal.getCurrentValue());
+
+            controlSignalDisplay.addSample(controlSignal.getCurrentValue());
 
             // update transfer function
             TransferFunctionUpdate update = TransferFunctionUpdate::createFromChainSettings(chainSettings);

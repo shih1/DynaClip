@@ -14,6 +14,7 @@
 #include "dRowAudio_AudioOscilloscope.h"
 #include "OverlappingOscilloscope.h"
 
+#include "ControlSignalDisplay.h"
 //==============================================================================
 
 ChainSettings getChainSettings(juce::AudioProcessorValueTreeState &apvts);
@@ -79,6 +80,9 @@ public:
 
     // AudioOscilloscope oscilloscopeL, oscilloscopeR;
     OverlappingOscilloscope overlappingOscilloscope;
+
+    ControlSignalDisplay controlSignalDisplay;
+
     LinearSmoothedValue<float> rmsLevelDry, rmsLevelWet, controlSignal;
 
 private:

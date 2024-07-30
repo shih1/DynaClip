@@ -54,6 +54,7 @@ target_sources(DynaClipV2
         Display.cpp
         dRowAudio_AudioOscilloscope.cpp
         OverlappingOscilloscope.cpp
+        ControlSignalDisplay.cpp
         XyPad.cpp
         )
 

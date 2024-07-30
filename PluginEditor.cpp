@@ -189,8 +189,11 @@ void DynaClipAudioProcessorEditor::resized()
     // configure bottom area****==============****==============
     oscilloscopeBoundary.setBounds(oscilloscopeArea.getX(), oscilloscopeArea.getY(), oscilloscopeArea.getWidth(), oscilloscopeArea.getHeight());
     // audioProcessor.overlappingOscilloscope.setBounds(oscilloscopeArea);
-    audioProcessor.overlappingOscilloscope.oscilloscope0->setBounds(oscilloscopeArea);
-    audioProcessor.overlappingOscilloscope.oscilloscope1->setBounds(oscilloscopeArea);
+
+    audioProcessor.controlSignalDisplay.setBounds(oscilloscopeArea);
+    // todo(tmp comments)
+    // audioProcessor.overlappingOscilloscope.oscilloscope0->setBounds(oscilloscopeArea);
+    // audioProcessor.overlappingOscilloscope.oscilloscope1->setBounds(oscilloscopeArea);
 
     auto row1 = bounds.removeFromTop(bounds.getHeight() * 0.33);
     rowLabel0.setBounds(row1.getX() + row1.getWidth() / 20, row1.getY(), rowLabel0.getFont().getStringWidth(rowLabel0.getText()), rowLabel0.getFont().getHeight());
@@ -257,7 +260,8 @@ std::vector<juce::Component *> DynaClipAudioProcessorEditor::getComps()
         &horizontalMeterWet,
         &verticalMeterDry,
         &verticalMeterWet,
-        &xyPad
+        &xyPad,
+        &audioProcessor.controlSignalDisplay
 
     };
 }

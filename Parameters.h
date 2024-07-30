@@ -20,23 +20,23 @@ juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
     // this is really the Y of point C
 
     layout.add(std::make_unique<juce::AudioParameterFloat>(
-        "attackTime", "attackTime", juce::NormalisableRange<float>(0.0f, 10000.0f, 1.0f, 1.f), 200.0f,
+        "attackTime", "attackTime", juce::NormalisableRange<float>(0.0f, 500.0f, 0.01f, 1.f), 0.0f,
         String(),
         AudioProcessorParameter::genericParameter,
         [](float value, int /* maxLength */)
         {
-            return String((std::round((value / 48.0) * 100)) / 100) + " ms"; // assuming 48khz sample rate
+            return String(value) + " ms"; // assuming 48khz sample rate
         },
         // std::round(value * 100) / 100;
         nullptr));
 
     layout.add(std::make_unique<juce::AudioParameterFloat>(
-        "releaseTime", "releaseTime", juce::NormalisableRange<float>(0.0f, 10000.0f, 1.0f, 1.f), 200.0f,
+        "releaseTime", "releaseTime", juce::NormalisableRange<float>(0.0f, 500.0f, 0.01f, 1.f), 0.0f,
         String(),
         AudioProcessorParameter::genericParameter,
         [](float value, int /* maxLength */)
         {
-            return String((std::round((value / 48.0) * 100)) / 100) + " ms"; // assuming 48khz sample rate
+            return String(value) + " ms";
         },
         // std::round(value * 100) / 100;
         nullptr));
