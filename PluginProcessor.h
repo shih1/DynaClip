@@ -101,6 +101,7 @@ private:
 
     //    float inputGain = 0.f;
     //    float outputGain = 0.f;
+    float transientMax = 0;
     float currentAbsValue;
     float radius = 0.f;
     float time = 0.0f;

@@ -211,34 +211,11 @@ void DynaClipAudioProcessor::process(dsp::AudioBlock<float> &blockToProcess, con
 
             float absValueRaw = std::abs(dryValue);
 
-            if (ballisticValue <= controlSignal.getCurrentValue())
-            {
-                controlSignal.setTargetValue(ballisticValue);
-            }
-            else
-            {
-                controlSignal.setCurrentAndTargetValue(ballisticValue);
-            }
-
-            // if (ballisticValue > controlSignal.getCurrentValue())
-            // {
-            //     controlSignal.reset(0);
-            // }
-            // else
-            // {
-            // }
-
-            // if (absValueFiltered > controlSignal.getCurrentValue())
-            // {
-            // }
-            // std::cout << ballisticValue << std::endl;
-            // controlSignalDisplay.addSample(controlSignal.getCurrentValue());
-
-            controlSignalDisplay.addSample(controlSignal.getCurrentValue());
+            // the "transient signal" uses transientMax - controlSignal
 
             // update transfer function
             TransferFunctionUpdate update = TransferFunctionUpdate::createFromChainSettings(chainSettings);
-            transferFunction.update(update, controlSignal.getCurrentValue());
+            transferFunction.update(update, transientMax - controlSignal.getCurrentValue());
 
             float wetValue = transferFunction.transfer(absValueRaw);
 
@@ -255,14 +232,27 @@ void DynaClipAudioProcessor::process(dsp::AudioBlock<float> &blockToProcess, con
                 wetValue *= makeupGainAmount;
             }
 
-            // apply output Gain
-
-            // wetValue *= ;
-
-            // Dry Wet Calculation
-            // float dryWetValue = dryValue * (1.0f - chainSettings.depth) + wetValue * chainSettings.depth;
-
             channelData[i] = wetValue;
+
+            // update for next tick
+
+            if (ballisticValue <= controlSignal.getCurrentValue())
+            {
+                controlSignal.setTargetValue(ballisticValue);
+            }
+            else
+            {
+                transientMax = ballisticValue;
+                controlSignal.setCurrentAndTargetValue(ballisticValue);
+            }
+
+            if (ballisticValue > controlSignal.getCurrentValue())
+            {
+                // controlSignal.reset(0);
+            }
+            // controlSignalDisplay.addSample(controlSignal.getCurrentValue());
+
+            controlSignalDisplay.addSample(controlSignal.getCurrentValue());
         }
     }
 }

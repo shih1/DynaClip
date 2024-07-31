@@ -78,17 +78,9 @@ void ControlSignalDisplay::timerCallback()
         const int samplesAgo = width - x;
         float max = circularBufferMax[(bp - samplesAgo) & bufferSizeMask];
         float min = circularBufferMin[(bp - samplesAgo) & bufferSizeMask];
-
-        if (min > bufferLastMax)
-            min = bufferLastMax;
-        if (max < bufferLastMin)
-            max = bufferLastMin;
-
-        bufferLastMax = max;
-        bufferLastMin = min;
-
-        g.drawLine((float)x, halfHeight + (halfHeight * verticalZoomFactor * max),
-                   (float)x, halfHeight + (halfHeight * verticalZoomFactor * (max - 0.02)));
+        float avg = (max + min) / 2;
+        g.drawLine((float)x, halfHeight + (halfHeight * verticalZoomFactor * avg),
+                   (float)x, halfHeight + (halfHeight * verticalZoomFactor * (avg - 0.02)));
     }
 
     lastBufferPos = bufferPos.load();
@@ -99,18 +91,18 @@ void ControlSignalDisplay::timerCallback()
 
 void ControlSignalDisplay::addSample(const float sample)
 {
-    if (sample > currentMax)
-        currentMax = sample;
-    if (sample < currentMin)
-        currentMin = sample;
+    // if (sample > currentMax)
+    //     currentMax = sample;
+    // if (sample < currentMin)
+    //     currentMin = sample;
 
     const int samplesToAverage = 1 + (int)(127.0 * horizontalZoomFactor);
     // const int samplesToAverage = 5;
     if (++numSamplesIn > samplesToAverage)
     {
         bufferPos = bufferPos & bufferSizeMask;
-        circularBufferMax[bufferPos.load()] = currentMax;
-        circularBufferMin[bufferPos.load()] = currentMin;
+        circularBufferMax[bufferPos.load()] = sample;
+        // circularBufferMin[bufferPos.load()] = currentMin;
         bufferPos++;
 
         numSamplesIn = 0;

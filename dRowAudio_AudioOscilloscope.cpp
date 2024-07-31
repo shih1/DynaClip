@@ -141,7 +141,7 @@ void AudioOscilloscope::timerCallback()
         bufferLastMin = min;
 
         g.drawLine((float)x, halfHeight + (halfHeight * verticalZoomFactor * max),
-                   (float)x, halfHeight + (halfHeight * verticalZoomFactor * min));
+                   (float)x, halfHeight + (halfHeight * verticalZoomFactor * max - 0.02));
     }
 
     lastBufferPos = bufferPos.load();
