@@ -133,7 +133,8 @@ void DynaClipAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBloc
 
     rmsLevelDry.reset(sampleRate, 0.5);
     rmsLevelWet.reset(sampleRate, 0.5);
-    controlSignal.reset(sampleRate, 0.005); // ramp in seconds
+    controlSignal.reset(sampleRate, 0.5);         // ramp in seconds
+    smoothedControlSignal.reset(sampleRate, 0.5); // ramp in seconds
 
     rmsLevelDry.setTargetValue(-100.f);
     rmsLevelWet.setTargetValue(-100.f);
@@ -250,6 +251,8 @@ void DynaClipAudioProcessor::process(dsp::AudioBlock<float> &blockToProcess, con
             {
                 // controlSignal.reset(0);
             }
+            smoothedControlSignal.setTargetValue(controlSignal.getCurrentValue());
+
             // controlSignalDisplay.addSample(controlSignal.getCurrentValue());
 
             controlSignalDisplay.addSample(controlSignal.getCurrentValue());

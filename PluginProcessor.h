@@ -83,7 +83,9 @@ public:
 
     ControlSignalDisplay controlSignalDisplay;
 
-    LinearSmoothedValue<float> rmsLevelDry, rmsLevelWet, controlSignal;
+    LinearSmoothedValue<float> rmsLevelDry, rmsLevelWet, controlSignal, smoothedControlSignal;
+
+    // LinearSmoothedValue;
 
 private:
     juce::dsp::IIR::Filter<float> filter; // IIR filter object
