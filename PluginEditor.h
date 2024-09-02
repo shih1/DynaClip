@@ -31,7 +31,7 @@ public:
     void timerCallback() override;
 
 private:
-    float labelPositionRow0 = 0.23;
+    float labelPositionRow0 = 0.24;
     float labelPositionRow1 = 0.21;
 
     // This reference is provided as a quick way for your editor to

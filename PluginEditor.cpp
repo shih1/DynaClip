@@ -168,7 +168,6 @@ void DynaClipAudioProcessorEditor::resized()
 
     auto displayArea = topSquareArea;
 
-    // display.setBounds(logoArea);
     displayBoundary.setBounds(displayArea.getX(), displayArea.getY(), displayArea.getWidth(), displayArea.getHeight());
 
     xyPad.setBounds(displayArea);
